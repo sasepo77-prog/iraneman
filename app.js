@@ -5,6 +5,101 @@ const S=()=>Store.get();
 const NAV={home:'home',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
 const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
+const WIKI_IMAGE_CACHE_KEY='iraneman_wiki_images_v1';
+const imageCache=(()=>{try{return JSON.parse(localStorage.getItem(WIKI_IMAGE_CACHE_KEY)||'{}')}catch(_){return {}}})();
+const escAttr=s=>esc(String(s||''));
+function isTemplateText(s){
+ const t=String(s||'').toLowerCase();
+ return /curated editorial seed|سطح اطمینان تدوین.?کنندگان|این مدخل بر پایه فهرست پژوهشی|رابطه مکانی ثبت.?شده|پیش از معرفی عنصر|این مدخل خلاصه پژوهشی است|نوع ثبت.?شده:/.test(t);
+}
+function visibleWikiText(e){
+ const intro=isTemplateText(e.intro)?'':(e.intro||'');
+ const body=(Array.isArray(e.body)?e.body:[]).filter(x=>!isTemplateText(x));
+ const facts=(Array.isArray(e.facts)?e.facts:[]).filter(x=>!isTemplateText(x));
+ return {intro,body,facts,needsEditorial:!intro&&!body.length&&!facts.length};
+}
+function wikiImageQuery(e){const q=e.imageQuery||e.title||'';return /\bIran\b/i.test(q)?q:(q+' Iran');}
+function imagePlaceholder(e){
+ const c=(e.cat||'');
+ if(/طبیعت|محیط/.test(c))return '🏞️';
+ if(/مذهبی|دین/.test(c))return '🕌';
+ if(/ادبیات|هنر|فرهنگ/.test(c))return '🎨';
+ if(/خوراک/.test(c))return '🍲';
+ if(/دانشمند|دانش/.test(c))return '📚';
+ if(/تاریخ|میراث|باستان/.test(c))return '🏛️';
+ return '🇮🇷';
+}
+function saveImageCache(){
+ try{localStorage.setItem(WIKI_IMAGE_CACHE_KEY,JSON.stringify(imageCache))}catch(_){}
+}
+async function findCommonsImage(query){
+ const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+query)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1000&format=json&origin=*';
+ const response=await fetch(url,{headers:{Accept:'application/json'}});
+ if(!response.ok)throw new Error('Commons API '+response.status);
+ const json=await response.json(),pages=Object.values((json.query&&json.query.pages)||{});
+ const valid=pages.map(p=>{
+   const info=(p.imageinfo||[])[0];if(!info||!info.thumburl)return null;
+   const ext=(p.title||'').split('.').pop().toLowerCase();
+   if(!['jpg','jpeg','png','webp'].includes(ext))return null;
+   const meta=info.extmetadata||{};
+   const plain=v=>String((v&&v.value)||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').trim();
+   return {url:info.thumburl,page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent((p.title||'').replace(/ /g,'_')),title:p.title||'',author:plain(meta.Artist)||plain(meta.Credit)||'',license:plain(meta.LicenseShortName)||'مجوز در صفحه منبع',description:plain(meta.ImageDescription)||''};
+ }).filter(Boolean);
+ if(!valid.length)return null;
+ const terms=query.toLowerCase().split(/\s+/).filter(x=>x.length>2);
+ valid.sort((a,b)=>{
+   const score=x=>terms.reduce((n,t)=>n+((x.title+' '+x.description).toLowerCase().includes(t)?1:0),0);
+   return score(b)-score(a);
+ });
+ return valid[0];
+}
+async function resolveWikiImage(query){
+ const key=String(query||'').trim().toLowerCase();
+ if(imageCache[key]!==undefined)return imageCache[key];
+ const found=await findCommonsImage(query);
+ imageCache[key]=found||null;saveImageCache();return found;
+}
+function wireWikiImages(root){
+ const nodes=[...(root||document).querySelectorAll('[data-wiki-image]')];
+ const load=async node=>{
+   if(node.dataset.loaded==='1')return;node.dataset.loaded='1';
+   const query=node.dataset.wikiQuery||'';
+   try{
+     const result=await resolveWikiImage(query);
+     if(!result){node.classList.add('image-missing');return}
+     const img=node.querySelector('img');
+     if(img){img.src=result.url;img.alt=node.dataset.wikiTitle||query;img.loading='lazy';}
+     node.dataset.imageSource=result.page||'';
+     node.dataset.imageAuthor=result.author||'';
+     node.dataset.imageLicense=result.license||'';
+     node.classList.add('image-ready');
+     const credit=node.querySelector('.wiki-image-credit');
+     if(credit){credit.textContent=result.author?('عکاس: '+result.author):'Wikimedia Commons';}
+     if(node.classList.contains('wiki-image-large')&&!node.querySelector('.wiki-image-source')){
+       const source=document.createElement('a');
+       source.className='wiki-image-source';source.href=result.page||'https://commons.wikimedia.org/';
+       source.target='_blank';source.rel='noopener';
+       source.textContent='منبع تصویر: Wikimedia Commons'+(result.author?' · '+result.author:'')+(result.license?' · '+result.license:'');
+       node.appendChild(source);
+     }
+   }catch(_){node.classList.add('image-missing')}
+ };
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+     if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target)}
+   }),{rootMargin:'350px'});
+   nodes.forEach(n=>observer.observe(n));
+ }else nodes.forEach(load);
+}
+function imageMarkup(e,large=false){
+ const q=wikiImageQuery(e);
+ return `<div class="wiki-image${large?' wiki-image-large':''}" data-wiki-image data-wiki-query="${escAttr(q)}" data-wiki-title="${escAttr(e.title)}">
+   <img alt="${escAttr(e.title)}" loading="lazy" />
+   <span class="wiki-image-placeholder">${imagePlaceholder(e)}</span>
+   <span class="wiki-image-credit">تصویر از ویکی‌مدیا</span>
+ </div>`;
+}
+
 async function init(){
  try{[provinces,wiki,badges,window.QUESTIONS]=await Promise.all(['provinces.json','encyclopedia.json','achievements.json','questions.json'].map(getJ))}
  catch(e){document.querySelector('.app-shell').insertAdjacentHTML('afterbegin','<p class="muted err">بارگذاری داده‌ها ناموفق بود. سرور (server.py) را دوباره اجرا کن و صفحه را تازه کن.</p>');window.QUESTIONS=window.QUESTIONS||[];}
@@ -51,17 +146,37 @@ ${rel.length?`<div class="detail-section"><h3>📚 مطالب مرتبط در د
 /* دانشنامه */
 function buildWikiCats(){const cats=['همه',...new Set(wiki.map(w=>w.cat))];$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
 function renderWiki(){const q=$('wikiSearch').value.trim();
- const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||(e.title+' '+e.intro+' '+e.body.join(' ')).includes(q)));
- const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...x.attractions,...x.foods,...x.nature,...x.traditions].join(' ').includes(q)):[];
- $('wikiList').innerHTML=w.map(e=>`<button class="province-card" data-ref="w:${esc(e.id)}"><strong>${S().seenW.includes(e.id)?'✅':'📖'} ${esc(e.title)}</strong><small>${esc(e.cat)}</small><span>${esc(e.intro)}</span></button>`).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')||'<p class="muted">موردی پیدا نشد.</p>'}
+ const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
+ const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.foods||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
+ $('wikiList').innerHTML=w.map(e=>{
+   const text=visibleWikiText(e);
+   const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
+   return `<button class="wiki-card" data-ref="w:${escAttr(e.id)}">
+     ${imageMarkup(e)}
+     <span class="wiki-card-content">
+       <strong>${S().seenW.includes(e.id)?'✅':'📖'} ${esc(e.title)}</strong>
+       <small>${esc(e.cat||'دانشنامه ایران')}</small>
+       <span class="wiki-card-summary">${esc(summary)}</span>
+       <span class="wiki-card-more">مشاهده مطلب <b>←</b></span>
+     </span>
+   </button>`;
+ }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')||'<p class="muted">موردی پیدا نشد.</p>';
+ wireWikiImages($('wikiList'));
+}
 function openWiki(id){const e=wiki.find(x=>x.id===id);if(!e)return;curWiki=id;const s=S();
  if(!s.seenW.includes(id))s.seenW.push(id);s.lastRead='w:'+id;Store.save();checkBadges();render();
+ const content=visibleWikiText(e);
  $('wikiCat').textContent=e.cat;$('wikiTitle').textContent=e.title;favUI($('favWiki'),'w:'+id);
- $('wikiBody').innerHTML=`<div class="detail-hero"><p>${esc(e.intro)}</p></div><div class="detail-section">${e.body.map(b=>`<p class="para">${esc(b)}</p>`).join('')}</div>
-<div class="detail-section"><h3>💡 دانستنی‌ها</h3>${e.facts.map(f=>`<p class="fact">${esc(f)}</p>`).join('')}</div>
-${e.loc?`<div class="detail-section"><h3>📍 موقعیت</h3>${linkBtn('p:'+e.loc)}</div>`:''}
-${e.related.length?`<div class="detail-section"><h3>مطالب مرتبط</h3><div class="chips">${e.related.map(linkBtn).join('')}</div></div>`:''}
-<div class="detail-section"><h3>منابع و بازبینی</h3><p class="media-note">برای تطبیق: فهرست میراث جهانی و میراث ناملموس یونسکو (whc.unesco.org / ich.unesco.org) و دانشنامه‌های معتبر فارسی. این متن خلاصهٔ آموزشی است و پیش از انتشار عمومی باید با منبع مستقیم تطبیق داده شود. نخستین نسخه: آذر ۱۴۰۵.</p></div>`;
+ const sourceLinks=(Array.isArray(e.sources)?e.sources:[]).filter(x=>x&&x.url).map(x=>`<a class="wiki-source-link" href="${escAttr(x.url)}" target="_blank" rel="noopener">${esc(x.name||'مشاهده منبع')} ↗</a>`).join('');
+ $('wikiBody').innerHTML=`${imageMarkup(e,true)}
+ <div class="detail-hero"><p>${esc(content.intro|| (content.needsEditorial?'شرح اختصاصی و مستند این مدخل هنوز در دانشنامه ثبت نشده است.':e.title))}</p></div>
+ ${content.body.length?`<div class="detail-section">${content.body.map(b=>`<p class="para">${esc(b)}</p>`).join('')}</div>`:''}
+ ${content.facts.length?`<div class="detail-section"><h3>💡 دانستنی‌ها</h3>${content.facts.map(f=>`<p class="fact">${esc(f)}</p>`).join('')}</div>`:''}
+ ${content.needsEditorial?`<div class="detail-section editorial-note"><h3>📝 وضعیت محتوا</h3><p>این مدخل در بانک اطلاعاتی ثبت شده، اما شرح تاریخی و توصیفی اختصاصی آن هنوز تکمیل و با منبع مستقل راستی‌آزمایی نشده است. برای جلوگیری از انتشار اطلاعات تأییدنشده، متن‌های فنی و قالبی داده اولیه نمایش داده نمی‌شوند.</p></div>`:''}
+ ${e.loc?`<div class="detail-section"><h3>📍 موقعیت</h3>${linkBtn('p:'+e.loc)}</div>`:''}
+ ${(Array.isArray(e.related)&&e.related.length)?`<div class="detail-section"><h3>مطالب مرتبط</h3><div class="chips">${e.related.map(linkBtn).join('')}</div></div>`:''}
+ ${sourceLinks?`<div class="detail-section"><h3>📚 منابع</h3><div class="wiki-sources">${sourceLinks}</div></div>`:''}`;
+ wireWikiImages($('wikiBody'));
  show('wikiDetail')}
 /* نبرد */
 function renderBattle(){$('battleDaily').textContent=S().dailyDone.includes(Store.today())?'چالش امروز تکمیل شده است.':'پنج پرسش مشترک برای همه در یک روز؛ پاداش ۳۰ امتیاز.'}
