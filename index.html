@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#101b2d"><title>ایران‌من | سرزمین دانایی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div><div class="eyebrow">بازی بزرگ کشف ایران</div><h1>ایران‌من <span>✦</span></h1></div><button class="avatar" id="avatarBtn" aria-label="پروفایل">🧭</button></header>
+
+<main id="homeView" data-v="home">
+<section class="hero card"><div class="hero-copy"><span class="pill">ماجراجویی دانایی</span><h2>ایران را کشف کن؛<br>قهرمان دانایی شو!</h2><p>از تاریخ و تمدن تا طبیعت و فرهنگ؛ هر روز چیز تازه‌ای کشف کن.</p><button class="primary-btn" id="startBtn">شروع ماجراجویی ←</button></div><div class="hero-art"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="map-mark">ایران</div></div></section>
+<section class="stats-grid"><div class="stat card"><span>⭐</span><strong id="points">۰</strong><small>امتیاز کل</small></div><div class="stat card"><span>🏅</span><strong id="level">۱</strong><small>سطح دانایی</small></div><div class="stat card"><span>🔥</span><strong id="streak">۰</strong><small>روز پیاپی</small></div></section>
+<section class="progress-card card"><div class="progress-row"><span>پیشرفت تا سطح بعد</span><b id="progressText">۰ / ۱۰۰</b></div><div class="progress-track"><div id="progressBar"></div></div><p id="rankText">تازه‌وارد سرزمین دانایی</p></section>
+<section class="daily card" id="dailyCard"><div class="daily-icon">🎯</div><div><span class="eyebrow">چالش روزانه</span><h3>۵ پرسش مشترک امروز</h3><p id="dailyNote">با تکمیل آن امروز ۳۰ امتیاز پاداش بگیر.</p></div><button id="dailyBtn">←</button></section>
+<section class="daily card hidden" id="continueCard"><div class="daily-icon">📖</div><div><span class="eyebrow">ادامه مطالعه</span><h3 id="continueTitle"></h3></div><button id="continueBtn">←</button></section>
+<section class="section-head"><div><span class="eyebrow">مسیرهای کشف</span><h2>از کجا شروع می‌کنی؟</h2></div></section>
+<section class="routes">
+<button class="route-card history" data-category="history"><span class="route-icon">🏛️</span><span class="route-title">تاریخ و تمدن</span><small>از ایران باستان تا امروز</small><b>شروع ←</b></button>
+<button class="route-card nature" data-category="nature"><span class="route-icon">🏞️</span><span class="route-title">جغرافیا و طبیعت</span><small>استان‌ها و شگفتی‌ها</small><b>شروع ←</b></button>
+<button class="route-card culture" data-category="culture"><span class="route-icon">🧠</span><span class="route-title">فرهنگ و مشاهیر</span><small>هنر، خوراک و آیین‌ها</small><b>شروع ←</b></button>
+</section>
+<section class="feature-card card" id="tipCard"><div class="feature-icon">💡</div><div><span class="eyebrow">دانستنی روز</span><p id="tipText"></p></div></section>
+<section class="feature-card card" id="goEdu"><div class="feature-icon">🗺️</div><div><span class="eyebrow">راهنمای ۳۱ استان</span><h3>ایران را کشف کن</h3><p>جاذبه‌ها، آداب‌ورسوم، خوراک‌ها و طبیعت</p></div><b>←</b></section>
+</main>
+
+<section id="detailView" data-v="detail" class="hidden">
+<div class="page-heading"><button class="back-btn" data-go="map">→</button><div><span class="eyebrow">پرونده استان</span><h2 id="detailTitle">استان</h2></div><button class="fav-btn" id="favProv">♡</button></div>
+<div id="provinceDetail"></div>
+</section>
+
+<section id="mapView" data-v="map" class="hidden">
+<div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">نقشه تعاملی</span><h2>ایران را کشف کن</h2></div></div>
+<p class="muted" id="mapNote">در حال بارگذاری...</p><div id="mapBox" class="map-box"></div><p class="media-note">نقشه: فایل SVG ارائه‌شده توسط سازنده (ساخته‌شده با MapSVG)؛ پیش از انتشار عمومی مجوز آن را بررسی کنید.</p>
+</section>
+
+<section id="wikiView" data-v="wiki" class="hidden">
+<div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">دانشنامه ایران</span><h2>دانشنامه</h2></div></div>
+<div class="search-wrap"><input id="wikiSearch" type="search" placeholder="جست‌وجو در دانشنامه و استان‌ها..."></div>
+<div class="filter-row" id="wikiCats"></div>
+<div id="wikiList" class="province-grid"></div>
+</section>
+
+<section id="wikiDetailView" data-v="wikiDetail" class="hidden">
+<div class="page-heading"><button class="back-btn" data-go="wiki">→</button><div><span class="eyebrow" id="wikiCat">مدخل</span><h2 id="wikiTitle"></h2></div><button class="fav-btn" id="favWiki">♡</button></div>
+<div id="wikiBody"></div>
+</section>
+
+<section id="battleView" data-v="battle" class="hidden">
+<div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">نبرد دانایی</span><h2>مسابقه</h2></div></div>
+<div class="detail-section"><h3>سطح دشواری</h3><div class="filter-row" id="lvlRow"><button class="filter active" data-lvl="0">ترکیبی</button><button class="filter" data-lvl="1">مبتدی</button><button class="filter" data-lvl="2">متوسط</button><button class="filter" data-lvl="3">حرفه‌ای</button></div>
+<h3>موضوع</h3><div class="filter-row" id="catRow"><button class="filter active" data-cat="">همه</button><button class="filter" data-cat="history">تاریخ</button><button class="filter" data-cat="nature">طبیعت</button><button class="filter" data-cat="culture">فرهنگ</button></div>
+<label class="toggle"><input type="checkbox" id="timedChk"> حالت زمان‌دار (۲۰ ثانیه برای هر پرسش)</label>
+<button class="primary-btn wide" id="battleStart">شروع نبرد ←</button></div>
+<div class="detail-section"><h3>⏱️ چالش روزانه</h3><p class="muted" id="battleDaily"></p><button class="primary-btn wide" id="battleDailyBtn">چالش امروز ←</button></div>
+<div class="detail-section"><h3>🌐 رقابت آنلاین</h3><p class="muted">جدول رتبه‌بندی آنلاین به سرور و حساب کاربری نیاز دارد و در این نسخه وجود ندارد. ساختار ذخیره‌سازی (Store) برای اتصال به سرور در نسخه بعد آماده شده است.</p></div>
+</section>
+
+<section id="profileView" data-v="profile" class="hidden">
+<div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">تالار افتخارات</span><h2>پروفایل من</h2></div></div>
+<div id="profileBody"></div>
+</section>
+
+<div id="miniPlayer" class="mini-player hidden"><span id="mpText"></span><button id="mpClose">✕</button></div>
+<nav class="bottom-nav"><button class="active" data-view="home"><span>⌂</span>خانه</button><button data-view="map"><span>🗺️</span>کشف ایران</button><button data-view="wiki"><span>📚</span>دانشنامه</button><button data-view="battle"><span>⚔️</span>نبرد</button><button data-view="profile"><span>🏆</span>من</button></nav>
+</div>
+
+<div id="quizOverlay" class="overlay hidden"><div class="quiz-panel"><div class="quiz-top"><button id="closeQuiz">✕</button><span id="quizCounter">پرسش ۱</span><span id="quizScore">۰ امتیاز</span></div><div class="quiz-progress"><div id="quizProgress"></div></div><div class="quiz-progress timer hidden" id="timerWrap"><div id="timerBar"></div></div><div class="quiz-category" id="quizCategory">دانایی ایران</div><h2 id="questionText">پرسش</h2><div id="answers" class="answers"></div><div id="feedback" class="feedback"></div><div id="refBox"></div><button id="nextQuestion" class="primary-btn next-btn" disabled>پرسش بعدی ←</button></div></div>
+<div id="confirmOverlay" class="overlay hidden"><div class="quiz-panel"><h2 id="cfTitle"></h2><p id="cfText" class="muted"></p><button class="primary-btn wide" id="cfYes">بله، وارد می‌شوم</button><button class="filter wide" id="cfNo">انصراف</button></div></div>
+<div id="toast" class="toast"></div>
+<script src="modules/store.js"></script>
+<script src="modules/quiz.js"></script>
+<script src="app.js"></script>
+<script src="modules/map.js"></script>
+</body></html>

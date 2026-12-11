@@ -1,0 +1,98 @@
+/* هسته برنامه: ناوبری، استان‌ها، دانشنامه، پروفایل. داده‌ها از data/*.json بارگذاری می‌شوند. */
+(function(){
+let provinces=[],wiki=[],badges=[],region='همه',wikiCat='همه',curProv=null,curWiki=null,view='home',lvl=0,cat='';
+const S=()=>Store.get();
+const NAV={home:'home',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
+const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
+const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
+async function init(){
+ try{[provinces,wiki,badges,window.QUESTIONS]=await Promise.all(['provinces.json','encyclopedia.json','achievements.json','questions.json'].map(getJ))}
+ catch(e){document.querySelector('.app-shell').insertAdjacentHTML('afterbegin','<p class="muted err">بارگذاری داده‌ها ناموفق بود. سرور (server.py) را دوباره اجرا کن و صفحه را تازه کن.</p>');window.QUESTIONS=window.QUESTIONS||[];}
+ bind();buildWikiCats();renderWiki();render();
+ if(window.__saveFail)toast('ذخیره‌سازی مرورگر در دسترس نیست؛ پیشرفت ماندگار نخواهد بود.');
+}
+function show(v){view=v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('hidden',x.dataset.v!==v));
+ document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===NAV[v]));
+ if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
+function render(){const s=S(),l=Math.floor(s.points/100)+1,p=s.points%100;
+ $('points').textContent=fa(s.points);$('level').textContent=fa(l);$('streak').textContent=fa(Store.liveStreak());
+ $('progressText').textContent=fa(p)+' / ۱۰۰';$('progressBar').style.width=p+'%';
+ $('rankText').textContent=l===1?'تازه‌وارد سرزمین دانایی':l<4?'کاوشگر ایران':l<8?'پژوهشگر سرزمین دانایی':'استاد دانایی ایران';
+ $('avatarBtn').textContent=s.avatar;
+ const dd=s.dailyDone.includes(Store.today());$('dailyNote').textContent=dd?'چالش امروز را کامل کرده‌ای؛ فردا دوباره بیا.':'با تکمیل آن امروز ۳۰ امتیاز پاداش بگیر.';
+ const lr=s.lastRead,t=lr&&title(lr);$('continueCard').classList.toggle('hidden',!t);if(t)$('continueTitle').textContent=t;
+ const pool=[...wiki.flatMap(w=>w.facts.map(f=>w.title+': '+f)),...provinces.map(p=>p.name+': '+p.fact)];
+ if(pool.length){let h=0;for(const c of Store.today())h=(h*31+c.charCodeAt(0))>>>0;$('tipText').textContent=pool[h%pool.length]}}
+function title(r){const[k,v]=(r||'').split(':');const o=k==='p'?provinces.find(x=>x.id===v):wiki.find(x=>x.id===v);return o?(o.name||o.title):''}
+function checkBadges(){const s=S(),val={correct:s.correct,points:s.points,bestChain:s.bestChain,perfects:s.perfects,streak:Store.liveStreak(),daily:s.dailyDone.length,seenP:s.seenP.length,seenW:s.seenW.length,fav:s.fav.length};
+ badges.forEach(b=>{if(!s.badges.includes(b.id)&&val[b.t]>=b.n){s.badges.push(b.id);toast(`🏅 نشان جدید: ${b.title}`)}});Store.save()}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
+function chips(a){return `<div class="chips">${a.map(x=>`<a class="chip wlink" target="_blank" rel="noopener" href="https://fa.wikipedia.org/w/index.php?title=Special:Search&go=Go&search=${encodeURIComponent(x)}">${esc(x)} ↗</a>`).join('')}</div>`}
+function linkBtn(r){const t=title(r);return t?`<button class="ref-btn" data-ref="${esc(r)}">${r[0]==='p'?'📍':'📖'} ${esc(t)}</button>`:''}
+function toggleFav(k,btn){const s=S(),i=s.fav.indexOf(k);i>=0?s.fav.splice(i,1):s.fav.push(k);Store.save();favUI(btn,k);checkBadges()}
+function favUI(btn,k){const on=S().fav.includes(k);btn.textContent=on?'♥':'♡';btn.classList.toggle('on',on)}
+function openRef(r){const[k,v]=r.split(':');Quiz.close();k==='p'?openProvince(v):openWiki(v)}
+/* استان‌ها */
+function openProvince(id){const p=provinces.find(x=>x.id===id);if(!p)return;curProv=id;const s=S();
+ if(!s.seenP.includes(id))s.seenP.push(id);s.lastRead='p:'+id;Store.save();checkBadges();render();
+ $('detailTitle').textContent=p.name;favUI($('favProv'),'p:'+id);
+ const rel=wiki.filter(w=>w.loc===id);const n=encodeURIComponent(p.name);
+ $('provinceDetail').innerHTML=`<div class="detail-hero"><span class="eyebrow">${esc(p.region)} | مرکز: ${esc(p.capital)}</span><h3>${esc(p.name)}</h3><p>${esc(p.intro)}</p></div>
+<p class="media-note">با لمس هر مورد، صفحهٔ ویکی‌پدیای فارسی آن باز می‌شود (نیازمند اینترنت). اگر صفحه‌ای دقیقاً با همین عنوان نباشد، نتایج جست‌وجو نشان داده می‌شود.</p>
+<div class="detail-section"><h3>🏛️ دیدنی‌های تاریخی و فرهنگی</h3>${chips(p.attractions)}</div>
+<div class="detail-section"><h3>🏞️ طبیعت و جاذبه‌ها</h3>${chips(p.nature)}</div>
+<div class="detail-section"><h3>🎭 آداب، رسوم و هنرهای بومی</h3>${chips(p.traditions)}</div>
+<div class="detail-section"><h3>🍲 خوراک‌ها</h3>${chips(p.foods)}</div>
+<div class="detail-section"><h3>💡 دانستنی</h3><p class="fact">${esc(p.fact)}</p></div>
+${rel.length?`<div class="detail-section"><h3>📚 مطالب مرتبط در دانشنامه</h3><div class="chips">${rel.map(w=>linkBtn('w:'+w.id)).join('')}</div></div>`:''}
+<div class="detail-section"><h3>🎵 موسیقی محلی</h3><button class="ref-btn" onclick="MapUI.play('${esc(id)}')">پخش موسیقی این استان</button></div>
+<div class="detail-section"><h3>🎬 تصاویر و فیلم</h3><div class="media-grid"><a class="media-link" target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=${n}%20Iran&title=Special:MediaSearch&type=image"><b>🖼️</b>جست‌وجوی تصاویر در ویکی‌مدیا</a><a class="media-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${n}%20ایران%20گردشگری"><b>▶️</b>فیلم‌های معرفی استان</a></div><p class="media-note">رسانه‌ها هنوز داخل برنامه میزبانی نمی‌شوند؛ پیوندها به جست‌وجوی خارجی می‌روند و به اینترنت نیاز دارند. پیش از افزودن هر تصویر یا فیلم، منبع و مجوز آن باید بررسی شود.</p></div>`;
+ show('detail')}
+/* دانشنامه */
+function buildWikiCats(){const cats=['همه',...new Set(wiki.map(w=>w.cat))];$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
+function renderWiki(){const q=$('wikiSearch').value.trim();
+ const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||(e.title+' '+e.intro+' '+e.body.join(' ')).includes(q)));
+ const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...x.attractions,...x.foods,...x.nature,...x.traditions].join(' ').includes(q)):[];
+ $('wikiList').innerHTML=w.map(e=>`<button class="province-card" data-ref="w:${esc(e.id)}"><strong>${S().seenW.includes(e.id)?'✅':'📖'} ${esc(e.title)}</strong><small>${esc(e.cat)}</small><span>${esc(e.intro)}</span></button>`).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')||'<p class="muted">موردی پیدا نشد.</p>'}
+function openWiki(id){const e=wiki.find(x=>x.id===id);if(!e)return;curWiki=id;const s=S();
+ if(!s.seenW.includes(id))s.seenW.push(id);s.lastRead='w:'+id;Store.save();checkBadges();render();
+ $('wikiCat').textContent=e.cat;$('wikiTitle').textContent=e.title;favUI($('favWiki'),'w:'+id);
+ $('wikiBody').innerHTML=`<div class="detail-hero"><p>${esc(e.intro)}</p></div><div class="detail-section">${e.body.map(b=>`<p class="para">${esc(b)}</p>`).join('')}</div>
+<div class="detail-section"><h3>💡 دانستنی‌ها</h3>${e.facts.map(f=>`<p class="fact">${esc(f)}</p>`).join('')}</div>
+${e.loc?`<div class="detail-section"><h3>📍 موقعیت</h3>${linkBtn('p:'+e.loc)}</div>`:''}
+${e.related.length?`<div class="detail-section"><h3>مطالب مرتبط</h3><div class="chips">${e.related.map(linkBtn).join('')}</div></div>`:''}
+<div class="detail-section"><h3>منابع و بازبینی</h3><p class="media-note">برای تطبیق: فهرست میراث جهانی و میراث ناملموس یونسکو (whc.unesco.org / ich.unesco.org) و دانشنامه‌های معتبر فارسی. این متن خلاصهٔ آموزشی است و پیش از انتشار عمومی باید با منبع مستقیم تطبیق داده شود. نخستین نسخه: آذر ۱۴۰۵.</p></div>`;
+ show('wikiDetail')}
+/* نبرد */
+function renderBattle(){$('battleDaily').textContent=S().dailyDone.includes(Store.today())?'چالش امروز تکمیل شده است.':'پنج پرسش مشترک برای همه در یک روز؛ پاداش ۳۰ امتیاز.'}
+/* پروفایل */
+function renderProfile(){const s=S(),acc=s.answered?Math.round(s.correct/s.answered*100):0,l=Math.floor(s.points/100)+1;
+ $('profileBody').innerHTML=`<div class="detail-hero"><div class="big-av">${esc(s.avatar)}</div><h3>${esc(s.nick)}</h3><p>سطح ${fa(l)} · ${fa(s.points)} امتیاز</p></div>
+<div class="detail-section"><h3>ویرایش پروفایل</h3><input id="nickIn" class="txt" maxlength="20" value="${esc(s.nick)}" placeholder="نام مستعار"><div class="filter-row">${AV.map(a=>`<button class="filter${a===s.avatar?' active':''}" data-av="${a}">${a}</button>`).join('')}</div><button class="primary-btn" id="saveNick">ذخیره</button></div>
+<div class="stats-grid"><div class="stat card"><strong>${fa(s.correct)}</strong><small>پاسخ درست</small></div><div class="stat card"><strong>${fa(acc)}٪</strong><small>درصد موفقیت</small></div><div class="stat card"><strong>${fa(s.bestChain)}</strong><small>رکورد زنجیره</small></div></div>
+<div class="detail-section"><h3>🗺️ کشف‌شده: ${fa(s.seenP.length)} از ${fa(provinces.length)} استان · ${fa(s.seenW.length)} مدخل</h3></div>
+<div class="detail-section"><h3>🏅 نشان‌ها (${fa(s.badges.length)} از ${fa(badges.length)})</h3><div class="badge-grid">${badges.map(b=>{const on=s.badges.includes(b.id);return `<div class="badge${on?' on':''}"><span>${on?b.icon:'🔒'}</span><b>${esc(b.title)}</b><small>${esc(b.desc)}</small></div>`}).join('')}</div></div>
+<div class="detail-section"><h3>♥ علاقه‌مندی‌ها</h3><div class="chips">${s.fav.map(linkBtn).join('')||'<span class="muted">هنوز موردی افزوده نشده.</span>'}</div></div>
+<div class="detail-section"><h3>🕒 تاریخچه بازی</h3>${s.history.slice(0,10).map(h=>`<p class="hist">${esc(h.d)} · ${esc(h.m)} · ${fa(h.ok)} از ${fa(h.n)} · ${fa(h.pts)} امتیاز</p>`).join('')||'<span class="muted">هنوز بازی‌ای ثبت نشده.</span>'}</div>
+<div class="detail-section"><h3>💾 پشتیبان‌گیری</h3><p class="media-note">اطلاعات فقط در همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر، متن زیر را کپی و در دستگاه دیگر وارد کن.</p><textarea id="bk" class="txt" rows="3"></textarea><div class="filter-row"><button class="filter" id="bkOut">نمایش پشتیبان</button><button class="filter" id="bkIn">بازیابی از متن</button><button class="filter" id="bkReset">پاک‌کردن همه</button></div></div>`;
+ let av=s.avatar;$('profileBody').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=b.dataset.av;$('profileBody').querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('active',x===b))});
+ $('saveNick').onclick=()=>{s.nick=$('nickIn').value.trim().slice(0,20)||'کاوشگر';s.avatar=av;Store.save();render();renderProfile();toast('ذخیره شد')};
+ $('bkOut').onclick=()=>{$('bk').value=Store.exportJSON();$('bk').select()};
+ $('bkIn').onclick=()=>{try{Store.importJSON($('bk').value);render();renderProfile();toast('بازیابی شد')}catch(e){toast('متن پشتیبان معتبر نیست')}};
+ $('bkReset').onclick=()=>{if(confirm('همه پیشرفت پاک شود؟')){Store.reset();render();renderProfile();renderWiki()}}}
+function bind(){
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-ref],[data-go]');if(!t)return;if(t.dataset.ref)openRef(t.dataset.ref);else show(t.dataset.go)});
+ document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
+ $('wikiSearch').oninput=renderWiki;
+ $('wikiCats').onclick=e=>{const b=e.target.closest('button');if(!b)return;wikiCat=b.dataset.wcat;buildWikiCats();renderWiki()};
+ $('lvlRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.lvl;$('lvlRow').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))};
+ $('catRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;$('catRow').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))};
+ $('battleStart').onclick=()=>Quiz.start({level:lvl,cat,timed:$('timedChk').checked});
+ $('startBtn').onclick=()=>Quiz.start({});$('dailyBtn').onclick=$('battleDailyBtn').onclick=()=>Quiz.start({daily:true});
+ $('continueBtn').onclick=()=>openRef(S().lastRead);$('goEdu').onclick=()=>show('map');$('avatarBtn').onclick=()=>show('profile');
+ $('favProv').onclick=()=>toggleFav('p:'+curProv,$('favProv'));$('favWiki').onclick=()=>toggleFav('w:'+curWiki,$('favWiki'));
+ document.querySelectorAll('.route-card').forEach(b=>b.onclick=()=>Quiz.start({cat:b.dataset.category}));
+ $('closeQuiz').onclick=()=>Quiz.close();$('nextQuestion').onclick=()=>Quiz.next();}
+window.App={render,checkBadges,toast,openProvince,show};
+init();
+})();
