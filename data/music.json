@@ -78,7 +78,9 @@
       "selectionNote": "انتخابی از سنت موسیقی کردیِ مشترک در منطقه.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 5381
+      "endSeconds": 5381,
+      "url": "assets/music/ilam.mp3",
+      "storage": "local"
     }
   ],
   "bushehr": [
@@ -90,7 +92,9 @@
       "selectionNote": "ترانه بندری پرنشاط و متناسب با فرهنگ ساحلی بوشهر.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 2927
+      "endSeconds": 2927,
+      "url": "assets/music/bushehr.mp3",
+      "storage": "local"
     }
   ],
   "tehran": [
@@ -114,7 +118,9 @@
       "selectionNote": "از نمونه‌های شناخته‌شده موسیقی بختیاری.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 2419
+      "endSeconds": 2419,
+      "url": "assets/music/chaharmahal.mp3",
+      "storage": "local"
     }
   ],
   "south-khorasan": [
@@ -126,7 +132,9 @@
       "selectionNote": "از نغمه‌های شناخته‌شده خراسان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 5770
+      "endSeconds": 5770,
+      "url": "assets/music/south-khorasan.mp3",
+      "storage": "local"
     }
   ],
   "razavi-khorasan": [
@@ -174,7 +182,9 @@
       "selectionNote": "نمونه‌ای از سنت عاشیقی آذریِ پیوندخورده با زنجان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 9651
+      "endSeconds": 9651,
+      "url": "assets/music/zanjan.mp3",
+      "storage": "local"
     }
   ],
   "semnan": [
