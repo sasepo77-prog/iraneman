@@ -158,6 +158,12 @@ function checkBadges(){const s=S(),val={correct:s.correct,points:s.points,bestCh
  badges.forEach(b=>{if(!s.badges.includes(b.id)&&val[b.t]>=b.n){s.badges.push(b.id);toast(`🏅 نشان جدید: ${b.title}`)}});Store.save()}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
 function chips(a){return `<div class="chips">${a.map(x=>`<a class="chip wlink" target="_blank" rel="noopener" href="https://fa.wikipedia.org/w/index.php?title=Special:Search&go=Go&search=${encodeURIComponent(x)}">${esc(x)} ↗</a>`).join('')}</div>`}
+function relatedWikiBtn(e){
+ const label=String(e.wikipediaTitle||e.title||'').trim();
+ if(!label)return '';
+ const url='https://fa.wikipedia.org/w/index.php?title=Special:Search&go=Go&search='+encodeURIComponent(label);
+ return '<a class="ref-btn" style="display:inline-block;text-decoration:none" href="'+escAttr(url)+'" target="_blank" rel="noopener noreferrer" aria-label="مطالعه '+escAttr(label)+' در ویکی‌پدیای فارسی">📖 '+esc(label)+' ↗</a>';
+}
 function linkBtn(r){const t=title(r);return t?`<button class="ref-btn" data-ref="${esc(r)}">${r[0]==='p'?'📍':'📖'} ${esc(t)}</button>`:''}
 function toggleFav(k,btn){const s=S(),i=s.fav.indexOf(k);i>=0?s.fav.splice(i,1):s.fav.push(k);Store.save();favUI(btn,k);checkBadges()}
 function favUI(btn,k){const on=S().fav.includes(k);btn.textContent=on?'♥':'♡';btn.classList.toggle('on',on)}
@@ -174,7 +180,7 @@ function openProvince(id){const p=provinces.find(x=>x.id===id);if(!p)return;curP
 <div class="detail-section"><h3>🎭 آداب، رسوم و هنرهای بومی</h3>${chips(p.traditions)}</div>
 <div class="detail-section"><h3>🍲 خوراک‌ها</h3>${chips(p.foods)}</div>
 <div class="detail-section"><h3>💡 دانستنی</h3><p class="fact">${esc(p.fact)}</p></div>
-${rel.length?`<div class="detail-section"><h3>📚 مطالب مرتبط در دانشنامه</h3><div class="chips">${rel.map(w=>linkBtn('w:'+w.id)).join('')}</div></div>`:''}
+${rel.length?`<div class="detail-section"><h3>📚 مطالب مرتبط در دانشنامه</h3><div class="chips">${rel.map(relatedWikiBtn).join('')}</div></div>`:''}
 <div class="detail-section"><h3>🎵 موسیقی محلی</h3><button class="ref-btn" onclick="MapUI.play('${esc(id)}')">پخش موسیقی این استان</button></div>
 <div class="detail-section"><h3>🎬 تصاویر و فیلم</h3><div class="media-grid"><a class="media-link" target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=${n}%20Iran&title=Special:MediaSearch&type=image"><b>🖼️</b>جست‌وجوی تصاویر در ویکی‌مدیا</a><a class="media-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${n}%20ایران%20گردشگری"><b>▶️</b>فیلم‌های معرفی استان</a></div><p class="media-note">رسانه‌ها هنوز داخل برنامه میزبانی نمی‌شوند؛ پیوندها به جست‌وجوی خارجی می‌روند و به اینترنت نیاز دارند. پیش از افزودن هر تصویر یا فیلم، منبع و مجوز آن باید بررسی شود.</p></div>`;
  show('detail')}
