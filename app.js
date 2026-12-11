@@ -28,7 +28,6 @@ function imagePlaceholder(e){
  if(/طبیعت|محیط/.test(c))return '🏞️';
  if(/مذهبی|دین/.test(c))return '🕌';
  if(/ادبیات|هنر|فرهنگ/.test(c))return '🎨';
- if(/خوراک/.test(c))return '🍲';
  if(/دانشمند|دانش/.test(c))return '📚';
  if(/تاریخ|میراث|باستان/.test(c))return '🏛️';
  return '🇮🇷';
@@ -178,7 +177,6 @@ function openProvince(id){const p=provinces.find(x=>x.id===id);if(!p)return;curP
 <div class="detail-section"><h3>🏛️ دیدنی‌های تاریخی و فرهنگی</h3>${chips(p.attractions)}</div>
 <div class="detail-section"><h3>🏞️ طبیعت و جاذبه‌ها</h3>${chips(p.nature)}</div>
 <div class="detail-section"><h3>🌟 چهره‌های شاخص استان</h3>${Array.isArray(p.notablePeople)&&p.notablePeople.length?p.notablePeople.map(person=>`<div class="person-card" style="padding:12px 0;border-bottom:1px solid var(--line,#e5e7eb)"><h4 style="margin:0 0 5px">${esc(person.name)}</h4><p class="muted" style="margin:0 0 5px">${esc(person.field||'')}</p><p style="margin:0 0 7px">${esc(person.basis||'')}</p>${person.sourceUrl?`<a class="ref-btn" href="${escAttr(person.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(person.source||'منبع زندگی‌نامه')} ↗</a>`:''}</div>`).join(''):'<p class="muted">با معیار سخت‌گیرانهٔ این دانشنامه، هنوز شخصیتی با محل تولد یا محل درگذشت و آرامگاهِ مستند برای این استان تأیید نشده است؛ برای جلوگیری از انتساب نادرست، فعلاً نامی درج نشده است.</p>'}</div>
-<div class="detail-section"><h3>🍲 خوراک‌ها</h3>${chips(p.foods)}</div>
 <div class="detail-section"><h3>💡 دانستنی</h3><p class="fact">${esc(p.fact)}</p></div>
 ${rel.length?`<div class="detail-section"><h3>📚 مطالب مرتبط در دانشنامه</h3><div class="chips">${rel.map(relatedWikiBtn).join('')}</div></div>`:''}
 <div class="detail-section"><h3>🎵 موسیقی محلی</h3><button class="ref-btn" onclick="MapUI.play('${esc(id)}')">پخش موسیقی این استان</button></div>
@@ -188,7 +186,7 @@ ${rel.length?`<div class="detail-section"><h3>📚 مطالب مرتبط در د
 function buildWikiCats(){const cats=['همه',...new Set(wiki.map(w=>w.cat))];$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
 function renderWiki(){const q=$('wikiSearch').value.trim();
  const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
- const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.foods||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
+ const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
  $('wikiList').innerHTML=w.map(e=>{
    const text=visibleWikiText(e);
    const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
