@@ -30,41 +30,36 @@ function pick(id){label(id);document.querySelectorAll('.prov-hit.sel').forEach(e
 function ask(id){const p=provs.find(x=>x.id===id);if(!p)return;$('cfTitle').textContent=`استان ${p.name}`;$('cfText').textContent='آیا مطمئن هستید می‌خواهید وارد شوید؟';
  $('cfYes').onclick=()=>{$('confirmOverlay').classList.add('hidden');play(id);App.openProvince(id)};$('cfNo').onclick=()=>$('confirmOverlay').classList.add('hidden');$('confirmOverlay').classList.remove('hidden')}
 function play(id){
- const list=music[id]||[],t=list.find(x=>x&&(x.videoId||x.url)),f=list[0],p=provs.find(x=>x.id===id);
+ const list=music[id]||[],t=list.find(x=>x&&x.url),f=list[0],p=provs.find(x=>x.id===id);
  if(audio)audio.pause();
  const box=$('miniPlayer'),title=$('mpText'),close=$('mpClose');
  const oldFrame=$('mpVideo');if(oldFrame)oldFrame.remove();
  cur=id;
- if(t&&t.videoId){
-  const frame=document.createElement('iframe');
-  frame.id='mpVideo';
-  frame.title='موسیقی محلی '+(p?p.name:'ایران');
-  frame.width='200';frame.height='200';
-  frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; web-share');
-  frame.setAttribute('allowfullscreen','');
-  frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
-  frame.style.cssText='display:block;width:200px;height:200px;max-width:100%;flex:0 0 200px;border:0;border-radius:12px;background:#000';
-  const start=Math.max(0,Number(t.startSeconds)||0),end=Number(t.endSeconds)||0;
-  const endParam=end>start?'&end='+end:'';
-  frame.src='https://www.youtube.com/embed/'+encodeURIComponent(t.videoId)+'?autoplay=1&controls=1&playsinline=1&start='+start+endParam+'&rel=0';
-  title.textContent='🎵 '+(t.title||'موسیقی محلی')+(t.artist?' — '+t.artist:'')+(p?' · '+p.name:'');
-  title.style.flex='1 1 100%';box.style.flexWrap='wrap';close.style.alignSelf='flex-start';
-  box.insertBefore(frame,close);
-  box.classList.remove('hidden');
-  return;
- }
  if(t&&t.url){
-  if(!audio){audio=new Audio();audio.onended=()=>stop()}
-  audio.src=new URL(t.url,document.baseURI).href;audio.load();
-  title.textContent='🎵 '+(t.title||('موسیقی محلی '+(p?p.name:'')))+(t.artist?' · '+t.artist:'');
+  if(!audio){
+   audio=new Audio();
+   audio.controls=true;
+   audio.preload='metadata';
+   audio.playsInline=true;
+   audio.style.cssText='display:block;width:100%;max-width:100%;height:38px;flex:1 1 100%;min-width:0';
+   audio.onended=()=>stop();
+   audio.onerror=()=>App.toast('فایل موسیقی محلی پیدا نشد یا قابل پخش نیست؛ وجود فایل را بررسی کن.');
+   box.insertBefore(audio,close);
+  }
+  audio.pause();
+  audio.src=new URL(t.url,document.baseURI).href;
+  audio.load();
+  title.textContent='🎵 '+(t.title||('موسیقی محلی '+(p?p.name:'')))+(t.artist?' · '+t.artist:'')+(p?' · '+p.name:'');
+  title.style.flex='1 1 100%';box.style.flexWrap='wrap';close.style.alignSelf='flex-start';
   box.classList.remove('hidden');
-  audio.play().catch(()=>App.toast('پخش موسیقی ممکن نشد؛ اینترنت یا فایل را بررسی کن.'));
+  audio.play().catch(()=>App.toast('برای پخش موسیقی، دکمهٔ پخش را لمس کن یا فایل محلی را بررسی کن.'));
   return;
  }
- const name=p?p.name:'',q=encodeURIComponent((f&&(f.query||f.title)||name+' موسیقی محلی'));
- title.innerHTML=f&&f.title
-  ? '🎵 '+esc(f.title)+' — پخش آنلاین ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">جست‌وجوی آنلاین</a>'
-  : '🎵 برای '+esc(name)+' هنوز موسیقی ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">جست‌وجوی آنلاین</a>';
+ if(audio){audio.pause();audio.removeAttribute('src');audio.load()}
+ title.textContent=f&&f.title
+  ? '🎵 '+f.title+' — نسخهٔ آفلاین این استان هنوز در پروژه موجود نیست.'
+  : '🎵 برای '+(p?p.name:'این استان')+' هنوز فایل موسیقی آفلاین ثبت نشده است.';
+ title.style.flex='1 1 auto';box.style.flexWrap='nowrap';close.style.alignSelf='center';
  box.classList.remove('hidden');
 }
 function stop(){
