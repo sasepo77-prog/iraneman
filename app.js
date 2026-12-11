@@ -185,13 +185,13 @@ function renderWiki(){const q=$('wikiSearch').value.trim();
  const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.foods||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
  $('wikiList').innerHTML=w.map(e=>{
    const text=visibleWikiText(e);
-   const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
+   const summary=text.intro||text.body[0]||'';
    return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(e.title)} در ویکی‌پدیای فارسی">
      ${imageMarkup(e)}
      <span class="wiki-card-content">
        <strong>📖 ${esc(e.title)}</strong>
        <small>${esc(e.cat||'دانشنامه ایران')}</small>
-       <span class="wiki-card-summary">${esc(summary)}</span>
+       ${summary?`<span class="wiki-card-summary">${esc(summary)}</span>`:'' }
        <span class="wiki-card-more">مطالعه در ویکی‌پدیا <b>↗</b></span>
      </span>
    </a>`;
