@@ -5,8 +5,18 @@
 <meta name="theme-color" content="#101b2d"><title>ایران‌من | سرزمین دانایی</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="app-shell">
+<body class="splash-active">
+<section id="welcomeScreen" class="welcome-screen" aria-label="خوشامدگویی به ایران‌من">
+  <img class="welcome-image" src="assets/images/iraneman-welcome.jpg" alt="ایران‌من؛ سرزمین تاریخ، فرهنگ و افتخار">
+  <div class="welcome-shade"></div>
+  <div class="welcome-content">
+    <span class="welcome-kicker">سرزمین دانایی، تاریخ و افتخار</span>
+    <h1>ایران‌من</h1>
+    <p>روایتی از شکوه ایران؛ از گذشته تا امروز</p>
+    <button id="enterIraneman" class="welcome-enter" type="button">ورود به ایران‌من <span>←</span></button>
+  </div>
+</section>
+<div class="app-shell" aria-hidden="true">
 <header class="topbar"><div><div class="eyebrow">بازی بزرگ کشف ایران</div><h1>ایران‌من <span>✦</span></h1></div><button class="avatar" id="avatarBtn" aria-label="پروفایل">🧭</button></header>
 
 <main id="homeView" data-v="home">
@@ -73,4 +83,18 @@
 <script src="modules/quiz.js"></script>
 <script src="app.js"></script>
 <script src="modules/map.js"></script>
+<script>
+(function () {
+  const screen = document.getElementById('welcomeScreen');
+  const enter = document.getElementById('enterIraneman');
+  const app = document.querySelector('.app-shell');
+  if (!screen || !enter || !app) return;
+  enter.addEventListener('click', function () {
+    screen.classList.add('dismissed');
+    document.body.classList.remove('splash-active');
+    app.removeAttribute('aria-hidden');
+    window.setTimeout(function () { screen.hidden = true; }, 650);
+  });
+})();
+</script>
 </body></html>
