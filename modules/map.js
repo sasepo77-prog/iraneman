@@ -71,6 +71,7 @@ function stop(){
  const frame=$('mpVideo');if(frame)frame.remove();
  $('miniPlayer').classList.add('hidden');cur=null;
 }
+$('mpClose').onclick=stop;
 function refresh(){const seen=Store.get().seenP;Object.entries(byId).forEach(([id,el])=>el.classList.toggle('seen',seen.includes(id)));if(ready)$('mapNote').textContent='یک استان را لمس کن؛ استان‌های دیده‌شده روشن‌ترند.'}
 window.MapUI={load,play,stop,refresh};
 })();
