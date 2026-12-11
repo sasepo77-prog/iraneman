@@ -50,7 +50,7 @@ function play(id){
    box.insertBefore(audio,close);
   }
   audio.pause();
-  const relativePath=String(t.url).replace(/^\\/+/, '');
+  const relativePath=String(t.url).split('/').filter(Boolean).join('/');
   const sourceUrl=new URL(relativePath,ASSET_ROOT).href;
   audio.removeAttribute('src');
   audio.src=sourceUrl;
