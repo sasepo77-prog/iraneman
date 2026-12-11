@@ -26,15 +26,15 @@ async function load(){if(ready)return;const box=$('mapBox');
  }catch(e){box.innerHTML=`<div class="detail-section"><h3>فایل نقشه هنوز اضافه نشده</h3><p class="media-note">فایل SVG معتبر ۳۱ استان را با نام <b>iran-provinces.svg</b> در پوشه <b>web/assets</b> بگذار. هر مسیر (path) باید id یا نام استان (فارسی یا انگلیسی) یا کد ISO مانند IR-14 داشته باشد. منبع‌های آزاد مناسب: amCharts (CC BY 4.0، با ذکر نام) یا مخزن‌های MIT در GitHub. مرز استان‌ها را خودم نمی‌کشم تا نقشهٔ نادقیق نشان داده نشود.</p></div>`}}
 function label(id){const p=provs.find(x=>x.id===id);if(p)$('mapNote').textContent=`${p.name} · مرکز: ${p.capital}`;
  document.querySelectorAll('.prov-hit.hot').forEach(e=>e.classList.remove('hot'));byId[id]&&byId[id].classList.add('hot')}
-function pick(id){label(id);document.querySelectorAll('.prov-hit.sel').forEach(e=>e.classList.remove('sel'));byId[id]&&byId[id].classList.add('sel');play(id);ask(id)}
+function pick(id){label(id);document.querySelectorAll('.prov-hit.sel').forEach(e=>e.classList.remove('sel'));byId[id]&&byId[id].classList.add('sel');ask(id)}
 function ask(id){const p=provs.find(x=>x.id===id);if(!p)return;$('cfTitle').textContent=`استان ${p.name}`;$('cfText').textContent='آیا مطمئن هستید می‌خواهید وارد شوید؟';
- $('cfYes').onclick=()=>{$('confirmOverlay').classList.add('hidden');App.openProvince(id)};$('cfNo').onclick=()=>$('confirmOverlay').classList.add('hidden');$('confirmOverlay').classList.remove('hidden')}
+ $('cfYes').onclick=()=>{$('confirmOverlay').classList.add('hidden');play(id);App.openProvince(id)};$('cfNo').onclick=()=>$('confirmOverlay').classList.add('hidden');$('confirmOverlay').classList.remove('hidden')}
 function play(id){const list=music[id]||[],t=list.find(x=>x&&x.url),f=list[0];const p=provs.find(x=>x.id===id);
  if(!audio){audio=new Audio();audio.onended=()=>stop()}
  audio.pause();cur=id;
  if(!t){const name=p?p.name:'',q=encodeURIComponent((f&&(f.query||f.title)||name+' موسیقی محلی'));$('miniPlayer').classList.remove('hidden');
   $('mpText').innerHTML=f&&f.title?`🎵 ${esc(f.title)} — فایل صوتی هنوز ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">شنیدن آنلاین</a>`:`🎵 برای ${esc(name)} هنوز موسیقی ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">جست‌وجوی آنلاین</a>`;return}
- audio.src=t.url;$('mpText').textContent=`🎵 ${t.title||('موسیقی محلی '+(p?p.name:''))}${t.artist?' · '+t.artist:''}`;$('miniPlayer').classList.remove('hidden');
+ audio.src=new URL(t.url,document.baseURI).href;audio.load();$('mpText').textContent=`🎵 ${t.title||('موسیقی محلی '+(p?p.name:''))}${t.artist?' · '+t.artist:''}`;$('miniPlayer').classList.remove('hidden');
  audio.play().catch(()=>App.toast('پخش موسیقی ممکن نشد؛ اینترنت یا فایل را بررسی کن.'))}
 function stop(){if(audio)audio.pause();$('miniPlayer').classList.add('hidden')}
 $('mpClose').onclick=stop;
