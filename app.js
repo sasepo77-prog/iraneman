@@ -37,7 +37,7 @@ function saveImageCache(){
  try{localStorage.setItem(WIKI_IMAGE_CACHE_KEY,JSON.stringify(imageCache))}catch(_){}
 }
 function cleanWikiText(s){
- return String(s||'').normalize('NFC').replace(/[\\u200c\\u200f\\u202a-\\u202e]/g,' ').replace(/\\s+/g,' ').trim();
+ return String(s||'').normalize('NFC').replace(/[\u200c\u200f\u202a-\u202e]/g,' ').replace(/\s+/g,' ').trim();
 }
 async function findCommonsImage(query){
  const attempts=[query,query+' Iran'];
