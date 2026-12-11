@@ -29,15 +29,46 @@ function label(id){const p=provs.find(x=>x.id===id);if(p)$('mapNote').textConten
 function pick(id){label(id);document.querySelectorAll('.prov-hit.sel').forEach(e=>e.classList.remove('sel'));byId[id]&&byId[id].classList.add('sel');ask(id)}
 function ask(id){const p=provs.find(x=>x.id===id);if(!p)return;$('cfTitle').textContent=`استان ${p.name}`;$('cfText').textContent='آیا مطمئن هستید می‌خواهید وارد شوید؟';
  $('cfYes').onclick=()=>{$('confirmOverlay').classList.add('hidden');play(id);App.openProvince(id)};$('cfNo').onclick=()=>$('confirmOverlay').classList.add('hidden');$('confirmOverlay').classList.remove('hidden')}
-function play(id){const list=music[id]||[],t=list.find(x=>x&&x.url),f=list[0];const p=provs.find(x=>x.id===id);
- if(!audio){audio=new Audio();audio.onended=()=>stop()}
- audio.pause();cur=id;
- if(!t){const name=p?p.name:'',q=encodeURIComponent((f&&(f.query||f.title)||name+' موسیقی محلی'));$('miniPlayer').classList.remove('hidden');
-  $('mpText').innerHTML=f&&f.title?`🎵 ${esc(f.title)} — فایل صوتی هنوز ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">شنیدن آنلاین</a>`:`🎵 برای ${esc(name)} هنوز موسیقی ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">جست‌وجوی آنلاین</a>`;return}
- audio.src=new URL(t.url,document.baseURI).href;audio.load();$('mpText').textContent=`🎵 ${t.title||('موسیقی محلی '+(p?p.name:''))}${t.artist?' · '+t.artist:''}`;$('miniPlayer').classList.remove('hidden');
- audio.play().catch(()=>App.toast('پخش موسیقی ممکن نشد؛ اینترنت یا فایل را بررسی کن.'))}
-function stop(){if(audio)audio.pause();$('miniPlayer').classList.add('hidden')}
-$('mpClose').onclick=stop;
+function play(id){
+ const list=music[id]||[],t=list.find(x=>x&&(x.videoId||x.url)),f=list[0],p=provs.find(x=>x.id===id);
+ if(audio)audio.pause();
+ const box=$('miniPlayer'),title=$('mpText'),close=$('mpClose');
+ const oldFrame=$('mpVideo');if(oldFrame)oldFrame.remove();
+ cur=id;
+ if(t&&t.videoId){
+  const frame=document.createElement('iframe');
+  frame.id='mpVideo';
+  frame.title='موسیقی محلی '+(p?p.name:'ایران');
+  frame.width='200';frame.height='200';
+  frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; web-share');
+  frame.setAttribute('allowfullscreen','');
+  frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+  frame.style.cssText='display:block;width:200px;height:200px;max-width:100%;flex:0 0 200px;border:0;border-radius:12px;background:#000';
+  const start=Math.max(0,Number(t.startSeconds)||0);
+  frame.src='https://www.youtube.com/embed/'+encodeURIComponent(t.videoId)+'?autoplay=1&controls=1&playsinline=1&start='+start+'&rel=0';
+  title.textContent='🎵 '+(t.title||'موسیقی محلی')+(t.artist?' — '+t.artist:'')+(p?' · '+p.name:'');
+  title.style.flex='1 1 100%';box.style.flexWrap='wrap';close.style.alignSelf='flex-start';
+  box.insertBefore(frame,close);
+  box.classList.remove('hidden');
+  return;
+ }
+ if(t&&t.url){
+  if(!audio){audio=new Audio();audio.onended=()=>stop()}
+  audio.src=new URL(t.url,document.baseURI).href;audio.load();
+  title.textContent='🎵 '+(t.title||('موسیقی محلی '+(p?p.name:'')))+(t.artist?' · '+t.artist:'');
+  box.classList.remove('hidden');
+  audio.play().catch(()=>App.toast('پخش موسیقی ممکن نشد؛ اینترنت یا فایل را بررسی کن.'));
+  return;
+ }
+ const name=p?p.name:'',q=encodeURIComponent((f&&(f.query||f.title)||name+' موسیقی محلی'));
+ title.innerHTML=f&&f.title?\`🎵 \${esc(f.title)} — پخش آنلاین ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=\${q}">جست‌وجوی آنلاین</a>\`:\`🎵 برای \${esc(name)} هنوز موسیقی ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=\${q}">جست‌وجوی آنلاین</a>\`;
+ box.classList.remove('hidden');
+}
+function stop(){
+ if(audio)audio.pause();
+ const frame=$('mpVideo');if(frame)frame.remove();
+ $('miniPlayer').classList.add('hidden');cur=null;
+}
 function refresh(){const seen=Store.get().seenP;Object.entries(byId).forEach(([id,el])=>el.classList.toggle('seen',seen.includes(id)));if(ready)$('mapNote').textContent='یک استان را لمس کن؛ استان‌های دیده‌شده روشن‌ترند.'}
 window.MapUI={load,play,stop,refresh};
 })();
