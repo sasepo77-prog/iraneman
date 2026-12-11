@@ -378,15 +378,7 @@
       "جنگل ابر"
     ],
     "fact": "جنگل ابر در مرز اقلیم جنگلی و نیمه‌خشک، چشم‌اندازی شناخته‌شده دارد.",
-    "notablePeople": [
-      {
-        "name": "بایزید بسطامی",
-        "field": "عارف و صوفی",
-        "basis": "زادۀ بسطام؛ محل تولد در پژوهش ایرانیکا تصریح شده است.",
-        "source": "دانشنامه ایرانیکا، مدخل بایزید بسطامی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/bestami-bastami-bayazid-abu-yazid-tayfur-b/"
-      }
-    ]
+    "notablePeople": []
   },
   {
     "id": "sistan-baluchestan",
