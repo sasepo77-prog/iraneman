@@ -1889,3 +1889,202 @@ select {
     display: block;
     text-align: center;
 }
+
+/* -------------------- 37. Illustrated Encyclopedia Cards -------------------- */
+.wiki-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    background: linear-gradient(150deg, #1b3550, #10243a);
+    color: var(--text);
+    text-align: right;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.wiki-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-gold);
+    box-shadow: var(--shadow-md);
+}
+.wiki-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 148px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(245,197,107,.18), transparent 42%),
+        linear-gradient(135deg, #294a63, #12263c 70%);
+}
+.wiki-image::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    z-index: 1;
+    background: linear-gradient(transparent, rgba(4,13,24,.64));
+    pointer-events: none;
+}
+.wiki-image img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.01);
+    transition: opacity .35s ease, transform .5s ease;
+}
+.wiki-image.image-ready img {
+    opacity: 1;
+}
+.wiki-card:hover .wiki-image img {
+    transform: scale(1.055);
+}
+.wiki-image-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,.82);
+    font-size: 43px;
+    text-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+.wiki-image.image-ready .wiki-image-placeholder {
+    opacity: 0;
+}
+.wiki-image-credit {
+    position: absolute;
+    z-index: 2;
+    right: 10px;
+    bottom: 7px;
+    max-width: calc(100% - 20px);
+    overflow: hidden;
+    color: rgba(255,255,255,.83);
+    font-size: 9px;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 5px rgba(0,0,0,.6);
+}
+.wiki-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+    padding: 12px 13px 13px;
+}
+.wiki-card-content strong {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.9;
+}
+.wiki-card-content small {
+    display: block;
+    margin-top: 4px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+}
+.wiki-card-summary {
+    display: -webkit-box;
+    min-height: 3.8em;
+    margin-top: 7px;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.9;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.wiki-card-more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 900;
+}
+.wiki-card-more b {
+    font-size: 15px;
+}
+.wiki-image-large {
+    height: clamp(210px, 54vw, 360px);
+    margin-bottom: 14px;
+    border: 1px solid var(--line-gold);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+}
+.wiki-image-source {
+    position: absolute;
+    z-index: 3;
+    left: 9px;
+    bottom: 8px;
+    max-width: calc(100% - 18px);
+    padding: 4px 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+    background: rgba(4,13,24,.72);
+    color: #fff;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.wiki-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.wiki-source-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255,255,255,.04);
+    color: var(--cyan);
+    font-size: 11px;
+    text-decoration: none;
+}
+.editorial-note {
+    padding: 13px;
+    border: 1px solid rgba(245,197,107,.22);
+    border-radius: 15px;
+    background: rgba(245,197,107,.055);
+}
+.editorial-note h3 {
+    margin: 0 0 5px;
+    color: var(--gold-light);
+    font-size: 13px;
+}
+.editorial-note p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+}
+@media (max-width: 390px) {
+    .wiki-image { height: 118px; }
+    .wiki-card-content { padding: 10px; }
+    .wiki-card-content strong { font-size: 11px; }
+    .wiki-card-summary { font-size: 9px; }
+}
+@media (hover: none) {
+    .wiki-card:hover { transform: none; }
+}
