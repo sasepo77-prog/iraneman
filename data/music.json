@@ -1,33 +1,374 @@
 {
- "east-azarbaijan": [
-  {
-   "url": "assets/music/east-azarbaijan.mp3"
-  }
- ],
- "west-azarbaijan": [
-  {
-   "url": "assets/music/west-azarbaijan.mp3"
-  }
- ],
- "ardabil": [
-  {
-   "url": "assets/music/ardabil.mp3"
-  }
- ],
- "isfahan": [
-  {
-   "url": "assets/music/isfahan.mp3"
-  }
- ],
- "alborz": [
-  {
-   "url": "assets/music/alborz.mp3"
-  }
- ],
- "lorestan": [
-  {
-   "url": "assets/music/lorestan.mp3",
-   "title": "بزران"
-  }
- ]
+  "east-azarbaijan": [
+    {
+      "title": "حیدربابا",
+      "artist": "یعقوب ظروفچی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 1365,
+      "region": "مقامی آذری",
+      "selectionNote": "ترانه آذری؛ انتخابی شاخص برای فرهنگ موسیقایی آذربایجان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "west-azarbaijan": [
+    {
+      "title": "نسیم",
+      "artist": "لوسیک کوشیان",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 10147,
+      "region": "موسیقی ارمنی",
+      "selectionNote": "نمونه‌ای از میراث موسیقایی ارمنی در پهنه فرهنگی آذربایجان غربی.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "ardabil": [
+    {
+      "title": "ساری گلین",
+      "artist": "عالیم و فرغانه قاسیموف",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 5049,
+      "region": "مقامی آذری",
+      "selectionNote": "ترانه آذری شناخته‌شده و متناسب با سنت موسیقایی منطقه.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "isfahan": [
+    {
+      "title": "صابونات",
+      "artist": "امیر مهیار و محمدعلی کیانی‌نژاد",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 3242,
+      "region": "موسیقی جهرمی/فارس",
+      "selectionNote": "گزینه‌ای از موسیقی نواحی فلات مرکزی؛ نه یک قطعه اختصاصی اصفهان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "alborz": [
+    {
+      "title": "ملا ممد جان",
+      "artist": "عبدالرحیم ساربان",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 4422,
+      "region": "موسیقی فارسی‌زبان منطقه",
+      "selectionNote": "گزینه‌ای برای تنوع فرهنگی استان مهاجرپذیر البرز؛ نه ادعای خاستگاه محلی البرز.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "ilam": [
+    {
+      "title": "شیرین و شیرین",
+      "artist": "جلال محمدیان",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 5158,
+      "region": "مقامی کردی",
+      "selectionNote": "انتخابی از سنت موسیقی کردیِ مشترک در منطقه.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "bushehr": [
+    {
+      "title": "هله دان",
+      "artist": "محمود جهان",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 2519,
+      "region": "بندری بوشهری",
+      "selectionNote": "ترانه بندری پرنشاط و متناسب با فرهنگ ساحلی بوشهر.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "tehran": [
+    {
+      "title": "افسانه دل",
+      "artist": "بیژن کامکار و کیخسرو پورناظری",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 7013,
+      "region": "موسیقی مقامی کردی",
+      "selectionNote": "گزینش شنیداری از موسیقی نواحی رایج در فضای چندفرهنگی تهران؛ نه موسیقی بومی اختصاصی تهران.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "chaharmahal": [
+    {
+      "title": "گل بادینه",
+      "artist": "مسعود بختیاری",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 2111,
+      "region": "موسیقی بختیاری",
+      "selectionNote": "از نمونه‌های شناخته‌شده موسیقی بختیاری.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "south-khorasan": [
+    {
+      "title": "الله مزار",
+      "artist": "ایرج بسطامی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 5601,
+      "region": "موسیقی خراسانی",
+      "selectionNote": "از نغمه‌های شناخته‌شده خراسان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "razavi-khorasan": [
+    {
+      "title": "سرو خرامان",
+      "artist": "ابراهیم شریف‌زاده و حسین سمندری",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 0,
+      "region": "مقامی خراسان",
+      "selectionNote": "نمونه‌ای شاخص از موسیقی مقامی خراسان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "north-khorasan": [
+    {
+      "title": "درنا",
+      "artist": "سیما بینا",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 4080,
+      "region": "موسیقی کرمانجی",
+      "selectionNote": "متناسب با سنت کرمانجی خراسان شمالی.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "khuzestan": [
+    {
+      "title": "کنار رودخونه",
+      "artist": "وحید تاج",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 3467,
+      "region": "موسیقی دزفولی",
+      "selectionNote": "نمونه‌ای از موسیقی محلی دزفول در خوزستان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "zanjan": [
+    {
+      "title": "اوشاری",
+      "artist": "رسول قربانی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 9450,
+      "region": "موسیقی عاشیقی آذری",
+      "selectionNote": "نمونه‌ای از سنت عاشیقی آذریِ پیوندخورده با زنجان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "semnan": [
+    {
+      "title": "نوایی",
+      "artist": "ابراهیم شریف‌زاده",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 10403,
+      "region": "مقامی خراسانی",
+      "selectionNote": "گزینه‌ای منطقه‌ای برای شنیدن موسیقی مقامی همسایه؛ نه قطعه اختصاصی سمنان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "sistan-baluchestan": [
+    {
+      "title": "هوش نی من‌ئه‌را",
+      "artist": "شریپه سوتی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 1859,
+      "region": "موسیقی بلوچی",
+      "selectionNote": "نمونه‌ای از آواز بومی بلوچستان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "fars": [
+    {
+      "title": "تللرنه",
+      "artist": "مارال محمدی و تار علی قمصری",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 3610,
+      "region": "موسیقی قشقایی",
+      "selectionNote": "نمونه‌ای از موسیقی قشقاییِ فارس.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "qazvin": [
+    {
+      "title": "یا رب",
+      "artist": "سید خلیل عالی‌نژاد",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 6727,
+      "region": "موسیقی مقامی کردی",
+      "selectionNote": "گزینه‌ای از موسیقی مقامیِ شنیده‌شده در پهنه فرهنگی غرب و مرکز؛ نه قطعه اختصاصی قزوین.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "qom": [
+    {
+      "title": "حضور بهاری",
+      "artist": "پروین نمازی و حسین علیزاده",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 5993,
+      "region": "موسیقی کردی",
+      "selectionNote": "گزینش منطقه‌ای برای استان با هویت موسیقایی چندلایه؛ نه قطعه اختصاصی قم.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "kurdistan": [
+    {
+      "title": "مطرب مهتاب‌رو",
+      "artist": "شهرام ناظری و کیخسرو پورناظری",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 345,
+      "region": "مقامی کردی",
+      "selectionNote": "نمونه‌ای شاخص از موسیقی کردی.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "kerman": [
+    {
+      "title": "فاطلو",
+      "artist": "گروه رستاک",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 5381,
+      "region": "موسیقی کرمانی",
+      "selectionNote": "نمونه‌ای از موسیقی محلی کرمان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "kermanshah": [
+    {
+      "title": "سوزه سوزه",
+      "artist": "حسین فرجی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 3819,
+      "region": "موسیقی لکی",
+      "selectionNote": "نمونه‌ای از موسیقی لکیِ پیوندخورده با کرمانشاه و لرستان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "kohgiluyeh": [
+    {
+      "title": "گلم ای",
+      "artist": "محمد ملک‌مسعودی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 8350,
+      "region": "موسیقی بختیاری",
+      "selectionNote": "گزینه‌ای نزدیک به سنت موسیقی عشایری زاگرس؛ نه قطعه اختصاصی کهگیلویه.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "golestan": [
+    {
+      "title": "ایلدیریم",
+      "artist": "قلیچ انوری",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 1668,
+      "region": "موسیقی ترکمنی",
+      "selectionNote": "نمونه‌ای از موسیقی ترکمنیِ گلستان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "gilan": [
+    {
+      "title": "رعنا",
+      "artist": "فریدون پوررضا",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 2927,
+      "region": "موسیقی گیلکی",
+      "selectionNote": "ترانه شناخته‌شده گیلکی.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "lorestan": [
+    {
+      "title": "دایه دایه",
+      "artist": "رضا سقایی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 1153,
+      "region": "مقامی لری",
+      "selectionNote": "از شناخته‌شده‌ترین ترانه‌های لری.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "mazandaran": [
+    {
+      "title": "بانو جان",
+      "artist": "محمدرضا اسحاقی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 934,
+      "region": "موسیقی مازندرانی",
+      "selectionNote": "ترانه محلی مازندرانی.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "markazi": [
+    {
+      "title": "بیرام مبارک",
+      "artist": "عاشیق حیدر محمودی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 7690,
+      "region": "موسیقی عاشیقی همدان",
+      "selectionNote": "گزینه‌ای از سنت عاشیقی ناحیه مرکزی؛ نه قطعه اختصاصی استان مرکزی.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "hormozgan": [
+    {
+      "title": "موسیقی زار",
+      "artist": "عیسی باباقادری",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 7588,
+      "region": "موسیقی آیینی قشم",
+      "selectionNote": "نمونه‌ای از موسیقی آیینی جزیره قشم در هرمزگان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "hamadan": [
+    {
+      "title": "بیرام مبارک",
+      "artist": "عاشیق حیدر محمودی",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 7690,
+      "region": "عاشیقی همدانی",
+      "selectionNote": "نمونه‌ای مستقیم از موسیقی عاشیقی همدان.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ],
+  "yazd": [
+    {
+      "title": "لالایی",
+      "artist": "مینا دریس",
+      "videoId": "xTOCHvs7xU4",
+      "startSeconds": 5770,
+      "region": "موسیقی عربی جنوب ایران",
+      "selectionNote": "گزینه‌ای منطقه‌ای از جنوب ایران؛ نه قطعه اختصاصی یزد.",
+      "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+    }
+  ]
 }
