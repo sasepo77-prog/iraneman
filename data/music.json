@@ -1,0 +1,33 @@
+{
+ "east-azarbaijan": [
+  {
+   "url": "assets/music/east-azarbaijan.mp3"
+  }
+ ],
+ "west-azarbaijan": [
+  {
+   "url": "assets/music/west-azarbaijan.mp3"
+  }
+ ],
+ "ardabil": [
+  {
+   "url": "assets/music/ardabil.mp3"
+  }
+ ],
+ "isfahan": [
+  {
+   "url": "assets/music/isfahan.mp3"
+  }
+ ],
+ "alborz": [
+  {
+   "url": "assets/music/alborz.mp3"
+  }
+ ],
+ "lorestan": [
+  {
+   "url": "assets/music/lorestan.mp3",
+   "title": "بزران"
+  }
+ ]
+}
