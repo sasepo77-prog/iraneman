@@ -61,7 +61,9 @@ function play(id){
   return;
  }
  const name=p?p.name:'',q=encodeURIComponent((f&&(f.query||f.title)||name+' موسیقی محلی'));
- title.innerHTML=f&&f.title?\`🎵 \${esc(f.title)} — پخش آنلاین ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=\${q}">جست‌وجوی آنلاین</a>\`:\`🎵 برای \${esc(name)} هنوز موسیقی ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=\${q}">جست‌وجوی آنلاین</a>\`;
+ title.innerHTML=f&&f.title
+  ? '🎵 '+esc(f.title)+' — پخش آنلاین ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">جست‌وجوی آنلاین</a>'
+  : '🎵 برای '+esc(name)+' هنوز موسیقی ثبت نشده؛ <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">جست‌وجوی آنلاین</a>';
  box.classList.remove('hidden');
 }
 function stop(){
