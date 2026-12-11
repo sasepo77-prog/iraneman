@@ -5,7 +5,7 @@ const S=()=>Store.get();
 const NAV={home:'home',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
 const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
-const WIKI_IMAGE_CACHE_KEY='iraneman_wiki_images_v1';
+const WIKI_IMAGE_CACHE_KEY='iraneman_wiki_images_v2';
 const imageCache=(()=>{try{return JSON.parse(localStorage.getItem(WIKI_IMAGE_CACHE_KEY)||'{}')}catch(_){return {}}})();
 const escAttr=s=>esc(String(s||''));
 function isTemplateText(s){
@@ -18,7 +18,11 @@ function visibleWikiText(e){
  const facts=(Array.isArray(e.facts)?e.facts:[]).filter(x=>!isTemplateText(x));
  return {intro,body,facts,needsEditorial:!intro&&!body.length&&!facts.length};
 }
-function wikiImageQuery(e){const q=e.imageQuery||e.title||'';return /\bIran\b/i.test(q)?q:(q+' Iran');}
+function wikiImageQuery(e){return String(e.imageQuery||e.title||'').trim();}
+function wikiArticleUrl(e){
+ const title=String(e.wikipediaTitle||e.title||'').trim();
+ return 'https://fa.wikipedia.org/w/index.php?search='+encodeURIComponent(title)+'&title=ویژه:جستجو';
+}
 function imagePlaceholder(e){
  const c=(e.cat||'');
  if(/طبیعت|محیط/.test(c))return '🏞️';
@@ -32,32 +36,59 @@ function imagePlaceholder(e){
 function saveImageCache(){
  try{localStorage.setItem(WIKI_IMAGE_CACHE_KEY,JSON.stringify(imageCache))}catch(_){}
 }
+function cleanWikiText(s){
+ return String(s||'').normalize('NFC').replace(/[\\u200c\\u200f\\u202a-\\u202e]/g,' ').replace(/\\s+/g,' ').trim();
+}
 async function findCommonsImage(query){
- const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+query)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1000&format=json&origin=*';
- const response=await fetch(url,{headers:{Accept:'application/json'}});
- if(!response.ok)throw new Error('Commons API '+response.status);
- const json=await response.json(),pages=Object.values((json.query&&json.query.pages)||{});
- const valid=pages.map(p=>{
-   const info=(p.imageinfo||[])[0];if(!info||!info.thumburl)return null;
-   const ext=(p.title||'').split('.').pop().toLowerCase();
-   if(!['jpg','jpeg','png','webp'].includes(ext))return null;
-   const meta=info.extmetadata||{};
-   const plain=v=>String((v&&v.value)||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').trim();
-   return {url:info.thumburl,page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent((p.title||'').replace(/ /g,'_')),title:p.title||'',author:plain(meta.Artist)||plain(meta.Credit)||'',license:plain(meta.LicenseShortName)||'مجوز در صفحه منبع',description:plain(meta.ImageDescription)||''};
- }).filter(Boolean);
- if(!valid.length)return null;
- const terms=query.toLowerCase().split(/\s+/).filter(x=>x.length>2);
- valid.sort((a,b)=>{
-   const score=x=>terms.reduce((n,t)=>n+((x.title+' '+x.description).toLowerCase().includes(t)?1:0),0);
-   return score(b)-score(a);
- });
- return valid[0];
+ const attempts=[query,query+' Iran'];
+ for(const term of attempts){
+   const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(term)+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&format=json&origin=*';
+   const response=await fetch(url);
+   if(!response.ok)continue;
+   const json=await response.json();
+   const pages=Object.values((json.query&&json.query.pages)||{});
+   const valid=pages.map(p=>{
+     const info=(p.imageinfo||[])[0];if(!info||!info.thumburl)return null;
+     const ext=(p.title||'').split('.').pop().toLowerCase();
+     if(!['jpg','jpeg','png','webp'].includes(ext))return null;
+     const meta=info.extmetadata||{};
+     const plain=v=>cleanWikiText(String((v&&v.value)||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&'));
+     return {url:info.thumburl,page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent((p.title||'').replace(/ /g,'_')),title:p.title||'',author:plain(meta.Artist)||plain(meta.Credit)||'',license:plain(meta.LicenseShortName)||'مجوز در صفحه منبع',description:plain(meta.ImageDescription)||''};
+   }).filter(Boolean);
+   if(!valid.length)continue;
+   const wanted=cleanWikiText(query).toLowerCase().split(' ').filter(x=>x.length>2);
+   valid.sort((a,b)=>{
+     const score=x=>{
+       const hay=cleanWikiText(x.title+' '+x.description).toLowerCase();
+       return wanted.reduce((n,t)=>n+(hay.includes(t)?3:0),0)+(hay.includes('iran')?1:0);
+     };
+     return score(b)-score(a);
+   });
+   return valid[0];
+ }
+ return null;
+}
+async function findWikipediaImage(query){
+ const endpoints=['https://fa.wikipedia.org/w/api.php','https://en.wikipedia.org/w/api.php'];
+ for(const endpoint of endpoints){
+   try{
+     const url=endpoint+'?action=query&generator=search&gsrsearch='+encodeURIComponent(query)+'&gsrlimit=1&prop=pageimages|info&piprop=thumbnail&pithumbsize=900&inprop=url&format=json&origin=*';
+     const response=await fetch(url);if(!response.ok)continue;
+     const json=await response.json(),page=Object.values((json.query&&json.query.pages)||{})[0];
+     if(page&&page.thumbnail&&page.thumbnail.source)return {url:page.thumbnail.source,page:page.fullurl||('https://'+(endpoint.includes('fa.wikipedia')?'fa':'en')+'.wikipedia.org/wiki/'+encodeURIComponent(page.title||query).replace(/%20/g,'_')),title:page.title||query,author:'ویکی‌پدیا',license:'مجوز و شرایط استفاده در صفحه تصویر'};
+   }catch(_){}
+ }
+ return null;
 }
 async function resolveWikiImage(query){
- const key=String(query||'').trim().toLowerCase();
- if(imageCache[key]!==undefined)return imageCache[key];
- const found=await findCommonsImage(query);
- imageCache[key]=found||null;saveImageCache();return found;
+ const key=cleanWikiText(query).toLowerCase();
+ if(imageCache[key]!==undefined&&imageCache[key])return imageCache[key];
+ let found=null;
+ try{found=await findCommonsImage(query)}catch(_){}
+ if(!found)try{found=await findWikipediaImage(query)}catch(_){}
+ if(found){imageCache[key]=found;saveImageCache();}
+ else {delete imageCache[key];}
+ return found;
 }
 function wireWikiImages(root){
  const nodes=[...(root||document).querySelectorAll('[data-wiki-image]')];
@@ -68,18 +99,22 @@ function wireWikiImages(root){
      const result=await resolveWikiImage(query);
      if(!result){node.classList.add('image-missing');return}
      const img=node.querySelector('img');
-     if(img){img.src=result.url;img.alt=node.dataset.wikiTitle||query;img.loading='lazy';}
+     if(img){
+       img.onload=()=>node.classList.add('image-ready');
+       img.onerror=()=>{node.classList.remove('image-ready');node.classList.add('image-missing');};
+       img.src=result.url;img.alt=node.dataset.wikiTitle||query;img.loading='lazy';
+       if(img.complete&&img.naturalWidth>0)node.classList.add('image-ready');
+     }
      node.dataset.imageSource=result.page||'';
      node.dataset.imageAuthor=result.author||'';
      node.dataset.imageLicense=result.license||'';
-     node.classList.add('image-ready');
      const credit=node.querySelector('.wiki-image-credit');
-     if(credit){credit.textContent=result.author?('عکاس: '+result.author):'Wikimedia Commons';}
+     if(credit)credit.textContent=result.author?('تصویر: '+result.author):'Wikimedia';
      if(node.classList.contains('wiki-image-large')&&!node.querySelector('.wiki-image-source')){
        const source=document.createElement('a');
        source.className='wiki-image-source';source.href=result.page||'https://commons.wikimedia.org/';
        source.target='_blank';source.rel='noopener';
-       source.textContent='منبع تصویر: Wikimedia Commons'+(result.author?' · '+result.author:'')+(result.license?' · '+result.license:'');
+       source.textContent='منبع تصویر: '+(result.author||'Wikimedia')+(result.license?' · '+result.license:'');
        node.appendChild(source);
      }
    }catch(_){node.classList.add('image-missing')}
@@ -87,7 +122,7 @@ function wireWikiImages(root){
  if('IntersectionObserver' in window){
    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
      if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target)}
-   }),{rootMargin:'350px'});
+   }),{rootMargin:'700px'});
    nodes.forEach(n=>observer.observe(n));
  }else nodes.forEach(load);
 }
@@ -96,7 +131,7 @@ function imageMarkup(e,large=false){
  return `<div class="wiki-image${large?' wiki-image-large':''}" data-wiki-image data-wiki-query="${escAttr(q)}" data-wiki-title="${escAttr(e.title)}">
    <img alt="${escAttr(e.title)}" loading="lazy" />
    <span class="wiki-image-placeholder">${imagePlaceholder(e)}</span>
-   <span class="wiki-image-credit">تصویر از ویکی‌مدیا</span>
+   <span class="wiki-image-credit">در حال دریافت تصویر…</span>
  </div>`;
 }
 
@@ -151,15 +186,15 @@ function renderWiki(){const q=$('wikiSearch').value.trim();
  $('wikiList').innerHTML=w.map(e=>{
    const text=visibleWikiText(e);
    const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
-   return `<button class="wiki-card" data-ref="w:${escAttr(e.id)}">
+   return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(e.title)} در ویکی‌پدیای فارسی">
      ${imageMarkup(e)}
      <span class="wiki-card-content">
-       <strong>${S().seenW.includes(e.id)?'✅':'📖'} ${esc(e.title)}</strong>
+       <strong>📖 ${esc(e.title)}</strong>
        <small>${esc(e.cat||'دانشنامه ایران')}</small>
        <span class="wiki-card-summary">${esc(summary)}</span>
-       <span class="wiki-card-more">مشاهده مطلب <b>←</b></span>
+       <span class="wiki-card-more">مطالعه در ویکی‌پدیا <b>↗</b></span>
      </span>
-   </button>`;
+   </a>`;
  }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')||'<p class="muted">موردی پیدا نشد.</p>';
  wireWikiImages($('wikiList'));
 }
