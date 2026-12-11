@@ -27,15 +27,71 @@
         "name": "پروین اعتصامی",
         "field": "شاعر",
         "basis": "زادۀ تبریز؛ ۱۶ مارس ۱۹۰۷.",
-        "source": "دانشنامه ایرانیکا، مدخل پروین اعتصامی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/etesami-parvin/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D9%BE%D8%B1%D9%88%DB%8C%D9%86%20%D8%A7%D8%B9%D8%AA%D8%B5%D8%A7%D9%85%DB%8C"
       },
       {
         "name": "احمد بهائی تبریزی",
         "field": "خوشنویس و شاعر",
         "basis": "زادۀ تبریز؛ ۱۸۷۴.",
-        "source": "دانشنامه ایرانیکا، مدخل احمد بهائی تبریزی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/bahai-tabrizi/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A8%D9%87%D8%A7%D8%A6%DB%8C%20%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2%DB%8C"
+      },
+      {
+        "name": "ستارخان",
+        "field": "رهبر جنبش مشروطه",
+        "basis": "زادۀ سردارکندی در منطقه قره‌داغ آذربایجان؛ مقاله ویکی‌پدیا محل تولد را سردارکندی ثبت می‌کند و از پیوند تاریخی او با تبریز یاد می‌کند.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sattar_Khan"
+      },
+      {
+        "name": "باقرخان",
+        "field": "از رهبران جنبش مشروطه",
+        "basis": "از چهره‌های برخاسته از تبریز و از رهبران مقاومت مشروطه‌خواهان تبریز.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bagher_Khan"
+      },
+      {
+        "name": "محمدحسین شهریار",
+        "field": "شاعر",
+        "basis": "زادۀ تبریز؛ شاعر فارسی‌سرا و ترکی‌سرای معاصر.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shahriar_(poet)"
+      },
+      {
+        "name": "صمد بهرنگی",
+        "field": "نویسنده و پژوهشگر فرهنگ عامه",
+        "basis": "زادۀ محله چرنداب تبریز؛ نویسنده، مترجم و گردآورندۀ قصه‌های آذربایجان.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Samad_Behrangi"
+      },
+      {
+        "name": "احمد کسروی",
+        "field": "تاریخ‌نگار، زبان‌شناس و نویسنده",
+        "basis": "زادۀ حکم‌آوار در حومۀ تبریز.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ahmad_Kasravi"
+      },
+      {
+        "name": "حسن رشدیه",
+        "field": "پیشگام آموزش نوین",
+        "basis": "زادۀ تبریز؛ از بنیان‌گذاران مدارس نوین در ایران.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hassan_Roshdieh"
+      },
+      {
+        "name": "غلامحسین ساعدی",
+        "field": "نویسنده و نمایشنامه‌نویس",
+        "basis": "زادۀ تبریز؛ نویسندۀ داستان و نمایشنامه.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gholam-Hossein_Sa'edi"
+      },
+      {
+        "name": "ایرج میرزا",
+        "field": "شاعر",
+        "basis": "زادۀ تبریز؛ از شاعران برجستۀ دورۀ مشروطه.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Iraj_Mirza"
       }
     ]
   },
@@ -61,7 +117,22 @@
       "منطقه حفاظت‌شده مراکان"
     ],
     "fact": "تخت سلیمان از محوطه‌های مهم باستانی ایران و میراث جهانی یونسکو است.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "ژاله آموزگار",
+        "field": "زبان‌شناس و پژوهشگر فرهنگ ایران باستان",
+        "basis": "زادۀ خوی؛ استاد و پژوهشگر زبان‌های باستانی و اسطوره‌شناسی ایران.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%DA%98%D8%A7%D9%84%D9%87%20%D8%A2%D9%85%D9%88%D8%B2%DA%AF%D8%A7%D8%B1"
+      },
+      {
+        "name": "محمد قاضی",
+        "field": "مترجم و نویسنده",
+        "basis": "زادۀ مهاباد؛ از مترجمان برجستۀ ادبیات جهان به فارسی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mohammad_Ghazi"
+      }
+    ]
   },
   {
     "id": "ardabil",
@@ -85,7 +156,22 @@
       "جنگل فندقلو"
     ],
     "fact": "مجموعه شیخ صفی‌الدین اردبیلی در فهرست میراث جهانی یونسکو قرار دارد.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "صفی‌الدین اردبیلی",
+        "field": "عارف، شاعر و بنیان‌گذار طریقت صفویه",
+        "basis": "زادۀ اردبیل؛ در اردبیل درگذشت و آرامگاهش نیز در همین شهر است.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Safi-ad-Din_Ardabili"
+      },
+      {
+        "name": "شاه اسماعیل یکم",
+        "field": "پادشاه و بنیان‌گذار دولت صفوی",
+        "basis": "زادۀ اردبیل؛ بنیان‌گذار سلسلۀ صفوی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ismail_I"
+      }
+    ]
   },
   {
     "id": "isfahan",
@@ -108,7 +194,36 @@
       "پارک ملی کلاه‌قاضی"
     ],
     "fact": "میدان نقش جهان یکی از شناخته‌شده‌ترین مجموعه‌های تاریخی ثبت‌شده در میراث جهانی است.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "محمدعلی جمال‌زاده",
+        "field": "نویسنده و داستان‌نویس",
+        "basis": "زادۀ اصفهان؛ از پیشگامان داستان کوتاه فارسی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mohammad-Ali_Jamalzadeh"
+      },
+      {
+        "name": "هوشنگ گلشیری",
+        "field": "نویسنده و منتقد ادبی",
+        "basis": "زادۀ اصفهان؛ از چهره‌های اثرگذار داستان‌نویسی معاصر.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Houshang_Golshiri"
+      },
+      {
+        "name": "حمید مصدق",
+        "field": "شاعر و حقوقدان",
+        "basis": "زادۀ شهرضا در استان اصفهان؛ شاعر معاصر.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hamid_Mosadegh"
+      },
+      {
+        "name": "ادیب برومند",
+        "field": "شاعر و حقوق‌دان",
+        "basis": "زادۀ گز در استان اصفهان؛ شاعر و فعال فرهنگی و سیاسی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Adib_Boroumand"
+      }
+    ]
   },
   {
     "id": "alborz",
@@ -154,7 +269,15 @@
       "دره ارغوان"
     ],
     "fact": "بخش بزرگی از چشم‌انداز طبیعی ایلام با رشته‌کوه زاگرس پیوند دارد.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "نوید محمدزاده",
+        "field": "بازیگر",
+        "basis": "زادۀ ایلام؛ بازیگر سینما و تئاتر.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Navid_Mohammadzadeh"
+      }
+    ]
   },
   {
     "id": "bushehr",
@@ -182,8 +305,15 @@
         "name": "صادق چوبک",
         "field": "نویسنده و داستان‌نویس",
         "basis": "زادۀ بوشهر؛ ۵ اوت ۱۹۱۶.",
-        "source": "دانشنامه ایرانیکا، مدخل صادق چوبک",
-        "sourceUrl": "https://www.iranicaonline.org/articles/chubak-sadeq/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%B5%D8%A7%D8%AF%D9%82%20%DA%86%D9%88%D8%A8%DA%A9"
+      },
+      {
+        "name": "علی باباچاهی",
+        "field": "شاعر، منتقد ادبی و پژوهشگر",
+        "basis": "زادۀ کنگان در استان بوشهر؛ شاعر و منتقد ادبی معاصر.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ali_Babachahi"
       }
     ]
   },
@@ -208,7 +338,57 @@
       "پارک ملی لار"
     ],
     "fact": "کاخ گلستان از آثار ثبت‌شده ایران در فهرست میراث جهانی یونسکو است.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "صادق هدایت",
+        "field": "نویسنده و مترجم",
+        "basis": "زادۀ تهران؛ از بنیان‌گذاران داستان‌نویسی نوین فارسی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sadegh_Hedayat"
+      },
+      {
+        "name": "فروغ فرخزاد",
+        "field": "شاعر و فیلم‌ساز",
+        "basis": "زادۀ تهران؛ از چهره‌های اثرگذار شعر معاصر فارسی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Forough_Farrokhzad"
+      },
+      {
+        "name": "احمد شاملو",
+        "field": "شاعر، نویسنده و مترجم",
+        "basis": "زادۀ تهران؛ از چهره‌های اصلی شعر سپید فارسی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ahmad_Shamlou"
+      },
+      {
+        "name": "جلال آل‌احمد",
+        "field": "نویسنده و منتقد اجتماعی",
+        "basis": "زادۀ تهران؛ نویسنده و جستارنویس معاصر.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jalal_Ale_Ahmad"
+      },
+      {
+        "name": "سیمین بهبهانی",
+        "field": "شاعر",
+        "basis": "زادۀ تهران؛ از چهره‌های برجستۀ غزل معاصر.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Simin_Behbahani"
+      },
+      {
+        "name": "محمود حسابی",
+        "field": "فیزیک‌دان و استاد دانشگاه",
+        "basis": "زادۀ تهران؛ از چهره‌های شناخته‌شدۀ آموزش فیزیک در ایران.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mahmoud_Hessabi"
+      },
+      {
+        "name": "آلنوش طریان",
+        "field": "اخترفیزیک‌دان",
+        "basis": "زادۀ تهران؛ از پیشگامان اخترفیزیک و آموزش دانشگاهی علوم در ایران.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Alenush_Terian"
+      }
+    ]
   },
   {
     "id": "chaharmahal",
@@ -277,7 +457,29 @@
       "کوه‌های بینالود"
     ],
     "fact": "آرامگاه فردوسی در توس، یادآور جایگاه شاهنامه در فرهنگ ایرانی است.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "ابوالقاسم فردوسی",
+        "field": "شاعر و سرایندۀ شاهنامه",
+        "basis": "زادۀ روستای پاژ در ناحیۀ توس، در استان خراسان رضوی کنونی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ferdowsi"
+      },
+      {
+        "name": "عمر خیام",
+        "field": "ریاضی‌دان، ستاره‌شناس و شاعر",
+        "basis": "زادۀ نیشابور در خراسان؛ آرامگاهش نیز در نیشابور است.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Omar_Khayyam"
+      },
+      {
+        "name": "عطار نیشابوری",
+        "field": "شاعر و عارف",
+        "basis": "منسوب به نیشابور؛ زادگاه در منابع به ناحیۀ کَدکنِ نیشابور نسبت داده می‌شود.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Attar_of_Nishapur"
+      }
+    ]
   },
   {
     "id": "north-khorasan",
@@ -329,8 +531,15 @@
         "name": "احمد محمود",
         "field": "رمان‌نویس و داستان‌نویس",
         "basis": "زادۀ اهواز؛ ۲۶ دسامبر ۱۹۳۱.",
-        "source": "دانشنامه ایرانیکا، مدخل احمد محمود",
-        "sourceUrl": "https://www.iranicaonline.org/articles/mahmud-ahmad/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A7%D8%AD%D9%85%D8%AF%20%D9%85%D8%AD%D9%85%D9%88%D8%AF"
+      },
+      {
+        "name": "ناصر تقوایی",
+        "field": "نویسنده، فیلم‌ساز و فیلمنامه‌نویس",
+        "basis": "زادۀ آبادان؛ نویسنده و فیلم‌ساز برجستۀ سینمای ایران.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nasser_Taghvai"
       }
     ]
   },
@@ -430,15 +639,15 @@
         "name": "حافظ شیرازی",
         "field": "شاعر",
         "basis": "زادۀ شیراز؛ حدود ۱۳۱۵ میلادی؛ در شیراز درگذشت.",
-        "source": "دانشنامه ایرانیکا، حافظ، زندگی و زمانه",
-        "sourceUrl": "https://www.iranicaonline.org/articles/hafez-ii/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%AD%D8%A7%D9%81%D8%B8%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2%DB%8C"
       },
       {
         "name": "سعدی شیرازی",
         "field": "شاعر و نویسنده",
         "basis": "زادۀ شیراز؛ حدود ۱۲۱۰ میلادی؛ در شیراز درگذشت.",
-        "source": "دانشنامه ایرانیکا، مدخل سعدی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/sadi-sirazi/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%B3%D8%B9%D8%AF%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2%DB%8C"
       }
     ]
   },
@@ -469,15 +678,29 @@
         "name": "عارف قزوینی",
         "field": "شاعر و تصنیف‌ساز",
         "basis": "زادۀ قزوین؛ زندگی‌نامه تخصصی ایرانیکا محل تولد را قزوین ثبت می‌کند.",
-        "source": "دانشنامه ایرانیکا، عارف قزوینی، زندگی و شعر",
-        "sourceUrl": "https://www.iranicaonline.org/articles/%CA%BFaref-qazvini/i-life-and-poetry/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%B9%D8%A7%D8%B1%D9%81%20%D9%82%D8%B2%D9%88%DB%8C%D9%86%DB%8C"
       },
       {
         "name": "میر یحیی سیفی قزوینی",
         "field": "مورخ",
         "basis": "زادۀ قزوین؛ ۲۰ ژانویه ۱۴۸۱.",
-        "source": "دانشنامه ایرانیکا، مدخل سیفی قزوینی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/sayfi-qazvini/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D9%85%DB%8C%D8%B1%20%DB%8C%D8%AD%DB%8C%DB%8C%20%D8%B3%DB%8C%D9%81%DB%8C%20%D9%82%D8%B2%D9%88%DB%8C%D9%86%DB%8C"
+      },
+      {
+        "name": "عبید زاکانی",
+        "field": "شاعر و طنزپرداز",
+        "basis": "زادۀ قزوین؛ شاعر و نویسندۀ طنزپرداز سدۀ هشتم هجری.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Obeid_Zakani"
+      },
+      {
+        "name": "حمدالله مستوفی",
+        "field": "تاریخ‌نگار و جغرافی‌دان",
+        "basis": "زادۀ قزوین؛ مؤلف تاریخ گزیده و نزهةالقلوب.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hamdallah_Mostawfi"
       }
     ]
   },
@@ -526,7 +749,22 @@
       "کوه آبیدر"
     ],
     "fact": "موسیقی کردی از عناصر برجسته هویت فرهنگی این منطقه است.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "مستوره اردلان",
+        "field": "شاعر، تاریخ‌نگار و نویسنده",
+        "basis": "زادۀ سنندج؛ از زنان تاریخ‌نگار و ادیب دورۀ قاجار.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mastoureh_Ardalan"
+      },
+      {
+        "name": "بابامردوخ روحانی",
+        "field": "عالم دینی و نویسنده",
+        "basis": "زادۀ کشتَر در منطقۀ کردستان؛ نویسنده و پژوهشگر دینی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A8%D8%A7%D8%A8%D8%A7%D9%85%D8%B1%D8%AF%D9%88%D8%AE%20%D8%B1%D9%88%D8%AD%D8%A7%D9%86%DB%8C"
+      }
+    ]
   },
   {
     "id": "kerman",
@@ -551,7 +789,22 @@
       "کوه هزار"
     ],
     "fact": "ارگ بم و باغ شاهزاده ماهان در فهرست میراث جهانی یونسکو ثبت شده‌اند.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "هوشنگ مرادی کرمانی",
+        "field": "نویسنده",
+        "basis": "زادۀ سیرچ در استان کرمان؛ نویسندۀ برجستۀ ادبیات کودک و نوجوان.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Houshang_Moradi_Kermani"
+      },
+      {
+        "name": "محمدابراهیم باستانی پاریزی",
+        "field": "تاریخ‌نگار و نویسنده",
+        "basis": "زادۀ پاریز در استان کرمان؛ تاریخ‌نگار و نویسندۀ آثار متعدد در تاریخ ایران.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mohammad_Ebrahim_Bastani_Parizi"
+      }
+    ]
   },
   {
     "id": "kermanshah",
@@ -575,7 +828,22 @@
       "سراب نیلوفر"
     ],
     "fact": "کتیبه بیستون از آثار ثبت‌شده در میراث جهانی یونسکو است.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "علی‌اشرف درویشیان",
+        "field": "نویسنده و داستان‌نویس",
+        "basis": "زادۀ کرمانشاه؛ نویسندۀ داستان و پژوهشگر فرهنگ عامه.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ali_Ashraf_Darvishian"
+      },
+      {
+        "name": "ابوالقاسم لاهوتی",
+        "field": "شاعر و فعال سیاسی",
+        "basis": "زادۀ کرمانشاه؛ شاعر فارسی‌زبان و فعال سیاسی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Abolqasem_Lahouti"
+      }
+    ]
   },
   {
     "id": "kohgiluyeh",
@@ -644,7 +912,29 @@
       "جنگل‌های هیرکانی"
     ],
     "fact": "رشت در شبکه شهرهای خلاق یونسکو در حوزه خوراک‌شناسی شناخته شده است.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "میرزا کوچک‌خان جنگلی",
+        "field": "رهبر نهضت جنگل",
+        "basis": "زادۀ رشت؛ رهبر جنبش جنگل در گیلان.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mirza_Kuchik_Khan"
+      },
+      {
+        "name": "ابراهیم پورداوود",
+        "field": "ایران‌شناس، استاد دانشگاه و مترجم",
+        "basis": "زادۀ رشت؛ پژوهشگر فرهنگ ایران باستان و مترجم اوستا.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ebrahim_Pourdavoud"
+      },
+      {
+        "name": "هوشنگ ابتهاج (سایه)",
+        "field": "شاعر",
+        "basis": "زادۀ رشت؛ شاعر غزل‌سرا و از چهره‌های شعر معاصر.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Houshang_Ebtehaj"
+      }
+    ]
   },
   {
     "id": "lorestan",
@@ -668,7 +958,22 @@
       "آبشار بیشه"
     ],
     "fact": "قلعه فلک‌الافلاک از شاخص‌ترین بناهای تاریخی خرم‌آباد است.",
-    "notablePeople": []
+    "notablePeople": [
+      {
+        "name": "عبدالحسین زرین‌کوب",
+        "field": "تاریخ‌نگار، ادیب و منتقد ادبی",
+        "basis": "زادۀ بروجرد در استان لرستان؛ پژوهشگر تاریخ و ادبیات ایران.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Abdolhossein_Zarrinkoub"
+      },
+      {
+        "name": "سیدجعفر شهیدی",
+        "field": "پژوهشگر تاریخ اسلام و ادیب",
+        "basis": "زادۀ بروجرد در استان لرستان؛ استاد دانشگاه و پژوهشگر تاریخ و زبان فارسی.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jafar_Shahidi"
+      }
+    ]
   },
   {
     "id": "mazandaran",
@@ -696,8 +1001,8 @@
         "name": "نیما یوشیج",
         "field": "شاعر و بنیان‌گذار شعر نو فارسی",
         "basis": "زادۀ یوش در شهرستان نور مازندران؛ ۱۱ نوامبر ۱۸۹۷.",
-        "source": "دانشنامه ایرانیکا، مدخل نیما یوشیج",
-        "sourceUrl": "https://www.iranicaonline.org/articles/nima-yusij/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D9%86%DB%8C%D9%85%D8%A7%20%DB%8C%D9%88%D8%B4%DB%8C%D8%AC"
       }
     ]
   },
@@ -727,8 +1032,8 @@
         "name": "روح‌الله موسوی خمینی",
         "field": "فقیه و رهبر سیاسی",
         "basis": "زادۀ خمین؛ ۱۹۰۲.",
-        "source": "دانشنامه ایرانیکا، مدخل خمینی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/khomeini/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%B1%D9%88%D8%AD%E2%80%8C%D8%A7%D9%84%D9%84%D9%87%20%D9%85%D9%88%D8%B3%D9%88%DB%8C%20%D8%AE%D9%85%DB%8C%D9%86%DB%8C"
       }
     ]
   },
@@ -782,22 +1087,22 @@
         "name": "ابوعلی سینا",
         "field": "پزشک و فیلسوف",
         "basis": "زادۀ افشنه در نزدیکی بخارا؛ در ۱۰۳۷ میلادی در همدان درگذشت و همان‌جا به خاک سپرده شد. درج بر پایه استثنای محل مرگ و آرامگاه.",
-        "source": "دانشنامه ایرانیکا، زندگی‌نامه ابن‌سینا",
-        "sourceUrl": "https://www.iranicaonline.org/articles/avicenna-ii/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A7%D8%A8%D9%88%D8%B9%D9%84%DB%8C%20%D8%B3%DB%8C%D9%86%D8%A7"
       },
       {
         "name": "ابوالعلاء همدانی",
         "field": "دانشمند علوم قرآن و حدیث",
         "basis": "زادۀ همدان در ۱۰۹۰ میلادی؛ در ۱۱۷۳ میلادی درگذشت.",
-        "source": "دانشنامه ایرانیکا، مدخل ابوالعلاء همدانی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/abul-ala-hamadani-hasan-b/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A7%D8%A8%D9%88%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%A1%20%D9%87%D9%85%D8%AF%D8%A7%D9%86%DB%8C"
       },
       {
         "name": "کلیم کاشانی",
         "field": "شاعر",
         "basis": "زادۀ همدان؛ حدود ۱۵۸۱ تا ۱۵۸۵ میلادی.",
-        "source": "دانشنامه ایرانیکا، مدخل کلیم کاشانی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/kalim-kasani/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%DA%A9%D9%84%DB%8C%D9%85%20%DA%A9%D8%A7%D8%B4%D8%A7%D9%86%DB%8C"
       }
     ]
   },
@@ -828,8 +1133,29 @@
         "name": "وحشی بافقی",
         "field": "شاعر",
         "basis": "زادۀ بافق؛ حدود ۱۵۳۲ میلادی؛ در یزد درگذشت.",
-        "source": "دانشنامه ایرانیکا، مدخل وحشی بافقی",
-        "sourceUrl": "https://www.iranicaonline.org/articles/vahshi-bafqi/"
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D9%88%D8%AD%D8%B4%DB%8C%20%D8%A8%D8%A7%D9%81%D9%82%DB%8C"
+      },
+      {
+        "name": "محمد فرخی یزدی",
+        "field": "شاعر و روزنامه‌نگار",
+        "basis": "زادۀ یزد؛ شاعر و روزنامه‌نگار دورۀ مشروطه.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mohammad_Farrokhi_Yazdi"
+      },
+      {
+        "name": "مهدی آذر یزدی",
+        "field": "نویسنده",
+        "basis": "زادۀ خرمشاه یزد؛ نویسندۀ مجموعه قصه‌های خوب برای بچه‌های خوب.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mehdi_Azar_Yazdi"
+      },
+      {
+        "name": "عبدالکریم حائری یزدی",
+        "field": "فقیه و مرجع دینی",
+        "basis": "زادۀ مهرجرد در شهرستان میبدِ استان یزد؛ بنیان‌گذار حوزۀ علمیۀ قم.",
+        "source": "ویکی‌پدیای فارسی یا انگلیسی",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Abdolkarim_Haeri_Yazdi"
       }
     ]
   }
