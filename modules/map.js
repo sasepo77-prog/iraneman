@@ -44,8 +44,9 @@ function play(id){
   frame.setAttribute('allowfullscreen','');
   frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   frame.style.cssText='display:block;width:200px;height:200px;max-width:100%;flex:0 0 200px;border:0;border-radius:12px;background:#000';
-  const start=Math.max(0,Number(t.startSeconds)||0);
-  frame.src='https://www.youtube.com/embed/'+encodeURIComponent(t.videoId)+'?autoplay=1&controls=1&playsinline=1&start='+start+'&rel=0';
+  const start=Math.max(0,Number(t.startSeconds)||0),end=Number(t.endSeconds)||0;
+  const endParam=end>start?'&end='+end:'';
+  frame.src='https://www.youtube.com/embed/'+encodeURIComponent(t.videoId)+'?autoplay=1&controls=1&playsinline=1&start='+start+endParam+'&rel=0';
   title.textContent='🎵 '+(t.title||'موسیقی محلی')+(t.artist?' — '+t.artist:'')+(p?' · '+p.name:'');
   title.style.flex='1 1 100%';box.style.flexWrap='wrap';close.style.alignSelf='flex-start';
   box.insertBefore(frame,close);
