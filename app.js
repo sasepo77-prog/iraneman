@@ -37,8 +37,6 @@ function normalizeWikiTitle(value){
 async function resolveWikipediaArticle(e){
  const raw=cleanWikiText(String(e.wikipediaTitle||e.title||''));
  if(!raw)return null;
- const province=provinceNameForWiki(e.loc||'');
- const cityLike=/^شهر\s/.test(raw)||/شهرها و جغرافیای انسانی/.test(e.cat||'');
  const base=cleanWikiText(raw
   .replace(/^شهر\s+/,'')
   .replace(/[,،]\s*(استان|تهران|ایران).*$/,''));
@@ -65,7 +63,6 @@ async function resolveWikipediaArticle(e){
   // مقاله هم‌نام یا مقصد یک تغییرمسیر رسمی ویکی‌پدیا؛
   // هیچ نتیجه جست‌وجوی تقریبی یا صفحه عمومی استان پذیرفته نمی‌شود.
   if(target===norm||wasOfficialRedirect){
-   if(cityLike&&province&&target===normalizeWikiTitle(province))return null;
    return page.fullurl||makeUrl(page.title||base);
   }
   return null;
