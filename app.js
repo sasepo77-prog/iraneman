@@ -80,6 +80,8 @@ async function resolveWikipediaArticle(e){
  }
  return null;
 }
+const wikiValidationCache=new Map();
+let wikiValidationRenderToken=0;
 async function validateWikipediaCards(items){
  const groups=new Map();
  const keyFor=x=>cleanWikiText(x).toLocaleLowerCase('fa');
@@ -94,8 +96,13 @@ async function validateWikipediaCards(items){
    }catch(_){}
   }
   if(!title)continue;
+  const key=keyFor(title),cacheKey=api+'|'+key;
+  if(wikiValidationCache.has(cacheKey)){
+   if(wikiValidationCache.get(cacheKey))valid.add(item);
+   continue;
+  }
   if(!groups.has(api))groups.set(api,[]);
-  groups.get(api).push({item,title,key:keyFor(title)});
+  groups.get(api).push({item,title,key,cacheKey});
  }
  const valid=new Set();
  try{
@@ -113,7 +120,9 @@ async function validateWikipediaCards(items){
      const direct=byTitle.get(entry.key);
      const redirected=redirects.find(x=>keyFor(x.from)===entry.key);
      const target=redirected?byTitle.get(keyFor(redirected.to)):null;
-     if(direct||target)valid.add(entry.item);
+     const ok=!!(direct||target);
+     wikiValidationCache.set(entry.cacheKey,ok);
+     if(ok)valid.add(entry.item);
     }
    }
   }
@@ -380,6 +389,17 @@ async function renderWiki(){if(!wikiLoaded)return;const token=++wikiRenderToken;
    </a>`;
  }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')+(w.length>wikiShown?`<button class="filter wide" id="wikiLoadMore" type="button">نمایش ۴۰ مدخل دیگر (${fa(w.length-wikiShown)} باقی‌مانده)</button>`:'')||'<p class="muted">موردی پیدا نشد.</p>';
  wireWikiImages($('wikiList'));
+ const validationToken=++wikiValidationRenderToken;
+ validateWikipediaCards(shown).then(result=>{
+  if(!result.checked||validationToken!==wikiValidationRenderToken)return;
+  const validTitles=new Set(result.items.map(x=>normalizeWikiTitle(x.wikipediaTitle||x.title||'')));
+  $('wikiList').querySelectorAll('[data-wiki-open="1"]').forEach(card=>{
+   if(!validTitles.has(normalizeWikiTitle(card.dataset.wikiArticleTitle||'')))card.remove();
+  });
+  if(!$('wikiList').querySelector('.wiki-card')&&!$('wikiList').querySelector('.province-card')&&!$('wikiList').querySelector('#wikiLoadMore')){
+   $('wikiList').innerHTML='<p class="muted">برای این عبارت، مقاله مستقل و دقیقی در ویکی‌پدیای فارسی پیدا نشد.</p>';
+  }
+ }).catch(()=>{});
 }
 async function openWiki(id){try{await ensureWiki()}catch(_){toast('بارگذاری دانشنامه ناموفق بود؛ دوباره تلاش کن.');return}const e=wiki.find(x=>x.id===id);if(!e)return;curWiki=id;const s=S();
  if(!s.seenW.includes(id))s.seenW.push(id);s.lastRead='w:'+id;Store.save();checkBadges();render();
