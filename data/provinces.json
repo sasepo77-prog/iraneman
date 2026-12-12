@@ -21,14 +21,14 @@
         "field": "شاعر",
         "basis": "زادۀ تبریز؛ ۱۶ مارس ۱۹۰۷.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D9%BE%D8%B1%D9%88%DB%8C%D9%86%20%D8%A7%D8%B9%D8%AA%D8%B5%D8%A7%D9%85%DB%8C"
+        "wikipediaTitle": "پروین اعتصامی"
       },
       {
         "name": "احمد بهائی تبریزی",
         "field": "خوشنویس و شاعر",
         "basis": "زادۀ تبریز؛ ۱۸۷۴.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A8%D9%87%D8%A7%D8%A6%DB%8C%20%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2%DB%8C"
+        "wikipediaTitle": "احمد بهائی تبریزی"
       },
       {
         "name": "ستارخان",
@@ -110,7 +110,7 @@
         "field": "زبان‌شناس و پژوهشگر فرهنگ ایران باستان",
         "basis": "زادۀ خوی؛ استاد و پژوهشگر زبان‌های باستانی و اسطوره‌شناسی ایران.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%DA%98%D8%A7%D9%84%D9%87%20%D8%A2%D9%85%D9%88%D8%B2%DA%AF%D8%A7%D8%B1"
+        "wikipediaTitle": "ژاله آموزگار"
       },
       {
         "name": "محمد قاضی",
@@ -272,7 +272,7 @@
         "field": "نویسنده و داستان‌نویس",
         "basis": "زادۀ بوشهر؛ ۵ اوت ۱۹۱۶.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%B5%D8%A7%D8%AF%D9%82%20%DA%86%D9%88%D8%A8%DA%A9"
+        "wikipediaTitle": "صادق چوبک"
       },
       {
         "name": "علی باباچاهی",
@@ -295,7 +295,6 @@
       "برج آزادی"
     ],
     "nature": [
-      "دربند و درکه",
       "پارک ملی لار"
     ],
     "fact": "کاخ گلستان از آثار ثبت‌شده ایران در فهرست میراث جهانی یونسکو است.",
@@ -442,7 +441,6 @@
       "آرامگاه عطار نیشابوری"
     ],
     "nature": [
-      "طرقبه و شاندیز",
       "کوه‌های بینالود"
     ],
     "fact": "آرامگاه فردوسی در توس، یادآور جایگاه شاهنامه در فرهنگ ایرانی است.",
@@ -518,7 +516,7 @@
         "field": "رمان‌نویس و داستان‌نویس",
         "basis": "زادۀ اهواز؛ ۲۶ دسامبر ۱۹۳۱.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A7%D8%AD%D9%85%D8%AF%20%D9%85%D8%AD%D9%85%D9%88%D8%AF"
+        "wikipediaTitle": "احمد محمود"
       },
       {
         "name": "ناصر تقوایی",
@@ -684,8 +682,7 @@
     "intro": "خاستگاه آثار برجسته هخامنشی و ساسانی، شعر فارسی، باغ‌های تاریخی و فرهنگ شیرازی.",
     "attractions": [
       "تخت جمشید",
-      "پاسارگاد",
-      "حافظیه و سعدیه"
+      "پاسارگاد"
     ],
     "nature": [
       "دریاچه مهارلو",
@@ -698,14 +695,14 @@
         "field": "شاعر",
         "basis": "زادۀ شیراز؛ حدود ۱۳۱۵ میلادی؛ در شیراز درگذشت.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%AD%D8%A7%D9%81%D8%B8%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2%DB%8C"
+        "wikipediaTitle": "حافظ شیرازی"
       },
       {
         "name": "سعدی شیرازی",
         "field": "شاعر و نویسنده",
         "basis": "زادۀ شیراز؛ حدود ۱۲۱۰ میلادی؛ در شیراز درگذشت.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%B3%D8%B9%D8%AF%DB%8C%20%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2%DB%8C"
+        "wikipediaTitle": "سعدی شیرازی"
       }
     ]
   },
@@ -731,14 +728,14 @@
         "field": "شاعر و تصنیف‌ساز",
         "basis": "زادۀ قزوین؛ زندگی‌نامه تخصصی ایرانیکا محل تولد را قزوین ثبت می‌کند.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%B9%D8%A7%D8%B1%D9%81%20%D9%82%D8%B2%D9%88%DB%8C%D9%86%DB%8C"
+        "wikipediaTitle": "عارف قزوینی"
       },
       {
         "name": "میر یحیی سیفی قزوینی",
         "field": "مورخ",
         "basis": "زادۀ قزوین؛ ۲۰ ژانویه ۱۴۸۱.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D9%85%DB%8C%D8%B1%20%DB%8C%D8%AD%DB%8C%DB%8C%20%D8%B3%DB%8C%D9%81%DB%8C%20%D9%82%D8%B2%D9%88%DB%8C%D9%86%DB%8C"
+        "wikipediaTitle": "میر یحیی سیفی قزوینی"
       },
       {
         "name": "عبید زاکانی",
@@ -832,7 +829,7 @@
         "field": "عالم دینی و نویسنده",
         "basis": "زادۀ کشتَر در منطقۀ کردستان؛ نویسنده و پژوهشگر دینی.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A8%D8%A7%D8%A8%D8%A7%D9%85%D8%B1%D8%AF%D9%88%D8%AE%20%D8%B1%D9%88%D8%AD%D8%A7%D9%86%DB%8C"
+        "wikipediaTitle": "بابامردوخ روحانی"
       }
     ]
   },
@@ -1084,7 +1081,7 @@
         "field": "شاعر و بنیان‌گذار شعر نو فارسی",
         "basis": "زادۀ یوش در شهرستان نور مازندران؛ ۱۱ نوامبر ۱۸۹۷.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D9%86%DB%8C%D9%85%D8%A7%20%DB%8C%D9%88%D8%B4%DB%8C%D8%AC"
+        "wikipediaTitle": "نیما یوشیج"
       }
     ]
   },
@@ -1109,7 +1106,7 @@
         "field": "فقیه و رهبر سیاسی",
         "basis": "زادۀ خمین؛ ۱۹۰۲.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%B1%D9%88%D8%AD%E2%80%8C%D8%A7%D9%84%D9%84%D9%87%20%D9%85%D9%88%D8%B3%D9%88%DB%8C%20%D8%AE%D9%85%DB%8C%D9%86%DB%8C"
+        "wikipediaTitle": "روح‌الله موسوی خمینی"
       }
     ]
   },
@@ -1162,21 +1159,21 @@
         "field": "پزشک و فیلسوف",
         "basis": "زادۀ افشنه در نزدیکی بخارا؛ در ۱۰۳۷ میلادی در همدان درگذشت و همان‌جا به خاک سپرده شد. درج بر پایه استثنای محل مرگ و آرامگاه.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A7%D8%A8%D9%88%D8%B9%D9%84%DB%8C%20%D8%B3%DB%8C%D9%86%D8%A7"
+        "wikipediaTitle": "ابوعلی سینا"
       },
       {
         "name": "ابوالعلاء همدانی",
         "field": "دانشمند علوم قرآن و حدیث",
         "basis": "زادۀ همدان در ۱۰۹۰ میلادی؛ در ۱۱۷۳ میلادی درگذشت.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D8%A7%D8%A8%D9%88%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%A1%20%D9%87%D9%85%D8%AF%D8%A7%D9%86%DB%8C"
+        "wikipediaTitle": "ابوالعلاء همدانی"
       },
       {
         "name": "کلیم کاشانی",
         "field": "شاعر",
         "basis": "زادۀ همدان؛ حدود ۱۵۸۱ تا ۱۵۸۵ میلادی.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%DA%A9%D9%84%DB%8C%D9%85%20%DA%A9%D8%A7%D8%B4%D8%A7%D9%86%DB%8C"
+        "wikipediaTitle": "کلیم کاشانی"
       }
     ]
   },
@@ -1203,7 +1200,7 @@
         "field": "شاعر",
         "basis": "زادۀ بافق؛ حدود ۱۵۳۲ میلادی؛ در یزد درگذشت.",
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://fa.wikipedia.org/w/index.php?search=%D9%88%D8%AD%D8%B4%DB%8C%20%D8%A8%D8%A7%D9%81%D9%82%DB%8C"
+        "wikipediaTitle": "وحشی بافقی"
       },
       {
         "name": "محمد فرخی یزدی",
