@@ -213,12 +213,11 @@ function title(r){const[k,v]=(r||'').split(':');const o=k==='p'?provinces.find(x
 function checkBadges(){const s=S(),val={correct:s.correct,points:s.points,bestChain:s.bestChain,perfects:s.perfects,streak:Store.liveStreak(),daily:s.dailyDone.length,seenP:s.seenP.length,seenW:s.seenW.length,fav:s.fav.length};
  badges.forEach(b=>{if(!s.badges.includes(b.id)&&val[b.t]>=b.n){s.badges.push(b.id);toast(`🏅 نشان جدید: ${b.title}`)}});Store.save()}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
-function chips(a){return `<div class="chips">${a.map(x=>`<a class="chip wlink" target="_blank" rel="noopener" href="https://fa.wikipedia.org/w/index.php?title=Special:Search&go=Go&search=${encodeURIComponent(x)}">${esc(x)} ↗</a>`).join('')}</div>`}
+function chips(a){return `<div class="chips">${a.map(x=>`<a class="chip wlink" href="${escAttr(wikiArticleUrl({title:x}))}" ${wikiArticleLinkAttrs({title:x})} target="_blank" rel="noopener noreferrer">${esc(x)} ↗</a>`).join('')}</div>`}
 function relatedWikiBtn(e){
  const label=String(e.wikipediaTitle||e.title||'').trim();
  if(!label)return '';
- const url='https://fa.wikipedia.org/w/index.php?search='+encodeURIComponent(label);
- return '<a class="ref-btn" style="display:inline-block;text-decoration:none" href="'+escAttr(url)+'" target="_blank" rel="noopener noreferrer" aria-label="مطالعه '+escAttr(label)+' در ویکی‌پدیای فارسی">📖 '+esc(label)+' ↗</a>';
+ return '<a class="ref-btn" style="display:inline-block;text-decoration:none" href="'+escAttr(wikiArticleUrl(e))+'" '+wikiArticleLinkAttrs(e)+' target="_blank" rel="noopener noreferrer" aria-label="مطالعه '+escAttr(label)+' در ویکی‌پدیای فارسی">📖 '+esc(label)+' ↗</a>';
 }
 function linkBtn(r){const t=title(r);return t?`<button class="ref-btn" data-ref="${esc(r)}">${r[0]==='p'?'📍':'📖'} ${esc(t)}</button>`:''}
 function toggleFav(k,btn){const s=S(),i=s.fav.indexOf(k);i>=0?s.fav.splice(i,1):s.fav.push(k);Store.save();favUI(btn,k);checkBadges()}
