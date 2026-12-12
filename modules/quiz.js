@@ -15,7 +15,17 @@ async function start(o){
   let pool=window.QUESTIONS.slice();
   if(opts.level)pool=pool.filter(q=>q.level===opts.level);if(opts.cat)pool=pool.filter(q=>q.cat===opts.cat);
   if(!pool.length){$('quizOverlay').classList.add('hidden');App.toast('پرسشی برای این انتخاب نیست');return}
-  session=shuffle(pool,opts.daily?seeded('iraneman'+Store.today()):Math.random).slice(0,5);
+  // پرسش‌هایی که متن یکسان دارند فقط یک‌بار در هر دور ظاهر شوند؛
+  // نسخه‌های دارای گزینه‌های متفاوت برای تنوع پاسخ‌ها حفظ می‌شوند.
+  const random=opts.daily?seeded('iraneman'+Store.today()):Math.random;
+  const promptGroups=new Map();
+  pool.forEach(q=>{
+   const key=String(q.q||'').normalize('NFC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]+/g,' ').trim();
+   if(!promptGroups.has(key))promptGroups.set(key,[]);
+   promptGroups.get(key).push(q);
+  });
+  const uniquePool=[...promptGroups.values()].map(group=>group[Math.floor(random()*group.length)]);
+  session=shuffle(uniquePool,random).slice(0,5);
   idx=0;score=0;right=0;chain=0;done=false;show();
  }catch(e){$('quizOverlay').classList.add('hidden');App.toast('بارگذاری بانک پرسش‌ها ناموفق بود؛ اتصال را بررسی و دوباره تلاش کن.');}
  finally{starting=false;}
