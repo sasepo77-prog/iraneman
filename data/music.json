@@ -106,7 +106,9 @@
       "selectionNote": "گزینش شنیداری از موسیقی نواحی رایج در فضای چندفرهنگی تهران؛ نه موسیقی بومی اختصاصی تهران.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 7588
+      "endSeconds": 7588,
+      "url": "assets/music/tehran.mp3",
+      "storage": "local"
     }
   ],
   "chaharmahal": [
@@ -146,7 +148,9 @@
       "selectionNote": "نمونه‌ای شاخص از موسیقی مقامی خراسان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 345
+      "endSeconds": 345,
+      "url": "assets/music/razavi-khorasan.mp3",
+      "storage": "local"
     }
   ],
   "north-khorasan": [
@@ -158,7 +162,9 @@
       "selectionNote": "متناسب با سنت کرمانجی خراسان شمالی.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 4422
+      "endSeconds": 4422,
+      "url": "assets/music/north-khorasan.mp3",
+      "storage": "local"
     }
   ],
   "khuzestan": [
@@ -170,7 +176,9 @@
       "selectionNote": "نمونه‌ای از موسیقی محلی دزفول در خوزستان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 3610
+      "endSeconds": 3610,
+      "url": "assets/music/khuzestan.mp3",
+      "storage": "local"
     }
   ],
   "zanjan": [
@@ -195,7 +203,9 @@
       "region": "مقامی خراسانی",
       "selectionNote": "گزینه‌ای منطقه‌ای برای شنیدن موسیقی مقامی همسایه؛ نه قطعه اختصاصی سمنان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
-      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
+      "url": "assets/music/semnan.mp3",
+      "storage": "local"
     }
   ],
   "sistan-baluchestan": [
@@ -207,7 +217,9 @@
       "selectionNote": "نمونه‌ای از آواز بومی بلوچستان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 2111
+      "endSeconds": 2111,
+      "url": "assets/music/sistan-baluchestan.mp3",
+      "storage": "local"
     }
   ],
   "fars": [
@@ -219,7 +231,9 @@
       "selectionNote": "نمونه‌ای از موسیقی قشقاییِ فارس.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 3819
+      "endSeconds": 3819,
+      "url": "assets/music/fars.mp3",
+      "storage": "local"
     }
   ],
   "qazvin": [
@@ -231,7 +245,9 @@
       "selectionNote": "گزینه‌ای از موسیقی مقامیِ شنیده‌شده در پهنه فرهنگی غرب و مرکز؛ نه قطعه اختصاصی قزوین.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 7013
+      "endSeconds": 7013,
+      "url": "assets/music/qazvin.mp3",
+      "storage": "local"
     }
   ],
   "qom": [
@@ -243,7 +259,9 @@
       "selectionNote": "گزینش منطقه‌ای برای استان با هویت موسیقایی چندلایه؛ نه قطعه اختصاصی قم.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 6196
+      "endSeconds": 6196,
+      "url": "assets/music/qom.mp3",
+      "storage": "local"
     }
   ],
   "kurdistan": [
@@ -255,7 +273,9 @@
       "selectionNote": "نمونه‌ای شاخص از موسیقی کردی.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 934
+      "endSeconds": 934,
+      "url": "assets/music/kurdistan.mp3",
+      "storage": "local"
     }
   ],
   "kerman": [
@@ -267,7 +287,9 @@
       "selectionNote": "نمونه‌ای از موسیقی محلی کرمان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 5601
+      "endSeconds": 5601,
+      "url": "assets/music/kerman.mp3",
+      "storage": "local"
     }
   ],
   "kermanshah": [
@@ -279,7 +301,9 @@
       "selectionNote": "نمونه‌ای از موسیقی لکیِ پیوندخورده با کرمانشاه و لرستان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 4080
+      "endSeconds": 4080,
+      "url": "assets/music/kermanshah.mp3",
+      "storage": "local"
     }
   ],
   "kohgiluyeh": [
@@ -291,7 +315,9 @@
       "selectionNote": "گزینه‌ای نزدیک به سنت موسیقی عشایری زاگرس؛ نه قطعه اختصاصی کهگیلویه.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 8574
+      "endSeconds": 8574,
+      "url": "assets/music/kohgiluyeh-boyerahmad.mp3",
+      "storage": "local"
     }
   ],
   "golestan": [
@@ -303,7 +329,9 @@
       "selectionNote": "نمونه‌ای از موسیقی ترکمنیِ گلستان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 1859
+      "endSeconds": 1859,
+      "url": "assets/music/golestan.mp3",
+      "storage": "local"
     }
   ],
   "gilan": [
@@ -315,7 +343,9 @@
       "selectionNote": "ترانه شناخته‌شده گیلکی.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 3242
+      "endSeconds": 3242,
+      "url": "assets/music/gilan.mp3",
+      "storage": "local"
     }
   ],
   "lorestan": [
@@ -341,7 +371,9 @@
       "selectionNote": "ترانه محلی مازندرانی.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 1153
+      "endSeconds": 1153,
+      "url": "assets/music/mazandaran.mp3",
+      "storage": "local"
     }
   ],
   "markazi": [
@@ -353,7 +385,9 @@
       "region": "مقامی قوچانی",
       "selectionNote": "گزینه‌ای از موسیقی مقامی ناحیه مرکزی و شمال‌شرق؛ نه قطعه اختصاصی استان مرکزی.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
-      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4"
+      "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
+      "url": "assets/music/markazi.mp3",
+      "storage": "local"
     }
   ],
   "hormozgan": [
@@ -365,7 +399,9 @@
       "selectionNote": "نمونه‌ای از موسیقی آیینی جزیره قشم در هرمزگان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 7690
+      "endSeconds": 7690,
+      "url": "assets/music/hormozgan.mp3",
+      "storage": "local"
     }
   ],
   "hamadan": [
@@ -377,7 +413,9 @@
       "selectionNote": "نمونه‌ای مستقیم از موسیقی عاشیقی همدان.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 7969
+      "endSeconds": 7969,
+      "url": "assets/music/hamedan.mp3",
+      "storage": "local"
     }
   ],
   "yazd": [
@@ -389,7 +427,9 @@
       "selectionNote": "گزینه‌ای منطقه‌ای از جنوب ایران؛ نه قطعه اختصاصی یزد.",
       "source": "Persian Songs باغ صدا — ترانه‌های موسیقی نواحی ایران، بخش اول",
       "sourceUrl": "https://www.youtube.com/watch?v=xTOCHvs7xU4",
-      "endSeconds": 5993
+      "endSeconds": 5993,
+      "url": "assets/music/yazd.mp3",
+      "storage": "local"
     }
   ]
 }
