@@ -55,7 +55,7 @@ function play(id){
   audio.removeAttribute('src');
   audio.src=sourceUrl;
   audio.load();
-  title.textContent='🎵 '+(t.title||('موسیقی محلی '+(p?p.name:'')))+(t.artist?' · '+t.artist:'')+(p?' · '+p.name:'');
+  title.textContent='🎵 در حال پخش موسیقی محلی'+(p?' استان '+p.name:'');
   title.style.flex='1 1 100%';box.style.flexWrap='wrap';close.style.alignSelf='flex-start';
   box.classList.remove('hidden');
   const playRequest=audio.play();
@@ -70,9 +70,7 @@ function play(id){
   return;
  }
  if(audio){audio.pause();audio.removeAttribute('src');audio.load()}
- title.textContent=f&&f.title
-  ? '🎵 '+f.title+' — نسخهٔ آفلاین این استان هنوز در پروژه موجود نیست.'
-  : '🎵 برای '+(p?p.name:'این استان')+' هنوز فایل موسیقی آفلاین ثبت نشده است.';
+ title.textContent='🎵 فایل موسیقی آفلاین برای '+(p?p.name:'این استان')+' در دسترس نیست.';
  title.style.flex='1 1 auto';box.style.flexWrap='nowrap';close.style.alignSelf='center';
  box.classList.remove('hidden');
 }
