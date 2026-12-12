@@ -145,7 +145,7 @@ async function validateWikipediaCards(items){
  }catch(_){return {items,checked:false};}
 }
 function wikiArticleLinkAttrs(e){
- return 'data-wiki-open="1" data-wiki-article-title="'+escAttr(e.wikipediaTitle||e.title||'')+'" data-wiki-article-loc="'+escAttr(e.loc||'')+'" data-wiki-article-cat="'+escAttr(e.cat||'')+'" data-wiki-article-source="'+escAttr(e.sourceUrl||'')+'"';
+ return 'data-wiki-open="1" data-wiki-article-title="'+escAttr(e.wikipediaFaTitle||e.title||e.name||e.wikipediaTitle||'')+'" data-wiki-article-loc="'+escAttr(e.loc||'')+'" data-wiki-article-cat="'+escAttr(e.cat||'')+'" data-wiki-article-source="'+escAttr(e.sourceUrl||'')+'"';
 }
 function imagePlaceholder(e){
  const c=(e.cat||'');
