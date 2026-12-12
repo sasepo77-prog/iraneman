@@ -1,6 +1,6 @@
 /* هسته برنامه: ناوبری، استان‌ها، دانشنامه، پروفایل. داده‌ها از data/*.json بارگذاری می‌شوند. */
 (function(){
-let provinces=[],wiki=[],badges=[],region='همه',wikiCat='همه',curProv=null,curWiki=null,view='home',lvl=0,cat='';
+let provinces=[],wiki=[],badges=[],wikiLoaded=false,wikiPromise=null,region='همه',wikiCat='همه',curProv=null,curWiki=null,view='home',lvl=0,cat='';
 const S=()=>Store.get();
 const NAV={home:'home',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
@@ -134,14 +134,20 @@ function imageMarkup(e,large=false){
  </div>`;
 }
 
+async function ensureWiki(){
+ if(wikiLoaded)return wiki;
+ if(!wikiPromise){wikiPromise=getJ('encyclopedia.json').then(data=>{wiki=data;wikiLoaded=true;return wiki}).catch(error=>{wikiPromise=null;throw error})}
+ return wikiPromise;
+}
 async function init(){
- try{[provinces,wiki,badges,window.QUESTIONS]=await Promise.all(['provinces.json','encyclopedia.json','achievements.json','questions.json'].map(getJ))}
- catch(e){document.querySelector('.app-shell').insertAdjacentHTML('afterbegin','<p class="muted err">بارگذاری داده‌ها ناموفق بود. سرور (server.py) را دوباره اجرا کن و صفحه را تازه کن.</p>');window.QUESTIONS=window.QUESTIONS||[];}
- bind();buildWikiCats();renderWiki();render();
+ try{[provinces,badges]=await Promise.all(['provinces.json','achievements.json'].map(getJ))}
+ catch(e){document.querySelector('.app-shell').insertAdjacentHTML('afterbegin','<p class="muted err">بارگذاری داده‌های اصلی ناموفق بود. اتصال را بررسی و صفحه را تازه کن.</p>');provinces=provinces||[];badges=badges||[];}
+ bind();render();
  if(window.__saveFail)toast('ذخیره‌سازی مرورگر در دسترس نیست؛ پیشرفت ماندگار نخواهد بود.');
 }
 function show(v){view=v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('hidden',x.dataset.v!==v));
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===NAV[v]));
+ if(v==='wiki'){ $('wikiList').innerHTML='<p class="muted">در حال بارگذاری دانشنامه…</p>';ensureWiki().then(()=>{if(view==='wiki'){buildWikiCats();renderWiki()}}).catch(()=>{$('wikiList').innerHTML='<p class="muted err">بارگذاری دانشنامه ناموفق بود؛ دوباره وارد این بخش شو.</p>'})}
  if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
 function render(){const s=S(),l=Math.floor(s.points/100)+1,p=s.points%100;
  $('points').textContent=fa(s.points);$('level').textContent=fa(l);$('streak').textContent=fa(Store.liveStreak());
@@ -150,9 +156,9 @@ function render(){const s=S(),l=Math.floor(s.points/100)+1,p=s.points%100;
  $('avatarBtn').textContent=s.avatar;
  const dd=s.dailyDone.includes(Store.today());$('dailyNote').textContent=dd?'چالش امروز را کامل کرده‌ای؛ فردا دوباره بیا.':'با تکمیل آن امروز ۳۰ امتیاز پاداش بگیر.';
  const lr=s.lastRead,t=lr&&title(lr);$('continueCard').classList.toggle('hidden',!t);if(t)$('continueTitle').textContent=t;
- const pool=[...wiki.flatMap(w=>w.facts.map(f=>w.title+': '+f)),...provinces.map(p=>p.name+': '+p.fact)];
+ const pool=[...(wikiLoaded?wiki.flatMap(w=>(w.facts||[]).map(f=>w.title+': '+f)):[]),...provinces.map(p=>p.name+': '+p.fact)];
  if(pool.length){let h=0;for(const c of Store.today())h=(h*31+c.charCodeAt(0))>>>0;$('tipText').textContent=pool[h%pool.length]}}
-function title(r){const[k,v]=(r||'').split(':');const o=k==='p'?provinces.find(x=>x.id===v):wiki.find(x=>x.id===v);return o?(o.name||o.title):''}
+function title(r){const[k,v]=(r||'').split(':');const o=k==='p'?provinces.find(x=>x.id===v):wiki.find(x=>x.id===v);return o?(o.name||o.title):(k==='w'?'ادامه مطالعه دانشنامه':'')}
 function checkBadges(){const s=S(),val={correct:s.correct,points:s.points,bestChain:s.bestChain,perfects:s.perfects,streak:Store.liveStreak(),daily:s.dailyDone.length,seenP:s.seenP.length,seenW:s.seenW.length,fav:s.fav.length};
  badges.forEach(b=>{if(!s.badges.includes(b.id)&&val[b.t]>=b.n){s.badges.push(b.id);toast(`🏅 نشان جدید: ${b.title}`)}});Store.save()}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -171,20 +177,20 @@ function openRef(r){const[k,v]=r.split(':');Quiz.close();k==='p'?openProvince(v)
 function openProvince(id){const p=provinces.find(x=>x.id===id);if(!p)return;curProv=id;const s=S();
  if(!s.seenP.includes(id))s.seenP.push(id);s.lastRead='p:'+id;Store.save();checkBadges();render();
  $('detailTitle').textContent=p.name;favUI($('favProv'),'p:'+id);
- const rel=wiki.filter(w=>w.loc===id);const n=encodeURIComponent(p.name);
+ const n=encodeURIComponent(p.name);
  $('provinceDetail').innerHTML=`<div class="detail-hero"><span class="eyebrow">${esc(p.region)} | مرکز: ${esc(p.capital)}</span><h3>${esc(p.name)}</h3><p>${esc(p.intro)}</p></div>
 <p class="media-note">با لمس هر مورد، صفحهٔ ویکی‌پدیای فارسی آن باز می‌شود (نیازمند اینترنت). اگر صفحه‌ای دقیقاً با همین عنوان نباشد، نتایج جست‌وجو نشان داده می‌شود.</p>
 <div class="detail-section"><h3>🏛️ دیدنی‌های تاریخی و فرهنگی</h3>${chips(p.attractions)}</div>
 <div class="detail-section"><h3>🏞️ طبیعت و جاذبه‌ها</h3>${chips(p.nature)}</div>
 <div class="detail-section"><h3>🌟 چهره‌های شاخص استان</h3>${Array.isArray(p.notablePeople)&&p.notablePeople.length?p.notablePeople.map(person=>`<div class="person-card" style="padding:12px 0;border-bottom:1px solid var(--line,#e5e7eb)"><h4 style="margin:0 0 5px">${esc(person.name)}</h4><p class="muted" style="margin:0 0 5px">${esc(person.field||'')}</p><p style="margin:0 0 7px">${esc(person.basis||'')}</p>${person.sourceUrl?`<a class="ref-btn" href="${escAttr(person.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(person.source||'منبع زندگی‌نامه')} ↗</a>`:''}</div>`).join(''):'<p class="muted">با معیار سخت‌گیرانهٔ این دانشنامه، هنوز شخصیتی با محل تولد یا محل درگذشت و آرامگاهِ مستند برای این استان تأیید نشده است؛ برای جلوگیری از انتساب نادرست، فعلاً نامی درج نشده است.</p>'}</div>
 <div class="detail-section"><h3>💡 دانستنی</h3><p class="fact">${esc(p.fact)}</p></div>
-${rel.length?`<div class="detail-section"><h3>📚 مطالب مرتبط در دانشنامه</h3><div class="chips">${rel.map(relatedWikiBtn).join('')}</div></div>`:''}
+<div id="provinceRelated"></div>
 <div class="detail-section"><h3>🎵 موسیقی محلی</h3><button class="ref-btn" onclick="MapUI.play('${esc(id)}')">پخش موسیقی این استان</button></div>
 <div class="detail-section"><h3>🎬 تصاویر و فیلم</h3><div class="media-grid"><a class="media-link" target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=${n}%20Iran&title=Special:MediaSearch&type=image"><b>🖼️</b>جست‌وجوی تصاویر در ویکی‌مدیا</a><a class="media-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${n}%20ایران%20گردشگری"><b>▶️</b>فیلم‌های معرفی استان</a></div><p class="media-note">رسانه‌ها هنوز داخل برنامه میزبانی نمی‌شوند؛ پیوندها به جست‌وجوی خارجی می‌روند و به اینترنت نیاز دارند. پیش از افزودن هر تصویر یا فیلم، منبع و مجوز آن باید بررسی شود.</p></div>`;
- show('detail')}
+ show('detail');ensureWiki().then(()=>{if(curProv!==id)return;const rel=wiki.filter(w=>w.loc===id);const box=$('provinceRelated');if(box&&rel.length)box.innerHTML=`<div class="detail-section"><h3>📚 مطالب مرتبط در دانشنامه</h3><div class="chips">${rel.map(relatedWikiBtn).join('')}</div></div>`}).catch(()=>{});}
 /* دانشنامه */
-function buildWikiCats(){const cats=['همه',...new Set(wiki.map(w=>w.cat))];$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
-function renderWiki(){const q=$('wikiSearch').value.trim();
+function buildWikiCats(){if(!wikiLoaded)return;const cats=['همه',...new Set(wiki.map(w=>w.cat))];$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
+function renderWiki(){if(!wikiLoaded)return;const q=$('wikiSearch').value.trim();
  const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
  const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
  $('wikiList').innerHTML=w.map(e=>{
@@ -202,7 +208,7 @@ function renderWiki(){const q=$('wikiSearch').value.trim();
  }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')||'<p class="muted">موردی پیدا نشد.</p>';
  wireWikiImages($('wikiList'));
 }
-function openWiki(id){const e=wiki.find(x=>x.id===id);if(!e)return;curWiki=id;const s=S();
+async function openWiki(id){try{await ensureWiki()}catch(_){toast('بارگذاری دانشنامه ناموفق بود؛ دوباره تلاش کن.');return}const e=wiki.find(x=>x.id===id);if(!e)return;curWiki=id;const s=S();
  if(!s.seenW.includes(id))s.seenW.push(id);s.lastRead='w:'+id;Store.save();checkBadges();render();
  const content=visibleWikiText(e);
  $('wikiCat').textContent=e.cat;$('wikiTitle').textContent=e.title;favUI($('favWiki'),'w:'+id);
