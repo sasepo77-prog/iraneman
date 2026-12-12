@@ -31,39 +31,63 @@ function normalizeWikiTitle(value){
  return cleanWikiText(String(value||'').replace(/^شهر\\s+/,'').replace(/[,،]\\s*(استان|تهران|ایران).*$/,'')).replace(/_/g,' ').toLocaleLowerCase('fa');
 }
 async function resolveWikipediaArticle(e){
- const raw=String(e.wikipediaTitle||e.title||'').trim();
+ const raw=cleanWikiText(String(e.wikipediaTitle||e.title||''));
  if(!raw)return 'https://fa.wikipedia.org/';
  const province=provinceNameForWiki(e.loc||'');
  const cityLike=/^شهر\\s/.test(raw)||/شهرها و جغرافیای انسانی/.test(e.cat||'');
- const base=raw.replace(/^شهر\\s+/,'').replace(/[,،]\\s*(استان|تهران|ایران).*$/,'').trim();
- const queries=[];
- if(province)queries.push(cityLike?(base+' '+province):((base+' '+province)));
- queries.push(base);
+ const base=cleanWikiText(raw.replace(/^شهر\\s+/,'').replace(/[,،]\\s*(استان|تهران|ایران).*$/,''));
+ const makeUrl=title=>'https://fa.wikipedia.org/wiki/'+encodeURIComponent(String(title||base).replace(/ /g,'_'));
+ const norm=normalizeWikiTitle(base);
+ // اول عنوان دقیق را در خود API ویکی‌پدیا بررسی می‌کنیم؛ متن خلاصه مقاله
+ // نباید باعث انتخاب اشتباه صفحه عمومی استان شود.
+ try{
+  const exactUrl='https://fa.wikipedia.org/w/api.php?action=query&titles='+encodeURIComponent(base)+'&redirects=1&prop=info&inprop=url&format=json&origin=*';
+  const exactResponse=await fetch(exactUrl);
+  if(exactResponse.ok){
+   const exactData=await exactResponse.json();
+   const pages=Object.values((exactData.query&&exactData.query.pages)||{});
+   const page=pages.find(x=>!x.missing);
+   if(page){
+    const target=normalizeWikiTitle(page.title||'');
+    const redirects=(exactData.query&&exactData.query.redirects)||[];
+    const redirected=redirects.some(x=>normalizeWikiTitle(x.from)===norm);
+    // تنها مقاله هم‌نام یا تغییرمسیر واقعاً هم‌نام پذیرفته می‌شود.
+    if(target===norm||(!redirected&&target===normalizeWikiTitle(raw))){
+     return page.fullurl||makeUrl(page.title||base);
+    }
+    if(redirected&&target.includes(norm))return page.fullurl||makeUrl(page.title||base);
+   }
+  }
+ }catch(_){}
+ // اگر عنوان دقیق موجود نبود، جست‌وجو را با خود عنوان انجام می‌دهیم.
+ // امتیاز متن خلاصه بسیار کم است؛ شباهت عنوان معیار اصلی انتخاب است.
+ const queries=[base];
+ if(cityLike&&province)queries.push(base+' '+province);
  let best=null,bestScore=-1;
  for(const query of [...new Set(queries)]){
   try{
-   const url='https://fa.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(query)+'&srnamespace=0&srlimit=8&format=json&origin=*';
-   const response=await fetch(url);
-   if(!response.ok)continue;
+   const url='https://fa.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(query)+'&srnamespace=0&srlimit=10&format=json&origin=*';
+   const response=await fetch(url);if(!response.ok)continue;
    const data=await response.json();
    const hits=(data.query&&data.query.search)||[];
    for(const hit of hits){
-    const title=String(hit.title||'');
-    const norm=normalizeWikiTitle(title),want=normalizeWikiTitle(base),snip=cleanWikiText((hit.snippet||'').replace(/<[^>]*>/g,' '));
+    const title=cleanWikiText(hit.title||'');
+    const titleNorm=normalizeWikiTitle(title);
     let score=0;
-    if(norm===want)score+=120;
-    else if(norm.startsWith(want))score+=70;
-    else if(norm.includes(want))score+=55;
-    if(province&&normalizeWikiTitle(title+' '+snip).includes(normalizeWikiTitle(province)))score+=cityLike?55:12;
-    if(/ابهام‌زدایی|ابهام زدایی|disambiguation/i.test(title))score-=35;
-    if(cityLike&&/شهرستان|استان/.test(title))score-=12;
+    if(titleNorm===norm)score=1000;
+    else if(titleNorm.startsWith(norm))score=420;
+    else if(titleNorm.includes(norm))score=300;
+    else if(norm.includes(titleNorm)&&titleNorm.length>=norm.length*0.72)score=220;
+    if(cityLike&&province&&titleNorm.includes(normalizeWikiTitle(province)))score+=35;
+    if(/ابهام‌زدایی|ابهام زدایی|disambiguation/i.test(title))score-=250;
+    if(/^(?:فهرست|رده:)/.test(title))score-=200;
     if(score>bestScore){bestScore=score;best=title}
    }
-   if(best&&bestScore>=150)break;
+   if(bestScore>=1000)break;
   }catch(_){}
  }
- const selected=best||base;
- return 'https://fa.wikipedia.org/wiki/'+encodeURIComponent(selected.replace(/ /g,'_'));
+ // نتیجه کم‌اطمینان را جایگزین عنوان اصلی نکن؛ از رفتن ناخواسته به صفحه استان جلوگیری می‌شود.
+ return best&&bestScore>=300?makeUrl(best):makeUrl(base);
 }
 function wikiArticleLinkAttrs(e){
  return 'data-wiki-open="1" data-wiki-article-title="'+escAttr(e.wikipediaTitle||e.title||'')+'" data-wiki-article-loc="'+escAttr(e.loc||'')+'"';
