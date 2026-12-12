@@ -206,12 +206,12 @@ async function findCommonsImage(query){
 }
 async function resolveWikiImage(query){
  const key=cleanWikiText(query).toLocaleLowerCase('fa');
- if(imageCache[key]!==undefined&&imageCache[key])return imageCache[key];
+ if(Object.prototype.hasOwnProperty.call(imageCache,key))return imageCache[key]||null;
  let found=null;
  try{found=await findWikipediaImage(query)}catch(_){}
  if(!found)try{found=await findCommonsImage(query)}catch(_){}
  if(found){imageCache[key]=found;saveImageCache();}
- else {delete imageCache[key];}
+ else {imageCache[key]=null;saveImageCache();}
  return found;
 }
 function wireWikiImages(root){
