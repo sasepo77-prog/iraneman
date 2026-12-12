@@ -25769,7 +25769,7 @@
   {
     "id": "tehran-ferdows-garden-cinema",
     "cat": "فرهنگ و هنر",
-    "title": "باغ فردوس و موزه سینمای ایران",
+    "title": "باغ فردوس",
     "loc": "tehran",
     "intro": "باغ فردوس در شمال تهران، باغ‌عمارت قاجاری‌ای است که امروزه موزه سینمای ایران را در خود جای داده و تاریخ معماری باغی را با تاریخ هنر هفتم پیوند می‌دهد.",
     "body": [
@@ -25789,7 +25789,8 @@
         "name": "Visit Iran – استان تهران",
         "url": "https://visitiran.ir/province/Tehran-Province"
       }
-    ]
+    ],
+    "wikipediaTitle": "باغ فردوس"
   },
   {
     "id": "tehran-zahir-od-dowleh-cemetery",
@@ -25819,7 +25820,7 @@
   {
     "id": "tehran-mill-tape-rey",
     "cat": "تاریخ و میراث فرهنگی",
-    "title": "تپه میل و آتشکده ری",
+    "title": "تپه میل",
     "loc": "tehran",
     "intro": "تپه میل یا آتشکده ری محوطه‌ای باستانی در جنوب‌شرقی شهرری است که بقایای بنایی چهارطاقی و ساختارهای وابسته به آن، اهمیت مذهبی و تاریخی ری در دوره پیش از اسلام را بازتاب می‌دهد.",
     "body": [
@@ -25839,7 +25840,8 @@
         "name": "Visit Iran – Mill Tape of Rey",
         "url": "https://visitiran.ir/attraction/mill-tape-rey"
       }
-    ]
+    ],
+    "wikipediaTitle": "تپه میل"
   },
   {
     "id": "tehran-person-sadegh-hedayat",
