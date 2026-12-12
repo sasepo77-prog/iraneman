@@ -263,7 +263,7 @@ async function openProvince(id){
  const natureWiki=related.filter(w=>/طبیعت/.test(w.cat||''));
  const peopleWiki=related.filter(w=>/چهره‌های شاخص/.test(w.cat||''));
  const historicWiki=related.filter(w=>!/طبیعت|چهره‌های شاخص/.test(w.cat||''));
- const fallback=(name,cat)=>({title:name,cat,loc:id,intro:'',imageQuery:name});
+ const fallback=(name,cat)=>({title:name,wikipediaTitle:(p.wikipediaTitles&&p.wikipediaTitles[name])||name,cat,loc:id,intro:'',imageQuery:name});
  const splitPlaceNames={
   'حافظیه و سعدیه':['حافظیه','سعدیه'],
   'دربند و درکه':['دربند','درکه'],
