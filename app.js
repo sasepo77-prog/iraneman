@@ -272,7 +272,7 @@ async function openProvince(id){
  const attractions=uniqueProvinceItems([...historicWiki,...(p.attractions||[]).flatMap(name=>(splitPlaceNames[name]||[name]).map(part=>related.find(w=>w.title===part)||fallback(part,'تاریخ و میراث فرهنگی')))]);
  const nature=uniqueProvinceItems([...natureWiki,...(p.nature||[]).flatMap(name=>(splitPlaceNames[name]||[name]).map(part=>related.find(w=>w.title===part)||fallback(part,'طبیعت و گردشگری')))]);
  const people=uniqueProvinceItems([...peopleWiki,...(p.notablePeople||[]).map(person=>({
-   title:person.name,field:person.field,basis:person.basis,intro:person.basis,loc:id,
+   title:person.name,wikipediaTitle:person.wikipediaTitle||person.name,field:person.field,basis:person.basis,intro:person.basis,loc:id,
    imageQuery:person.name,cat:'چهره‌های شاخص',sourceUrl:person.sourceUrl||''
  }))]);
  const n=encodeURIComponent(p.name);
