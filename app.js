@@ -37,39 +37,51 @@ function normalizeWikiTitle(value){
 async function resolveWikipediaArticle(e){
  const raw=cleanWikiText(String(e.wikipediaTitle||e.title||''));
  if(!raw)return null;
- const base=cleanWikiText(raw
+ const makeUrl=title=>'https://fa.wikipedia.org/wiki/'+encodeURIComponent(String(title||raw).replace(/ /g,'_'));
+ const candidates=[];
+ // اگر کارت یک نشانی صریح ویکی‌پدیا داشته باشد، همان مقاله را در زبان خودش اعتبارسنجی می‌کنیم.
+ const explicit=String(e.sourceUrl||'').trim();
+ if(explicit){
+  try{
+   const u=new URL(explicit);
+   const match=u.hostname.match(/^(fa|en)\.wikipedia\.org$/);
+   const slug=u.pathname.match(/^\/wiki\/([^/]+)$/);
+   if(match&&slug&&!u.search){
+    const title=decodeURIComponent(slug[1]).replace(/_/g,' ');
+    candidates.push({api:'https://'+match[1]+'.wikipedia.org/w/api.php',title,preferred:true});
+   }
+  }catch(_){}
+ }
+ candidates.push({api:'https://fa.wikipedia.org/w/api.php',title:cleanWikiText(raw
   .replace(/^شهر\s+/,'')
-  .replace(/[,،]\s*(استان|تهران|ایران).*$/,''));
- if(!base)return null;
- const makeUrl=title=>'https://fa.wikipedia.org/wiki/'+encodeURIComponent(String(title||base).replace(/ /g,'_'));
- const norm=normalizeWikiTitle(base);
- // فقط مقاله‌ای پذیرفته می‌شود که عنوان دقیق آن در API موجود باشد،
- // یا خود ویکی‌پدیا آن را با یک تغییرمسیر رسمی به مقاله نهایی رسانده باشد.
- try{
-  const params=new URLSearchParams({
-   action:'query',titles:base,redirects:'1',prop:'info|pageprops',
-   inprop:'url',ppprop:'disambiguation',format:'json',origin:'*'
-  });
-  const response=await fetch('https://fa.wikipedia.org/w/api.php?'+params.toString());
-  if(!response.ok)return null;
-  const data=await response.json();
-  const pages=Object.values((data.query&&data.query.pages)||{});
-  const page=pages.find(x=>!x.missing&&Number(x.ns)===0);
-  if(!page)return null;
-  if(page.pageprops&&Object.prototype.hasOwnProperty.call(page.pageprops,'disambiguation'))return null;
-  const target=normalizeWikiTitle(page.title||'');
-  const redirects=(data.query&&data.query.redirects)||[];
-  const wasOfficialRedirect=redirects.some(x=>normalizeWikiTitle(x.from)===norm);
-  // مقاله هم‌نام یا مقصد یک تغییرمسیر رسمی ویکی‌پدیا؛
-  // هیچ نتیجه جست‌وجوی تقریبی یا صفحه عمومی استان پذیرفته نمی‌شود.
-  if(target===norm||wasOfficialRedirect){
-   return page.fullurl||makeUrl(page.title||base);
-  }
-  return null;
- }catch(_){return null}
+  .replace(/[,،]\s*(استان|تهران|ایران).*$/,'')),preferred:false});
+ for(const candidate of candidates){
+  if(!candidate.title)continue;
+  try{
+   const params=new URLSearchParams({
+    action:'query',titles:candidate.title,redirects:'1',prop:'info|pageprops',
+    inprop:'url',ppprop:'disambiguation',format:'json',origin:'*'
+   });
+   const response=await fetch(candidate.api+'?'+params.toString());
+   if(!response.ok)continue;
+   const data=await response.json();
+   const pages=Object.values((data.query&&data.query.pages)||{});
+   const page=pages.find(x=>!x.missing&&Number(x.ns)===0);
+   if(!page)continue;
+   if(page.pageprops&&Object.prototype.hasOwnProperty.call(page.pageprops,'disambiguation'))continue;
+   const redirects=(data.query&&data.query.redirects)||[];
+   // در نشانی صریح، مقصد نهایی تغییرمسیر رسمی پذیرفته می‌شود؛
+   // برای عنوان فارسی نیز فقط تطابق دقیق یا تغییرمسیر رسمی مجاز است.
+   if(candidate.preferred||normalizeWikiTitle(page.title||'')===normalizeWikiTitle(candidate.title)||
+      redirects.some(x=>normalizeWikiTitle(x.from)===normalizeWikiTitle(candidate.title))){
+    return page.fullurl||candidate.api.replace('/w/api.php','/wiki/')+encodeURIComponent(String(page.title||candidate.title).replace(/ /g,'_'));
+   }
+  }catch(_){}
+ }
+ return null;
 }
 function wikiArticleLinkAttrs(e){
- return 'data-wiki-open="1" data-wiki-article-title="'+escAttr(e.wikipediaTitle||e.title||'')+'" data-wiki-article-loc="'+escAttr(e.loc||'')+'" data-wiki-article-cat="'+escAttr(e.cat||'')+'"';
+ return 'data-wiki-open="1" data-wiki-article-title="'+escAttr(e.wikipediaTitle||e.title||'')+'" data-wiki-article-loc="'+escAttr(e.loc||'')+'" data-wiki-article-cat="'+escAttr(e.cat||'')+'" data-wiki-article-source="'+escAttr(e.sourceUrl||'')+'"';
 }
 function imagePlaceholder(e){
  const c=(e.cat||'');
@@ -331,7 +343,8 @@ function bind(){
    const entry={
     title:article.dataset.wikiArticleTitle||'',
     loc:article.dataset.wikiArticleLoc||'',
-    cat:article.dataset.wikiArticleCat||''
+    cat:article.dataset.wikiArticleCat||'',
+    sourceUrl:article.dataset.wikiArticleSource||''
    };
    // پنجره فقط پس از کلیک کاربر باز می‌شود؛ مقصد اشتباه موقت نمایش داده نمی‌شود.
    const tab=window.open('about:blank','_blank');
