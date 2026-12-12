@@ -20,9 +20,7 @@ function visibleWikiText(e){
 }
 function wikiImageQuery(e){return String(e.imageQuery||e.wikipediaTitle||e.title||'').trim();}
 function wikiArticleUrl(e){
- const source=String(e.sourceUrl||'').trim();
- if(/^https:\/\/(?:fa|en)\.wikipedia\.org\/wiki\/[^?#]+$/.test(source))return source;
- const title=String(e.wikipediaTitle||e.title||'').trim();
+ const title=String(e.wikipediaFaTitle||e.title||e.name||e.wikipediaTitle||'').trim();
  return 'https://fa.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'));
 }
 function provinceNameForWiki(loc){
@@ -37,7 +35,7 @@ function normalizeWikiTitle(value){
   .replace(/_/g,' ').toLocaleLowerCase('fa');
 }
 async function resolveWikipediaArticle(e){
- const raw=cleanWikiText(String(e.wikipediaTitle||e.title||''));
+ const raw=cleanWikiText(String(e.wikipediaFaTitle||e.title||e.name||e.wikipediaTitle||''));
  if(!raw)return null;
  const makeUrl=title=>'https://fa.wikipedia.org/wiki/'+encodeURIComponent(String(title||raw).replace(/ /g,'_'));
  const candidates=[];
