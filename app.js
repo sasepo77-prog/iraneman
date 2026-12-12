@@ -335,11 +335,37 @@ async function openProvince(id){
  const box=$('provinceRelated');
  if(box&&related.length)box.innerHTML=`<div class="detail-section"><h3>📚 مدخل‌های مرتبط دانشنامه</h3><p class="media-note">کارت‌های مرتبط در سه بخش بالا نمایش داده شده‌اند.</p></div>`;
 }/* دانشنامه */
+let wikiRenderToken=0;
+const wikiArticleValidationCache=new Map();
+function wikiValidationKey(item){
+ const source=String(item.sourceUrl||'').trim();
+ if(source){
+  try{
+   const u=new URL(source);
+   if(/^(fa|en)\.wikipedia\.org$/.test(u.hostname)&&/^\/wiki\/[^/]+$/.test(u.pathname)&&!u.search)
+    return u.hostname+':'+decodeURIComponent(u.pathname.slice(6)).replace(/_/g,' ');
+  }catch(_){}
+ }
+ return 'fa:'+cleanWikiText(item.wikipediaTitle||item.title||'').replace(/^شهر\s+/,'').replace(/[,،]\s*(استان|تهران|ایران).*$/,'');
+}
+async function validateWikipediaCardsCached(items){
+ const missing=items.filter(item=>!wikiArticleValidationCache.has(wikiValidationKey(item)));
+ if(missing.length){
+  const checked=await validateWikipediaCards(missing);
+  if(!checked.checked)return {items,checked:false};
+  const valid=new Set(checked.items);
+  for(const item of missing)wikiArticleValidationCache.set(wikiValidationKey(item),valid.has(item));
+ }
+ return {items:items.filter(item=>wikiArticleValidationCache.get(wikiValidationKey(item))===true),checked:true};
+}
 function buildWikiCats(){if(!wikiLoaded)return;const cats=['همه',...new Set(wiki.map(w=>w.cat))];$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
-function renderWiki(){if(!wikiLoaded)return;const q=$('wikiSearch').value.trim();
+async function renderWiki(){if(!wikiLoaded)return;const token=++wikiRenderToken;const q=$('wikiSearch').value.trim();
  const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
  const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
- const shown=w.slice(0,wikiShown);
+ const rawShown=w.slice(0,wikiShown);
+ const checked=await validateWikipediaCardsCached(rawShown);
+ if(token!==wikiRenderToken)return;
+ const shown=checked.checked?checked.items:rawShown;
  $('wikiList').innerHTML=shown.map(e=>{
    const text=visibleWikiText(e);
    const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
