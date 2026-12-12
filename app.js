@@ -21,7 +21,52 @@ function visibleWikiText(e){
 function wikiImageQuery(e){return String(e.imageQuery||e.title||'').trim();}
 function wikiArticleUrl(e){
  const title=String(e.wikipediaTitle||e.title||'').trim();
- return 'https://fa.wikipedia.org/w/index.php?search='+encodeURIComponent(title)+'&title=ویژه:جستجو';
+ return 'https://fa.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'));
+}
+function provinceNameForWiki(loc){
+ const p=provinces.find(x=>x.id===loc);
+ return p?(p.name||''):'';
+}
+function normalizeWikiTitle(value){
+ return cleanWikiText(String(value||'').replace(/^شهر\\s+/,'').replace(/[,،]\\s*(استان|تهران|ایران).*$/,'')).replace(/_/g,' ').toLocaleLowerCase('fa');
+}
+async function resolveWikipediaArticle(e){
+ const raw=String(e.wikipediaTitle||e.title||'').trim();
+ if(!raw)return 'https://fa.wikipedia.org/';
+ const province=provinceNameForWiki(e.loc||'');
+ const cityLike=/^شهر\\s/.test(raw)||/شهرها و جغرافیای انسانی/.test(e.cat||'');
+ const base=raw.replace(/^شهر\\s+/,'').replace(/[,،]\\s*(استان|تهران|ایران).*$/,'').trim();
+ const queries=[];
+ if(province)queries.push(cityLike?(base+' '+province):((base+' '+province)));
+ queries.push(base);
+ let best=null,bestScore=-1;
+ for(const query of [...new Set(queries)]){
+  try{
+   const url='https://fa.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(query)+'&srnamespace=0&srlimit=8&format=json&origin=*';
+   const response=await fetch(url);
+   if(!response.ok)continue;
+   const data=await response.json();
+   const hits=(data.query&&data.query.search)||[];
+   for(const hit of hits){
+    const title=String(hit.title||'');
+    const norm=normalizeWikiTitle(title),want=normalizeWikiTitle(base),snip=cleanWikiText((hit.snippet||'').replace(/<[^>]*>/g,' '));
+    let score=0;
+    if(norm===want)score+=120;
+    else if(norm.startsWith(want))score+=70;
+    else if(norm.includes(want))score+=55;
+    if(province&&normalizeWikiTitle(title+' '+snip).includes(normalizeWikiTitle(province)))score+=cityLike?55:12;
+    if(/ابهام‌زدایی|ابهام زدایی|disambiguation/i.test(title))score-=35;
+    if(cityLike&&/شهرستان|استان/.test(title))score-=12;
+    if(score>bestScore){bestScore=score;best=title}
+   }
+   if(best&&bestScore>=150)break;
+  }catch(_){}
+ }
+ const selected=best||base;
+ return 'https://fa.wikipedia.org/wiki/'+encodeURIComponent(selected.replace(/ /g,'_'));
+}
+function wikiArticleLinkAttrs(e){
+ return 'data-wiki-open="1" data-wiki-article-title="'+escAttr(e.wikipediaTitle||e.title||'')+'" data-wiki-article-loc="'+escAttr(e.loc||'')+'"';
 }
 function imagePlaceholder(e){
  const c=(e.cat||'');
@@ -178,7 +223,7 @@ function provinceGalleryCard(e,kind){
  const title=String(e.title||e.name||'').trim();
  const summary=e.intro||e.basis||e.summary||'برای آشنایی بیشتر، صفحهٔ معرفی این مورد را ببینید.';
  const href=e.sourceUrl||wikiArticleUrl(e);
- return `<a class="wiki-card" href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(title)}">
+ return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" ${wikiArticleLinkAttrs(e)} target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(title)}">
    ${imageMarkup({...e,title,cat:e.cat||(kind==='nature'?'طبیعت و گردشگری':kind==='person'?'چهره‌های شاخص':'تاریخ و میراث فرهنگی'),imageQuery:e.imageQuery||title})}
    <span class="wiki-card-content">
      <strong>${esc(title)}</strong>
@@ -232,7 +277,7 @@ function renderWiki(){if(!wikiLoaded)return;const q=$('wikiSearch').value.trim()
  $('wikiList').innerHTML=shown.map(e=>{
    const text=visibleWikiText(e);
    const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
-   return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(e.title)} در ویکی‌پدیای فارسی">
+   return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" ${wikiArticleLinkAttrs(e)} target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(e.title)} در ویکی‌پدیای فارسی">
      ${imageMarkup(e)}
      <span class="wiki-card-content">
        <strong>📖 ${esc(e.title)}</strong>
@@ -277,7 +322,18 @@ function renderProfile(){const s=S(),acc=s.answered?Math.round(s.correct/s.answe
  $('bkIn').onclick=()=>{try{Store.importJSON($('bk').value);render();renderProfile();toast('بازیابی شد')}catch(e){toast('متن پشتیبان معتبر نیست')}};
  $('bkReset').onclick=()=>{if(confirm('همه پیشرفت پاک شود؟')){Store.reset();render();renderProfile();renderWiki()}}}
 function bind(){
- document.addEventListener('click',e=>{const t=e.target.closest('[data-ref],[data-go]');if(!t)return;if(t.dataset.ref)openRef(t.dataset.ref);else show(t.dataset.go)});
+ document.addEventListener('click',e=>{
+  const article=e.target.closest('[data-wiki-open="1"]');
+  if(article){
+   e.preventDefault();
+   const entry={title:article.dataset.wikiArticleTitle||'',loc:article.dataset.wikiArticleLoc||''};
+   const fallback=article.href;
+   article.setAttribute('aria-busy','true');
+   resolveWikipediaArticle(entry).then(url=>window.open(url,'_blank','noopener')).catch(()=>window.open(fallback,'_blank','noopener')).finally(()=>article.removeAttribute('aria-busy'));
+   return;
+  }
+  const t=e.target.closest('[data-ref],[data-go]');if(!t)return;if(t.dataset.ref)openRef(t.dataset.ref);else show(t.dataset.go)
+ });
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
  $('wikiSearch').oninput=()=>{wikiShown=40;renderWiki()};
   $('wikiList').onclick=e=>{if(e.target.closest('#wikiLoadMore')){wikiShown+=40;renderWiki()}};
