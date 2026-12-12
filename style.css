@@ -2205,3 +2205,31 @@ body.splash-active {
         background: linear-gradient(180deg, transparent 45%, rgba(4,12,23,.8) 100%);
     }
 }
+
+
+/* Province detail galleries: reuse encyclopedia image cards */
+.province-gallery-section h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.province-gallery-section h3 small {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+}
+.province-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.province-gallery-grid .wiki-card {
+    min-width: 0;
+}
+@media (min-width: 700px) {
+    .province-gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
