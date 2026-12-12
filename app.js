@@ -29,8 +29,8 @@ function provinceNameForWiki(loc){
 }
 function normalizeWikiTitle(value){
  return cleanWikiText(String(value||'')
-  .replace(/^شهر\\s+/,'')
-  .replace(/[,،]\\s*(استان|تهران|ایران).*$/,'')
+  .replace(/^شهر\s+/,'')
+  .replace(/[,،]\s*(استان|تهران|ایران).*$/,'')
   .replace(/ي/g,'ی').replace(/ك/g,'ک'))
   .replace(/_/g,' ').toLocaleLowerCase('fa');
 }
@@ -38,10 +38,10 @@ async function resolveWikipediaArticle(e){
  const raw=cleanWikiText(String(e.wikipediaTitle||e.title||''));
  if(!raw)return null;
  const province=provinceNameForWiki(e.loc||'');
- const cityLike=/^شهر\\s/.test(raw)||/شهرها و جغرافیای انسانی/.test(e.cat||'');
+ const cityLike=/^شهر\s/.test(raw)||/شهرها و جغرافیای انسانی/.test(e.cat||'');
  const base=cleanWikiText(raw
-  .replace(/^شهر\\s+/,'')
-  .replace(/[,،]\\s*(استان|تهران|ایران).*$/,''));
+  .replace(/^شهر\s+/,'')
+  .replace(/[,،]\s*(استان|تهران|ایران).*$/,''));
  if(!base)return null;
  const makeUrl=title=>'https://fa.wikipedia.org/wiki/'+encodeURIComponent(String(title||base).replace(/ /g,'_'));
  const norm=normalizeWikiTitle(base);
