@@ -279,9 +279,71 @@ function imageMarkup(e,large=false){
  </div>`;
 }
 
+function mergeProvinceCardsIntoWiki(entries){
+ const merged=Array.isArray(entries)?entries.slice():[];
+ const byTitle=new Map();
+ const keyFor=value=>normalizeWikiTitle(value);
+ merged.forEach(item=>{
+  const key=keyFor(item.title||item.name||'');
+  if(key&&!byTitle.has(key))byTitle.set(key,item);
+ });
+ let sourceCards=0,addedCards=0,linkedExisting=0;
+ const addCard=(province,title,kind,item,index)=>{
+  if(!title)return;
+  sourceCards++;
+  const isPerson=kind==='person';
+  const wpTitle=String(isPerson?(item.wikipediaTitle||item.name||title):((province.wikipediaTitles||{})[title]||title)).trim();
+  let sourceUrl=String(isPerson?(item.sourceUrl||''):((province.wikipediaSourceUrls||{})[title]||'')).trim();
+  // عنوان لاتین بدون URL صریح را به منبع انگلیسی متناظر تبدیل می‌کنیم؛
+  // اعتبار و وجود معادل فارسی همچنان با کنترل سخت‌گیرانه ویکی‌پدیا سنجیده می‌شود.
+  if(!sourceUrl&&/[A-Za-z]/.test(wpTitle)){
+   sourceUrl='https://en.wikipedia.org/wiki/'+encodeURIComponent(wpTitle.replace(/ /g,'_'));
+  }
+  const key=keyFor(title);
+  const existing=byTitle.get(key);
+  if(existing){
+   if(!existing.loc)existing.loc=province.id;
+   const related=Array.isArray(existing.related)?existing.related:(existing.related=[]);
+   const ref='p:'+province.id;
+   if(!related.includes(ref))related.push(ref);
+   if(!existing.sourceUrl&&sourceUrl)existing.sourceUrl=sourceUrl;
+   if(!existing.wikipediaTitle)existing.wikipediaTitle=wpTitle;
+   existing.provinceCard=true;
+   linkedExisting++;
+   return;
+  }
+  const category=isPerson?'چهره‌های شاخص':kind==='nature'?'طبیعت و گردشگری':'دیدنی‌های تاریخی و فرهنگی';
+  const basis=isPerson?String(item.basis||'').trim():'';
+  const entry={
+   id:'province-card-'+province.id+'-'+kind+'-'+index,
+   cat:category,
+   title:String(title).trim(),
+   loc:province.id,
+   intro:isPerson?(basis||((item.field||'چهره شاخص')+'؛ از چهره‌های معرفی‌شده برای استان '+province.name+'.')):(category+'؛ از جاذبه‌های شاخص استان '+province.name+'.'),
+   body:[],
+   facts:[],
+   related:['p:'+province.id],
+   imageQuery:String(title).trim(),
+   wikipediaTitle:wpTitle
+  };
+  if(sourceUrl)entry.sourceUrl=sourceUrl;
+  else entry.wikipediaFaTitle=wpTitle;
+  if(isPerson&&item.field)entry.field=item.field;
+  merged.push(entry);
+  byTitle.set(key,entry);
+  addedCards++;
+ };
+ provinces.forEach(province=>{
+  (province.attractions||[]).forEach((title,index)=>addCard(province,title,'attraction',null,index));
+  (province.nature||[]).forEach((title,index)=>addCard(province,title,'nature',null,index));
+  (province.notablePeople||[]).forEach((person,index)=>addCard(province,person.name,'person',person,index));
+ });
+ window.__iranemanProvinceWikiStats={sourceCards,addedCards,linkedExisting,total:merged.length};
+ return merged;
+}
 async function ensureWiki(){
  if(wikiLoaded)return wiki;
- if(!wikiPromise){wikiPromise=getJ('encyclopedia.json').then(data=>{wiki=data;wikiLoaded=true;return wiki}).catch(error=>{wikiPromise=null;throw error})}
+ if(!wikiPromise){wikiPromise=getJ('encyclopedia.json').then(data=>{wiki=mergeProvinceCardsIntoWiki(data);wikiLoaded=true;return wiki}).catch(error=>{wikiPromise=null;throw error})}
  return wikiPromise;
 }
 async function init(){
