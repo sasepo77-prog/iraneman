@@ -80,6 +80,46 @@ async function resolveWikipediaArticle(e){
  }
  return null;
 }
+async function validateWikipediaCards(items){
+ const groups=new Map();
+ const keyFor=x=>cleanWikiText(x).toLocaleLowerCase('fa');
+ for(const item of items){
+  let api='https://fa.wikipedia.org/w/api.php';
+  let title=cleanWikiText(item.wikipediaTitle||item.title||'').replace(/^شهر\s+/,'').replace(/[,،]\s*(استان|تهران|ایران).*$/,'');
+  const source=String(item.sourceUrl||'').trim();
+  if(source){
+   try{
+    const u=new URL(source),m=u.hostname.match(/^(fa|en)\.wikipedia\.org$/),slug=u.pathname.match(/^\/wiki\/([^/]+)$/);
+    if(m&&slug&&!u.search){api='https://'+m[1]+'.wikipedia.org/w/api.php';title=decodeURIComponent(slug[1]).replace(/_/g,' ');}
+   }catch(_){}
+  }
+  if(!title)continue;
+  if(!groups.has(api))groups.set(api,[]);
+  groups.get(api).push({item,title,key:keyFor(title)});
+ }
+ const valid=new Set();
+ try{
+  for(const [api,entries] of groups){
+   for(let i=0;i<entries.length;i+=50){
+    const batch=entries.slice(i,i+50);
+    const params=new URLSearchParams({action:'query',titles:batch.map(x=>x.title).join('|'),redirects:'1',prop:'pageprops',ppprop:'disambiguation',format:'json',origin:'*'});
+    const response=await fetch(api+'?'+params.toString());
+    if(!response.ok)throw new Error('Wikipedia validation failed');
+    const data=await response.json();
+    const pages=Object.values((data.query&&data.query.pages)||{}).filter(x=>!x.missing&&Number(x.ns)===0&&!(x.pageprops&&Object.prototype.hasOwnProperty.call(x.pageprops,'disambiguation')));
+    const byTitle=new Map(pages.map(x=>[keyFor(x.title),x]));
+    const redirects=data.query&&data.query.redirects||[];
+    for(const entry of batch){
+     const direct=byTitle.get(entry.key);
+     const redirected=redirects.find(x=>keyFor(x.from)===entry.key);
+     const target=redirected?byTitle.get(keyFor(redirected.to)):null;
+     if(direct||target)valid.add(entry.item);
+    }
+   }
+  }
+  return {items:items.filter(x=>valid.has(x)),checked:true};
+ }catch(_){return {items,checked:false};}
+}
 function wikiArticleLinkAttrs(e){
  return 'data-wiki-open="1" data-wiki-article-title="'+escAttr(e.wikipediaTitle||e.title||'')+'" data-wiki-article-loc="'+escAttr(e.loc||'')+'" data-wiki-article-cat="'+escAttr(e.cat||'')+'" data-wiki-article-source="'+escAttr(e.sourceUrl||'')+'"';
 }
@@ -275,6 +315,13 @@ async function openProvince(id){
    title:person.name,wikipediaTitle:person.wikipediaTitle||person.name,field:person.field,basis:person.basis,intro:person.basis,loc:id,
    imageQuery:person.name,cat:'چهره‌های شاخص',sourceUrl:person.sourceUrl||''
  }))]);
+ const checked=await validateWikipediaCards([...attractions,...nature,...people]);
+ if(checked.checked){
+  const valid=new Set(checked.items);
+  for(let i=attractions.length-1;i>=0;i--)if(!valid.has(attractions[i]))attractions.splice(i,1);
+  for(let i=nature.length-1;i>=0;i--)if(!valid.has(nature[i]))nature.splice(i,1);
+  for(let i=people.length-1;i>=0;i--)if(!valid.has(people[i]))people.splice(i,1);
+ }
  const n=encodeURIComponent(p.name);
  $('provinceDetail').innerHTML=`<div class="detail-hero"><span class="eyebrow">${esc(p.region)} | مرکز: ${esc(p.capital)}</span><h3>${esc(p.name)}</h3><p>${esc(p.intro)}</p></div>
  <div class="detail-section province-gallery-section"><h3>🏛️ دیدنی‌های تاریخی و فرهنگی <small>${fa(attractions.length)} مورد</small></h3><div class="province-gallery-grid">${attractions.map(e=>provinceGalleryCard(e,'historic')).join('')}</div></div>
