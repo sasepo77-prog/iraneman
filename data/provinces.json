@@ -86,7 +86,11 @@
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
         "sourceUrl": "https://en.wikipedia.org/wiki/Iraj_Mirza"
       }
-    ]
+    ],
+    "wikipediaTitles": {
+      "کوهستان سهند": "سهند",
+      "جنگل‌های ارسباران": "ارسباران"
+    }
   },
   {
     "id": "west-azarbaijan",
@@ -100,8 +104,7 @@
       "کلیسای ننه مریم"
     ],
     "nature": [
-      "دریاچه ارومیه",
-      "منطقه حفاظت‌شده مراکان"
+      "دریاچه ارومیه"
     ],
     "fact": "تخت سلیمان از محوطه‌های مهم باستانی ایران و میراث جهانی یونسکو است.",
     "notablePeople": [
@@ -152,7 +155,10 @@
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
         "sourceUrl": "https://en.wikipedia.org/wiki/Ismail_I"
       }
-    ]
+    ],
+    "wikipediaTitles": {
+      "مجموعه خانقاه و بقعه شیخ صفی‌الدین اردبیلی": "آرامگاه شیخ صفی‌الدین اردبیلی"
+    }
   },
   {
     "id": "isfahan",
@@ -262,9 +268,7 @@
     "attractions": [
       "عمارت ملک"
     ],
-    "nature": [
-      "منطقه حفاظت‌شده حله"
-    ],
+    "nature": [],
     "fact": "بافت تاریخی بندر سیراف از یادگارهای مهم تجارت دریایی در خلیج فارس است.",
     "notablePeople": [
       {
@@ -480,8 +484,7 @@
       "بند دره"
     ],
     "nature": [
-      "پارک ملی ساریگل",
-      "منطقه حفاظت‌شده گلول و سرانی"
+      "پارک ملی ساریگل"
     ],
     "fact": "خراسان شمالی از استان‌های متنوع ایران از نظر زبان‌ها و فرهنگ‌های محلی است.",
     "notablePeople": [
@@ -586,7 +589,10 @@
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
         "sourceUrl": "https://en.wikipedia.org/wiki/Majid_Shahriari"
       }
-    ]
+    ],
+    "wikipediaTitles": {
+      "منطقه حفاظت‌شده انگوران": "پناهگاه حیات وحش و منطقه حفاظت‌شده انگوران"
+    }
   },
   {
     "id": "semnan",
@@ -672,7 +678,10 @@
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
         "sourceUrl": "https://en.wikipedia.org/wiki/Abu_Dawud_al-Sijistani"
       }
-    ]
+    ],
+    "wikipediaTitles": {
+      "سواحل مکران": "مکران"
+    }
   },
   {
     "id": "fars",
@@ -938,7 +947,10 @@
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
         "sourceUrl": "https://en.wikipedia.org/wiki/Mohammad-Ali_Afshani"
       }
-    ]
+    ],
+    "wikipediaTitles": {
+      "منطقه حفاظت‌شده دنا": "دنا"
+    }
   },
   {
     "id": "golestan",
@@ -1134,7 +1146,10 @@
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
         "sourceUrl": "https://en.wikipedia.org/wiki/Abdolrahman_Faramarzi"
       }
-    ]
+    ],
+    "wikipediaTitles": {
+      "جنگل‌های حرا": "جنگل‌های حرای ایران"
+    }
   },
   {
     "id": "hamadan",
@@ -1223,6 +1238,9 @@
         "source": "ویکی‌پدیای فارسی یا انگلیسی",
         "sourceUrl": "https://en.wikipedia.org/wiki/Abdolkarim_Haeri_Yazdi"
       }
-    ]
+    ],
+    "wikipediaTitles": {
+      "کوهستان شیرکوه": "شیرکوه (تفت)"
+    }
   }
 ]
