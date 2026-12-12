@@ -167,7 +167,7 @@ function relatedWikiBtn(e){
  const label=String(e.wikipediaTitle||e.title||'').trim();
  if(!label)return '';
  const url='https://fa.wikipedia.org/w/index.php?search='+encodeURIComponent(label);
- return '<a class="ref-btn" style="display:inline-block;text-decoration:none" href="'+escAttr(url)+'" aria-label="مطالعه '+escAttr(label)+' در ویکی‌پدیای فارسی">📖 '+esc(label)+' ↗</a>';
+ return '<a class="ref-btn" style="display:inline-block;text-decoration:none" href="'+escAttr(url)+'" target="_blank" rel="noopener noreferrer" aria-label="مطالعه '+escAttr(label)+' در ویکی‌پدیای فارسی">📖 '+esc(label)+' ↗</a>';
 }
 function linkBtn(r){const t=title(r);return t?`<button class="ref-btn" data-ref="${esc(r)}">${r[0]==='p'?'📍':'📖'} ${esc(t)}</button>`:''}
 function toggleFav(k,btn){const s=S(),i=s.fav.indexOf(k);i>=0?s.fav.splice(i,1):s.fav.push(k);Store.save();favUI(btn,k);checkBadges()}
