@@ -84,6 +84,7 @@ const wikiValidationCache=new Map();
 let wikiValidationRenderToken=0;
 async function validateWikipediaCards(items){
  const groups=new Map();
+ const valid=new Set();
  const keyFor=x=>cleanWikiText(x).toLocaleLowerCase('fa');
  for(const item of items){
   let api='https://fa.wikipedia.org/w/api.php';
@@ -104,7 +105,6 @@ async function validateWikipediaCards(items){
   if(!groups.has(api))groups.set(api,[]);
   groups.get(api).push({item,title,key,cacheKey});
  }
- const valid=new Set();
  try{
   for(const [api,entries] of groups){
    for(let i=0;i<entries.length;i+=50){
