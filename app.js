@@ -307,7 +307,7 @@ async function openProvince(id){
  $('provinceDetail').innerHTML='<div class="detail-hero"><span class="eyebrow">'+esc(p.region)+' | مرکز: '+esc(p.capital)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.intro)+'</p></div><div class="detail-section"><p class="media-note">در حال آماده‌سازی کارت‌های تصویری دیدنی‌ها، جاذبه‌های طبیعی و چهره‌های شاخص استان…</p></div>';
  try{await ensureWiki()}catch(_){toast('بارگذاری اطلاعات تکمیلی استان ناموفق بود؛ دوباره تلاش کن.');return}
  if(curProv!==id)return;
- const related=wiki.filter(w=>w.loc===id&&!/شهرها و جغرافیای انسانی/.test(w.cat||''));
+ const related=wiki.filter(w=>w.loc===id&&w.cat!=='نمایه اداری شهرها');
  const natureWiki=related.filter(w=>/طبیعت/.test(w.cat||''));
  const peopleWiki=related.filter(w=>/چهره‌های شاخص/.test(w.cat||''));
  const historicWiki=related.filter(w=>!/طبیعت|چهره‌های شاخص/.test(w.cat||''));
@@ -369,9 +369,9 @@ async function validateWikipediaCardsCached(items){
  }
  return {items:items.filter(item=>wikiArticleValidationCache.get(wikiValidationKey(item))===true),checked:true};
 }
-function buildWikiCats(){if(!wikiLoaded)return;const cats=['همه',...new Set(wiki.map(w=>w.cat))];$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
+function buildWikiCats(){if(!wikiLoaded)return;const cats=['همه',...new Set(wiki.map(w=>w.cat).filter(c=>c!=='نمایه اداری شهرها'))];if(wiki.some(w=>w.cat==='نمایه اداری شهرها'))cats.push('نمایه اداری شهرها');$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}${c==='نمایه اداری شهرها'?' ('+fa(wiki.filter(w=>w.cat===c).length)+')':''}</button>`).join('')}
 async function renderWiki(){if(!wikiLoaded)return;const token=++wikiRenderToken;const q=$('wikiSearch').value.trim();
- const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
+ const w=wiki.filter(e=>(wikiCat==='همه'?e.cat!=='نمایه اداری شهرها':e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
  const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
  const rawShown=w.slice(0,wikiShown);
  const checked=await validateWikipediaCardsCached(rawShown);
