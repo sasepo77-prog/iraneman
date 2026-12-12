@@ -20,6 +20,8 @@ function visibleWikiText(e){
 }
 function wikiImageQuery(e){return String(e.imageQuery||e.wikipediaTitle||e.title||'').trim();}
 function wikiArticleUrl(e){
+ const source=String(e.sourceUrl||'').trim();
+ if(/^https:\/\/(?:fa|en)\.wikipedia\.org\/wiki\/[^?#]+$/.test(source))return source;
  const title=String(e.wikipediaTitle||e.title||'').trim();
  return 'https://fa.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'));
 }
@@ -328,7 +330,7 @@ async function openProvince(id){
  const natureWiki=related.filter(w=>/طبیعت/.test(w.cat||''));
  const peopleWiki=related.filter(w=>/چهره‌های شاخص/.test(w.cat||''));
  const historicWiki=related.filter(w=>!/طبیعت|چهره‌های شاخص/.test(w.cat||''));
- const fallback=(name,cat)=>({title:name,wikipediaTitle:(p.wikipediaTitles&&p.wikipediaTitles[name])||name,cat,loc:id,intro:'',imageQuery:(p.wikipediaTitles&&p.wikipediaTitles[name])||name});
+ const fallback=(name,cat)=>({title:name,wikipediaTitle:(p.wikipediaTitles&&p.wikipediaTitles[name])||name,sourceUrl:(p.wikipediaSourceUrls&&p.wikipediaSourceUrls[name])||'',cat,loc:id,intro:'',imageQuery:(p.wikipediaTitles&&p.wikipediaTitles[name])||name});
  const splitPlaceNames={
   'حافظیه و سعدیه':['حافظیه','سعدیه'],
   'دربند و درکه':['دربند','درکه'],
