@@ -145,7 +145,7 @@ async function init(){
  bind();render();
  if(window.__saveFail)toast('ذخیره‌سازی مرورگر در دسترس نیست؛ پیشرفت ماندگار نخواهد بود.');
 }
-function show(v){view=v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('hidden',x.dataset.v!==v));
+function show(v){if(v==='map'&&window.MapUI)MapUI.stop();view=v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('hidden',x.dataset.v!==v));
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===NAV[v]));
  if(v==='wiki'){ $('wikiList').innerHTML='<p class="muted">در حال بارگذاری دانشنامه…</p>';ensureWiki().then(()=>{if(view==='wiki'){buildWikiCats();renderWiki()}}).catch(()=>{$('wikiList').innerHTML='<p class="muted err">بارگذاری دانشنامه ناموفق بود؛ دوباره وارد این بخش شو.</p>'})}
  if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
