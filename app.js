@@ -249,11 +249,11 @@ async function openProvince(id){
  const natureWiki=related.filter(w=>/طبیعت/.test(w.cat||''));
  const peopleWiki=related.filter(w=>/چهره‌های شاخص/.test(w.cat||''));
  const historicWiki=related.filter(w=>!/طبیعت|چهره‌های شاخص/.test(w.cat||''));
- const fallback=(name,cat)=>({title:name,cat,intro:'',imageQuery:name});
+ const fallback=(name,cat)=>({title:name,cat,loc:id,intro:'',imageQuery:name});
  const attractions=uniqueProvinceItems([...historicWiki,...(p.attractions||[]).map(name=>related.find(w=>w.title===name)||fallback(name,'تاریخ و میراث فرهنگی'))]);
  const nature=uniqueProvinceItems([...natureWiki,...(p.nature||[]).flatMap(name=>name.split(/ و /).map(part=>related.find(w=>w.title===part.trim())||fallback(part.trim(),'طبیعت و گردشگری')))]);
  const people=uniqueProvinceItems([...peopleWiki,...(p.notablePeople||[]).map(person=>({
-   title:person.name,field:person.field,basis:person.basis,intro:person.basis,
+   title:person.name,field:person.field,basis:person.basis,intro:person.basis,loc:id,
    imageQuery:person.name,cat:'چهره‌های شاخص',sourceUrl:person.sourceUrl||''
  }))]);
  const n=encodeURIComponent(p.name);
@@ -328,8 +328,13 @@ function bind(){
    e.preventDefault();
    const entry={title:article.dataset.wikiArticleTitle||'',loc:article.dataset.wikiArticleLoc||''};
    const fallback=article.href;
+   const tab=window.open(fallback,'_blank');
    article.setAttribute('aria-busy','true');
-   resolveWikipediaArticle(entry).then(url=>window.open(url,'_blank','noopener')).catch(()=>window.open(fallback,'_blank','noopener')).finally(()=>article.removeAttribute('aria-busy'));
+   resolveWikipediaArticle(entry).then(url=>{
+    if(tab)tab.location.href=url;else window.location.assign(url);
+   }).catch(()=>{
+    if(tab)tab.location.href=fallback;else window.location.assign(fallback);
+   }).finally(()=>article.removeAttribute('aria-busy'));
    return;
   }
   const t=e.target.closest('[data-ref],[data-go]');if(!t)return;if(t.dataset.ref)openRef(t.dataset.ref);else show(t.dataset.go)
