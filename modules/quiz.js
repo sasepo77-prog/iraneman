@@ -1,14 +1,25 @@
 /* موتور مسابقه: سطح دشواری، زمان‌دار، زنجیره پاسخ صحیح، چالش روزانه. پرسش‌ها از data/questions.json */
 (function(){
 const TL=20,BASE={1:10,2:20,3:30};
-let session=[],idx=0,score=0,right=0,chain=0,locked=false,done=false,timer=null,opts={},order=[];
+let session=[],idx=0,score=0,right=0,chain=0,locked=false,done=false,timer=null,opts={},order=[],starting=false,questionsPromise=null;
 function seeded(seed){let h=7;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;return()=>{h=(h*1664525+1013904223)>>>0;return h/4294967296}}
 function shuffle(a,r){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(o){opts=o||{};let pool=window.QUESTIONS.slice();
- if(opts.level)pool=pool.filter(q=>q.level===opts.level);if(opts.cat)pool=pool.filter(q=>q.cat===opts.cat);
- if(!pool.length){App.toast('پرسشی برای این انتخاب نیست');return}
- session=shuffle(pool,opts.daily?seeded('iraneman'+Store.today()):Math.random).slice(0,5);
- idx=0;score=0;right=0;chain=0;done=false;$('quizOverlay').classList.remove('hidden');show()}
+async function start(o){
+ if(starting)return;starting=true;opts=o||{};locked=true;
+ $('quizOverlay').classList.remove('hidden');$('questionText').textContent='در حال بارگذاری بانک پرسش‌ها…';$('answers').innerHTML='';$('feedback').textContent='لطفاً کمی صبر کن.';
+ try{
+  if(!Array.isArray(window.QUESTIONS)){
+   if(!questionsPromise)questionsPromise=fetch('data/questions.json').then(r=>{if(!r.ok)throw new Error('questions');return r.json()}).catch(e=>{questionsPromise=null;throw e});
+   window.QUESTIONS=await questionsPromise;
+  }
+  let pool=window.QUESTIONS.slice();
+  if(opts.level)pool=pool.filter(q=>q.level===opts.level);if(opts.cat)pool=pool.filter(q=>q.cat===opts.cat);
+  if(!pool.length){$('quizOverlay').classList.add('hidden');App.toast('پرسشی برای این انتخاب نیست');return}
+  session=shuffle(pool,opts.daily?seeded('iraneman'+Store.today()):Math.random).slice(0,5);
+  idx=0;score=0;right=0;chain=0;done=false;show();
+ }catch(e){$('quizOverlay').classList.add('hidden');App.toast('بارگذاری بانک پرسش‌ها ناموفق بود؛ اتصال را بررسی و دوباره تلاش کن.');}
+ finally{starting=false;}
+}
 function stopTimer(){clearInterval(timer);timer=null}
 function show(){const q=session[idx];locked=false;stopTimer();
  order=shuffle(q.a.map((_,i)=>i),Math.random);
