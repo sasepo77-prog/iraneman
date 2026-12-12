@@ -329,6 +329,9 @@ async function openProvince(id){
   for(let i=attractions.length-1;i>=0;i--)if(!valid.has(attractions[i]))attractions.splice(i,1);
   for(let i=nature.length-1;i>=0;i--)if(!valid.has(nature[i]))nature.splice(i,1);
   for(let i=people.length-1;i>=0;i--)if(!valid.has(people[i]))people.splice(i,1);
+ }else{
+  attractions.length=0;nature.length=0;people.length=0;
+  toast('برای جلوگیری از نمایش مقصد نامعتبر، بررسی ویکی‌پدیا ناموفق بود.');
  }
  const n=encodeURIComponent(p.name);
  $('provinceDetail').innerHTML=`<div class="detail-hero"><span class="eyebrow">${esc(p.region)} | مرکز: ${esc(p.capital)}</span><h3>${esc(p.name)}</h3><p>${esc(p.intro)}</p></div>
@@ -373,7 +376,8 @@ async function renderWiki(){if(!wikiLoaded)return;const token=++wikiRenderToken;
  const rawShown=w.slice(0,wikiShown);
  const checked=await validateWikipediaCardsCached(rawShown);
  if(token!==wikiRenderToken)return;
- const shown=checked.checked?checked.items:rawShown;
+ const shown=checked.checked?checked.items:[];
+ const validationNotice=checked.checked?'':'<p class="muted">برای جلوگیری از نمایش مقصد نامعتبر، بررسی اتصال ویکی‌پدیا انجام نشد؛ کارت‌ها موقتاً پنهان شدند.</p>';
  $('wikiList').innerHTML=shown.map(e=>{
    const text=visibleWikiText(e);
    const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
@@ -386,7 +390,7 @@ async function renderWiki(){if(!wikiLoaded)return;const token=++wikiRenderToken;
        <span class="wiki-card-more">مطالعه در ویکی‌پدیا <b>↗</b></span>
      </span>
    </a>`;
- }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')+(w.length>wikiShown?`<button class="filter wide" id="wikiLoadMore" type="button">نمایش ۴۰ مدخل دیگر (${fa(w.length-wikiShown)} باقی‌مانده)</button>`:'')||'<p class="muted">موردی پیدا نشد.</p>';
+ }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')+(w.length>wikiShown?`<button class="filter wide" id="wikiLoadMore" type="button">نمایش ۴۰ مدخل دیگر (${fa(w.length-wikiShown)} باقی‌مانده)</button>`:'')+validationNotice||'<p class="muted">موردی پیدا نشد.</p>';
  wireWikiImages($('wikiList'));
 
 }
