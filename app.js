@@ -315,7 +315,7 @@ async function openProvince(id){
    title:person.name,wikipediaTitle:person.wikipediaTitle||person.name,field:person.field,basis:person.basis,intro:person.basis,loc:id,
    imageQuery:person.name,cat:'چهره‌های شاخص',sourceUrl:person.sourceUrl||''
  }))]);
- const checked=await validateWikipediaCards([...attractions,...nature,...people]);
+ const checked=await validateWikipediaCardsCached([...attractions,...nature,...people]);
  if(checked.checked){
   const valid=new Set(checked.items);
   for(let i=attractions.length-1;i>=0;i--)if(!valid.has(attractions[i]))attractions.splice(i,1);
