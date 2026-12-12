@@ -1335,7 +1335,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تبریز، آذربایجان شرقی"
+    "imageQuery": "شهر تبریز، آذربایجان شرقی",
+    "wikipediaTitle": "تبریز"
   },
   {
     "id": "city-ir-city-0077",
@@ -1361,7 +1362,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارومیه، آذربایجان غربی"
+    "imageQuery": "شهر ارومیه، آذربایجان غربی",
+    "wikipediaTitle": "ارومیه"
   },
   {
     "id": "city-ir-city-0123",
@@ -1387,7 +1389,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اردبیل، اردبیل"
+    "imageQuery": "شهر اردبیل، اردبیل",
+    "wikipediaTitle": "اردبیل"
   },
   {
     "id": "city-ir-city-0164",
@@ -1413,7 +1416,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اصفهان، اصفهان"
+    "imageQuery": "شهر اصفهان، اصفهان",
+    "wikipediaTitle": "اصفهان"
   },
   {
     "id": "city-ir-city-0286",
@@ -1439,7 +1443,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کرج، البرز"
+    "imageQuery": "شهر کرج، البرز",
+    "wikipediaTitle": "کرج"
   },
   {
     "id": "city-ir-city-0293",
@@ -1465,7 +1470,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایلام، ایلام"
+    "imageQuery": "شهر ایلام، ایلام",
+    "wikipediaTitle": "ایلام"
   },
   {
     "id": "city-ir-city-0318",
@@ -1491,7 +1497,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بوشهر، بوشهر"
+    "imageQuery": "شهر بوشهر، بوشهر",
+    "wikipediaTitle": "بوشهر"
   },
   {
     "id": "city-ir-city-0364",
@@ -1517,7 +1524,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تهران، تهران"
+    "imageQuery": "شهر تهران، تهران",
+    "wikipediaTitle": "تهران"
   },
   {
     "id": "city-ir-city-0426",
@@ -1543,7 +1551,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شهرکرد، چهارمحال و بختیاری"
+    "imageQuery": "شهر شهرکرد، چهارمحال و بختیاری",
+    "wikipediaTitle": "شهرکرد"
   },
   {
     "id": "city-ir-city-0452",
@@ -1569,7 +1578,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیرجند، خراسان جنوبی"
+    "imageQuery": "شهر بیرجند، خراسان جنوبی",
+    "wikipediaTitle": "بیرجند"
   },
   {
     "id": "city-ir-city-0554",
@@ -1595,7 +1605,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر مشهد، خراسان رضوی"
+    "imageQuery": "شهر مشهد، خراسان رضوی",
+    "wikipediaTitle": "مشهد"
   },
   {
     "id": "city-ir-city-0579",
@@ -1621,7 +1632,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بجنورد، خراسان شمالی"
+    "imageQuery": "شهر بجنورد، خراسان شمالی",
+    "wikipediaTitle": "بجنورد"
   },
   {
     "id": "city-ir-city-0619",
@@ -1647,7 +1659,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اهواز، خوزستان"
+    "imageQuery": "شهر اهواز، خوزستان",
+    "wikipediaTitle": "اهواز"
   },
   {
     "id": "city-ir-city-0706",
@@ -1673,7 +1686,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زنجان، زنجان"
+    "imageQuery": "شهر زنجان، زنجان",
+    "wikipediaTitle": "زنجان"
   },
   {
     "id": "city-ir-city-0721",
@@ -1699,7 +1713,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سمنان، سمنان"
+    "imageQuery": "شهر سمنان، سمنان",
+    "wikipediaTitle": "سمنان"
   },
   {
     "id": "city-ir-city-0753",
@@ -1725,7 +1740,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زاهدان، سیستان و بلوچستان"
+    "imageQuery": "شهر زاهدان، سیستان و بلوچستان",
+    "wikipediaTitle": "زاهدان"
   },
   {
     "id": "city-ir-city-0851",
@@ -1751,7 +1767,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شیراز، فارس"
+    "imageQuery": "شهر شیراز، فارس",
+    "wikipediaTitle": "شیراز"
   },
   {
     "id": "city-ir-city-0940",
@@ -1777,7 +1794,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر قزوین، قزوین"
+    "imageQuery": "شهر قزوین، قزوین",
+    "wikipediaTitle": "قزوین"
   },
   {
     "id": "city-ir-city-0947",
@@ -1803,7 +1821,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر قم، قم"
+    "imageQuery": "شهر قم، قم",
+    "wikipediaTitle": "قم"
   },
   {
     "id": "city-ir-city-0970",
@@ -1829,7 +1848,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سنندج، کردستان"
+    "imageQuery": "شهر سنندج، کردستان",
+    "wikipediaTitle": "سنندج"
   },
   {
     "id": "city-ir-city-1058",
@@ -1855,7 +1875,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کرمان، کرمان"
+    "imageQuery": "شهر کرمان، کرمان",
+    "wikipediaTitle": "کرمان"
   },
   {
     "id": "city-ir-city-1097",
@@ -1881,7 +1902,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کرمانشاه، کرمانشاه"
+    "imageQuery": "شهر کرمانشاه، کرمانشاه",
+    "wikipediaTitle": "کرمانشاه"
   },
   {
     "id": "city-ir-city-1110",
@@ -1907,7 +1929,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر یاسوج، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر یاسوج، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "یاسوج"
   },
   {
     "id": "city-ir-city-1154",
@@ -1933,7 +1956,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر گرگان، گلستان"
+    "imageQuery": "شهر گرگان، گلستان",
+    "wikipediaTitle": "گرگان"
   },
   {
     "id": "city-ir-city-1172",
@@ -1959,7 +1983,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رشت، گیلان"
+    "imageQuery": "شهر رشت، گیلان",
+    "wikipediaTitle": "رشت"
   },
   {
     "id": "city-ir-city-1280",
@@ -1985,7 +2010,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ساری، مازندران"
+    "imageQuery": "شهر ساری، مازندران",
+    "wikipediaTitle": "ساری"
   },
   {
     "id": "city-ir-city-1315",
@@ -2011,7 +2037,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اراک، مرکزی"
+    "imageQuery": "شهر اراک، مرکزی",
+    "wikipediaTitle": "اراک"
   },
   {
     "id": "city-ir-city-1429",
@@ -2037,7 +2064,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر همدان، همدان"
+    "imageQuery": "شهر همدان، همدان",
+    "wikipediaTitle": "همدان"
   },
   {
     "id": "city-ir-city-1456",
@@ -2063,7 +2091,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر یزد، یزد"
+    "imageQuery": "شهر یزد، یزد",
+    "wikipediaTitle": "یزد"
   },
   {
     "id": "city-ir-city-0072",
@@ -2089,7 +2118,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبش احمد، آذربایجان شرقی"
+    "imageQuery": "شهر آبش احمد، آذربایجان شرقی",
+    "wikipediaTitle": "آبش احمد"
   },
   {
     "id": "city-ir-city-0117",
@@ -2115,7 +2145,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آواجیق، آذربایجان غربی"
+    "imageQuery": "شهر آواجیق، آذربایجان غربی",
+    "wikipediaTitle": "آواجیق"
   },
   {
     "id": "city-ir-city-0146",
@@ -2141,7 +2172,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبی بیگلو، اردبیل"
+    "imageQuery": "شهر آبی بیگلو، اردبیل",
+    "wikipediaTitle": "آبی بیگلو"
   },
   {
     "id": "city-ir-city-0157",
@@ -2167,7 +2199,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آران و بیدگل، اصفهان"
+    "imageQuery": "شهر آران و بیدگل، اصفهان",
+    "wikipediaTitle": "آران و بیدگل"
   },
   {
     "id": "city-ir-city-0283",
@@ -2193,7 +2226,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آسارا، البرز"
+    "imageQuery": "شهر آسارا، البرز",
+    "wikipediaTitle": "آسارا"
   },
   {
     "id": "city-ir-city-0290",
@@ -2219,7 +2253,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبدانان، ایلام"
+    "imageQuery": "شهر آبدانان، ایلام",
+    "wikipediaTitle": "آبدانان"
   },
   {
     "id": "city-ir-city-0328",
@@ -2245,7 +2280,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آب پخش، بوشهر"
+    "imageQuery": "شهر آب پخش، بوشهر",
+    "wikipediaTitle": "آب پخش"
   },
   {
     "id": "city-ir-city-0367",
@@ -2271,7 +2307,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبسرد، تهران"
+    "imageQuery": "شهر آبسرد، تهران",
+    "wikipediaTitle": "آبسرد"
   },
   {
     "id": "city-ir-city-0420",
@@ -2297,7 +2334,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آلونی، چهارمحال و بختیاری"
+    "imageQuery": "شهر آلونی، چهارمحال و بختیاری",
+    "wikipediaTitle": "آلونی"
   },
   {
     "id": "city-ir-city-0460",
@@ -2323,7 +2361,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبیز، خراسان جنوبی"
+    "imageQuery": "شهر آبیز، خراسان جنوبی",
+    "wikipediaTitle": "آبیز"
   },
   {
     "id": "city-ir-city-0547",
@@ -2349,7 +2388,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آلماجق، خراسان رضوی"
+    "imageQuery": "شهر آلماجق، خراسان رضوی",
+    "wikipediaTitle": "آلماجق"
   },
   {
     "id": "city-ir-city-0590",
@@ -2375,7 +2415,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آشخانه، خراسان شمالی"
+    "imageQuery": "شهر آشخانه، خراسان شمالی",
+    "wikipediaTitle": "آشخانه"
   },
   {
     "id": "city-ir-city-0603",
@@ -2401,7 +2442,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبادان، خوزستان"
+    "imageQuery": "شهر آبادان، خوزستان",
+    "wikipediaTitle": "آبادان"
   },
   {
     "id": "city-ir-city-0709",
@@ -2427,7 +2469,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آب بر، زنجان"
+    "imageQuery": "شهر آب بر، زنجان",
+    "wikipediaTitle": "آب بر"
   },
   {
     "id": "city-ir-city-0714",
@@ -2453,7 +2496,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آرادان، سمنان"
+    "imageQuery": "شهر آرادان، سمنان",
+    "wikipediaTitle": "آرادان"
   },
   {
     "id": "city-ir-city-0773",
@@ -2479,7 +2523,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آشار، سیستان و بلوچستان"
+    "imageQuery": "شهر آشار، سیستان و بلوچستان",
+    "wikipediaTitle": "آشار"
   },
   {
     "id": "city-ir-city-0792",
@@ -2505,7 +2550,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آباده، فارس"
+    "imageQuery": "شهر آباده، فارس",
+    "wikipediaTitle": "آباده"
   },
   {
     "id": "city-ir-city-0919",
@@ -2531,7 +2577,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبگرم، قزوین"
+    "imageQuery": "شهر آبگرم، قزوین",
+    "wikipediaTitle": "آبگرم"
   },
   {
     "id": "city-ir-city-0944",
@@ -2557,7 +2604,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جعفریه، قم"
+    "imageQuery": "شهر جعفریه، قم",
+    "wikipediaTitle": "جعفریه"
   },
   {
     "id": "city-ir-city-0950",
@@ -2583,7 +2631,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آرمرده، کردستان"
+    "imageQuery": "شهر آرمرده، کردستان",
+    "wikipediaTitle": "آرمرده"
   },
   {
     "id": "city-ir-city-1055",
@@ -2609,7 +2658,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اختیارآباد، کرمان"
+    "imageQuery": "شهر اختیارآباد، کرمان",
+    "wikipediaTitle": "اختیارآباد"
   },
   {
     "id": "city-ir-city-1070",
@@ -2635,7 +2685,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ازگله، کرمانشاه"
+    "imageQuery": "شهر ازگله، کرمانشاه",
+    "wikipediaTitle": "ازگله"
   },
   {
     "id": "city-ir-city-1104",
@@ -2661,7 +2712,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باشت، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر باشت، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "باشت"
   },
   {
     "id": "city-ir-city-1123",
@@ -2687,7 +2739,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آزادشهر، گلستان"
+    "imageQuery": "شهر آزادشهر، گلستان",
+    "wikipediaTitle": "آزادشهر"
   },
   {
     "id": "city-ir-city-1161",
@@ -2713,7 +2766,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آستارا، گیلان"
+    "imageQuery": "شهر آستارا، گیلان",
+    "wikipediaTitle": "آستارا"
   },
   {
     "id": "city-ir-city-1217",
@@ -2739,7 +2793,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ازنا، لرستان"
+    "imageQuery": "شهر ازنا، لرستان",
+    "wikipediaTitle": "ازنا"
   },
   {
     "id": "city-ir-city-1291",
@@ -2765,7 +2820,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آستانه سرا، مازندران"
+    "imageQuery": "شهر آستانه سرا، مازندران",
+    "wikipediaTitle": "آستانه سرا"
   },
   {
     "id": "city-ir-city-1338",
@@ -2791,7 +2847,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آستانه، مرکزی"
+    "imageQuery": "شهر آستانه، مرکزی",
+    "wikipediaTitle": "آستانه"
   },
   {
     "id": "city-ir-city-1348",
@@ -2817,7 +2874,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ابوموسی، هرمزگان"
+    "imageQuery": "شهر ابوموسی، هرمزگان",
+    "wikipediaTitle": "ابوموسی"
   },
   {
     "id": "city-ir-city-1401",
@@ -2843,7 +2901,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آجین، همدان"
+    "imageQuery": "شهر آجین، همدان",
+    "wikipediaTitle": "آجین"
   },
   {
     "id": "city-ir-city-1434",
@@ -2869,7 +2928,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ابرکوه، یزد"
+    "imageQuery": "شهر ابرکوه، یزد",
+    "wikipediaTitle": "ابرکوه"
   },
   {
     "id": "city-ir-city-0079",
@@ -2895,7 +2955,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اشنویه، آذربایجان غربی"
+    "imageQuery": "شهر اشنویه، آذربایجان غربی",
+    "wikipediaTitle": "اشنویه"
   },
   {
     "id": "city-ir-city-0124",
@@ -2921,7 +2982,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آراللو، اردبیل"
+    "imageQuery": "شهر آراللو، اردبیل",
+    "wikipediaTitle": "آراللو"
   },
   {
     "id": "city-ir-city-0215",
@@ -2947,7 +3009,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ابریشم، اصفهان"
+    "imageQuery": "شهر ابریشم، اصفهان",
+    "wikipediaTitle": "ابریشم"
   },
   {
     "id": "city-ir-city-0271",
@@ -2973,7 +3036,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اشتهارد، البرز"
+    "imageQuery": "شهر اشتهارد، البرز",
+    "wikipediaTitle": "اشتهارد"
   },
   {
     "id": "city-ir-city-0312",
@@ -2999,7 +3063,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آسمان آباد، ایلام"
+    "imageQuery": "شهر آسمان آباد، ایلام",
+    "wikipediaTitle": "آسمان آباد"
   },
   {
     "id": "city-ir-city-0322",
@@ -3025,7 +3090,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آباد، بوشهر"
+    "imageQuery": "شهر آباد، بوشهر",
+    "wikipediaTitle": "آباد"
   },
   {
     "id": "city-ir-city-0365",
@@ -3051,7 +3117,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبعلی، تهران"
+    "imageQuery": "شهر آبعلی، تهران",
+    "wikipediaTitle": "آبعلی"
   },
   {
     "id": "city-ir-city-0407",
@@ -3077,7 +3144,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اردل، چهارمحال و بختیاری"
+    "imageQuery": "شهر اردل، چهارمحال و بختیاری",
+    "wikipediaTitle": "اردل"
   },
   {
     "id": "city-ir-city-0474",
@@ -3103,7 +3171,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آرین شهر، خراسان جنوبی"
+    "imageQuery": "شهر آرین شهر، خراسان جنوبی",
+    "wikipediaTitle": "آرین شهر"
   },
   {
     "id": "city-ir-city-0491",
@@ -3129,7 +3198,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر احمدآباد صولت، خراسان رضوی"
+    "imageQuery": "شهر احمدآباد صولت، خراسان رضوی",
+    "wikipediaTitle": "احمدآباد صولت"
   },
   {
     "id": "city-ir-city-0588",
@@ -3155,7 +3225,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آوا، خراسان شمالی"
+    "imageQuery": "شهر آوا، خراسان شمالی",
+    "wikipediaTitle": "آوا"
   },
   {
     "id": "city-ir-city-0615",
@@ -3181,7 +3252,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبژدان، خوزستان"
+    "imageQuery": "شهر آبژدان، خوزستان",
+    "wikipediaTitle": "آبژدان"
   },
   {
     "id": "city-ir-city-0691",
@@ -3207,7 +3279,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ابهر، زنجان"
+    "imageQuery": "شهر ابهر، زنجان",
+    "wikipediaTitle": "ابهر"
   },
   {
     "id": "city-ir-city-0716",
@@ -3233,7 +3306,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر امیریه، سمنان"
+    "imageQuery": "شهر امیریه، سمنان",
+    "wikipediaTitle": "امیریه"
   },
   {
     "id": "city-ir-city-0778",
@@ -3259,7 +3333,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ادیمی، سیستان و بلوچستان"
+    "imageQuery": "شهر ادیمی، سیستان و بلوچستان",
+    "wikipediaTitle": "ادیمی"
   },
   {
     "id": "city-ir-city-0807",
@@ -3285,7 +3360,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آباده طشک، فارس"
+    "imageQuery": "شهر آباده طشک، فارس",
+    "wikipediaTitle": "آباده طشک"
   },
   {
     "id": "city-ir-city-0916",
@@ -3311,7 +3387,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبیک، قزوین"
+    "imageQuery": "شهر آبیک، قزوین",
+    "wikipediaTitle": "آبیک"
   },
   {
     "id": "city-ir-city-0945",
@@ -3337,7 +3414,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دستجرد، قم"
+    "imageQuery": "شهر دستجرد، قم",
+    "wikipediaTitle": "دستجرد"
   },
   {
     "id": "city-ir-city-0964",
@@ -3363,7 +3441,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اورامان تخت، کردستان"
+    "imageQuery": "شهر اورامان تخت، کردستان",
+    "wikipediaTitle": "اورامان تخت"
   },
   {
     "id": "city-ir-city-0984",
@@ -3389,7 +3468,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارزوییه، کرمان"
+    "imageQuery": "شهر ارزوییه، کرمان",
+    "wikipediaTitle": "ارزوییه"
   },
   {
     "id": "city-ir-city-1069",
@@ -3415,7 +3495,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسلام آبادغرب، کرمانشاه"
+    "imageQuery": "شهر اسلام آبادغرب، کرمانشاه",
+    "wikipediaTitle": "اسلام آبادغرب"
   },
   {
     "id": "city-ir-city-1103",
@@ -3441,7 +3522,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بوستان، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر بوستان، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "بوستان"
   },
   {
     "id": "city-ir-city-1126",
@@ -3467,7 +3549,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آق قلا، گلستان"
+    "imageQuery": "شهر آق قلا، گلستان",
+    "wikipediaTitle": "آق قلا"
   },
   {
     "id": "city-ir-city-1162",
@@ -3493,7 +3576,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آستانه اشرفیه، گیلان"
+    "imageQuery": "شهر آستانه اشرفیه، گیلان",
+    "wikipediaTitle": "آستانه اشرفیه"
   },
   {
     "id": "city-ir-city-1223",
@@ -3519,7 +3603,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اشترینان، لرستان"
+    "imageQuery": "شهر اشترینان، لرستان",
+    "wikipediaTitle": "اشترینان"
   },
   {
     "id": "city-ir-city-1284",
@@ -3545,7 +3630,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آلاشت، مازندران"
+    "imageQuery": "شهر آلاشت، مازندران",
+    "wikipediaTitle": "آلاشت"
   },
   {
     "id": "city-ir-city-1313",
@@ -3571,7 +3657,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آشتیان، مرکزی"
+    "imageQuery": "شهر آشتیان، مرکزی",
+    "wikipediaTitle": "آشتیان"
   },
   {
     "id": "city-ir-city-1377",
@@ -3597,7 +3684,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بالا شهر، هرمزگان"
+    "imageQuery": "شهر بالا شهر، هرمزگان",
+    "wikipediaTitle": "بالا شهر"
   },
   {
     "id": "city-ir-city-1415",
@@ -3623,7 +3711,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ازندریان، همدان"
+    "imageQuery": "شهر ازندریان، همدان",
+    "wikipediaTitle": "ازندریان"
   },
   {
     "id": "city-ir-city-1437",
@@ -3649,7 +3738,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر احمد آباد، یزد"
+    "imageQuery": "شهر احمد آباد، یزد",
+    "wikipediaTitle": "احمد آباد"
   },
   {
     "id": "city-ir-city-0001",
@@ -3675,7 +3765,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آذرشهر، آذربایجان شرقی"
+    "imageQuery": "شهر آذرشهر، آذربایجان شرقی",
+    "wikipediaTitle": "آذرشهر"
   },
   {
     "id": "city-ir-city-0135",
@@ -3701,7 +3792,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اردیموسی، اردبیل"
+    "imageQuery": "شهر اردیموسی، اردبیل",
+    "wikipediaTitle": "اردیموسی"
   },
   {
     "id": "city-ir-city-0160",
@@ -3727,7 +3819,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ابوزیدآباد، اصفهان"
+    "imageQuery": "شهر ابوزیدآباد، اصفهان",
+    "wikipediaTitle": "ابوزیدآباد"
   },
   {
     "id": "city-ir-city-0272",
@@ -3753,7 +3846,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پلنگ آباد، البرز"
+    "imageQuery": "شهر پلنگ آباد، البرز",
+    "wikipediaTitle": "پلنگ آباد"
   },
   {
     "id": "city-ir-city-0306",
@@ -3779,7 +3873,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارکواز، ایلام"
+    "imageQuery": "شهر ارکواز، ایلام",
+    "wikipediaTitle": "ارکواز"
   },
   {
     "id": "city-ir-city-0341",
@@ -3805,7 +3900,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آبدان، بوشهر"
+    "imageQuery": "شهر آبدان، بوشهر",
+    "wikipediaTitle": "آبدان"
   },
   {
     "id": "city-ir-city-0358",
@@ -3831,7 +3927,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر احمد آباد مستوفی، تهران"
+    "imageQuery": "شهر احمد آباد مستوفی، تهران",
+    "wikipediaTitle": "احمد آباد مستوفی"
   },
   {
     "id": "city-ir-city-0431",
@@ -3857,7 +3954,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بآباحیدر، چهارمحال و بختیاری"
+    "imageQuery": "شهر بآباحیدر، چهارمحال و بختیاری",
+    "wikipediaTitle": "بآباحیدر"
   },
   {
     "id": "city-ir-city-0462",
@@ -3883,7 +3981,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آیسک، خراسان جنوبی"
+    "imageQuery": "شهر آیسک، خراسان جنوبی",
+    "wikipediaTitle": "آیسک"
   },
   {
     "id": "city-ir-city-0526",
@@ -3909,7 +4008,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسحق آباد، خراسان رضوی"
+    "imageQuery": "شهر اسحق آباد، خراسان رضوی",
+    "wikipediaTitle": "اسحق آباد"
   },
   {
     "id": "city-ir-city-0577",
@@ -3935,7 +4035,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسفراین، خراسان شمالی"
+    "imageQuery": "شهر اسفراین، خراسان شمالی",
+    "wikipediaTitle": "اسفراین"
   },
   {
     "id": "city-ir-city-0612",
@@ -3961,7 +4062,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آزادی، خوزستان"
+    "imageQuery": "شهر آزادی، خوزستان",
+    "wikipediaTitle": "آزادی"
   },
   {
     "id": "city-ir-city-0705",
@@ -3987,7 +4089,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارمغانخانه، زنجان"
+    "imageQuery": "شهر ارمغانخانه، زنجان",
+    "wikipediaTitle": "ارمغانخانه"
   },
   {
     "id": "city-ir-city-0733",
@@ -4013,7 +4116,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایوانکی، سمنان"
+    "imageQuery": "شهر ایوانکی، سمنان",
+    "wikipediaTitle": "ایوانکی"
   },
   {
     "id": "city-ir-city-0772",
@@ -4039,7 +4143,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسپکه، سیستان و بلوچستان"
+    "imageQuery": "شهر اسپکه، سیستان و بلوچستان",
+    "wikipediaTitle": "اسپکه"
   },
   {
     "id": "city-ir-city-0913",
@@ -4065,7 +4170,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارد، فارس"
+    "imageQuery": "شهر ارد، فارس",
+    "wikipediaTitle": "ارد"
   },
   {
     "id": "city-ir-city-0920",
@@ -4091,7 +4197,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آوج، قزوین"
+    "imageQuery": "شهر آوج، قزوین",
+    "wikipediaTitle": "آوج"
   },
   {
     "id": "city-ir-city-0946",
@@ -4117,7 +4224,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سلفچگان، قم"
+    "imageQuery": "شهر سلفچگان، قم",
+    "wikipediaTitle": "سلفچگان"
   },
   {
     "id": "city-ir-city-0956",
@@ -4143,7 +4251,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بابارشانی، کردستان"
+    "imageQuery": "شهر بابارشانی، کردستان",
+    "wikipediaTitle": "بابارشانی"
   },
   {
     "id": "city-ir-city-0985",
@@ -4169,7 +4278,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر امین شهر، کرمان"
+    "imageQuery": "شهر امین شهر، کرمان",
+    "wikipediaTitle": "امین شهر"
   },
   {
     "id": "city-ir-city-1089",
@@ -4195,7 +4305,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بانوره، کرمانشاه"
+    "imageQuery": "شهر بانوره، کرمانشاه",
+    "wikipediaTitle": "بانوره"
   },
   {
     "id": "city-ir-city-1113",
@@ -4221,7 +4332,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پاتاوه، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر پاتاوه، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "پاتاوه"
   },
   {
     "id": "city-ir-city-1142",
@@ -4247,7 +4359,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر القجر، گلستان"
+    "imageQuery": "شهر القجر، گلستان",
+    "wikipediaTitle": "القجر"
   },
   {
     "id": "city-ir-city-1192",
@@ -4273,7 +4386,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر احمد سرگوراب، گیلان"
+    "imageQuery": "شهر احمد سرگوراب، گیلان",
+    "wikipediaTitle": "احمد سرگوراب"
   },
   {
     "id": "city-ir-city-1238",
@@ -4299,7 +4413,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر الشتر، لرستان"
+    "imageQuery": "شهر الشتر، لرستان",
+    "wikipediaTitle": "الشتر"
   },
   {
     "id": "city-ir-city-1254",
@@ -4325,7 +4440,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آمل، مازندران"
+    "imageQuery": "شهر آمل، مازندران",
+    "wikipediaTitle": "آمل"
   },
   {
     "id": "city-ir-city-1330",
@@ -4351,7 +4467,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آوه، مرکزی"
+    "imageQuery": "شهر آوه، مرکزی",
+    "wikipediaTitle": "آوه"
   },
   {
     "id": "city-ir-city-1351",
@@ -4377,7 +4494,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بستک، هرمزگان"
+    "imageQuery": "شهر بستک، هرمزگان",
+    "wikipediaTitle": "بستک"
   },
   {
     "id": "city-ir-city-1399",
@@ -4403,7 +4521,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسدآباد، همدان"
+    "imageQuery": "شهر اسدآباد، همدان",
+    "wikipediaTitle": "اسدآباد"
   },
   {
     "id": "city-ir-city-1438",
@@ -4429,7 +4548,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اردکان، یزد"
+    "imageQuery": "شهر اردکان، یزد",
+    "wikipediaTitle": "اردکان"
   },
   {
     "id": "city-ir-city-0058",
@@ -4455,7 +4575,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آقکند، آذربایجان شرقی"
+    "imageQuery": "شهر آقکند، آذربایجان شرقی",
+    "wikipediaTitle": "آقکند"
   },
   {
     "id": "city-ir-city-0086",
@@ -4481,7 +4602,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایواوغلی، آذربایجان غربی"
+    "imageQuery": "شهر ایواوغلی، آذربایجان غربی",
+    "wikipediaTitle": "ایواوغلی"
   },
   {
     "id": "city-ir-city-0162",
@@ -4507,7 +4629,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اردستان، اصفهان"
+    "imageQuery": "شهر اردستان، اصفهان",
+    "wikipediaTitle": "اردستان"
   },
   {
     "id": "city-ir-city-0280",
@@ -4533,7 +4656,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تنکمان، البرز"
+    "imageQuery": "شهر تنکمان، البرز",
+    "wikipediaTitle": "تنکمان"
   },
   {
     "id": "city-ir-city-0295",
@@ -4559,7 +4683,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایوان، ایلام"
+    "imageQuery": "شهر ایوان، ایلام",
+    "wikipediaTitle": "ایوان"
   },
   {
     "id": "city-ir-city-0346",
@@ -4585,7 +4710,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر امام حسن، بوشهر"
+    "imageQuery": "شهر امام حسن، بوشهر",
+    "wikipediaTitle": "امام حسن"
   },
   {
     "id": "city-ir-city-0390",
@@ -4611,7 +4737,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارجمند، تهران"
+    "imageQuery": "شهر ارجمند، تهران",
+    "wikipediaTitle": "ارجمند"
   },
   {
     "id": "city-ir-city-0443",
@@ -4637,7 +4764,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بازفت، چهارمحال و بختیاری"
+    "imageQuery": "شهر بازفت، چهارمحال و بختیاری",
+    "wikipediaTitle": "بازفت"
   },
   {
     "id": "city-ir-city-0450",
@@ -4663,7 +4791,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارسک، خراسان جنوبی"
+    "imageQuery": "شهر ارسک، خراسان جنوبی",
+    "wikipediaTitle": "ارسک"
   },
   {
     "id": "city-ir-city-0485",
@@ -4689,7 +4818,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر انابد، خراسان رضوی"
+    "imageQuery": "شهر انابد، خراسان رضوی",
+    "wikipediaTitle": "انابد"
   },
   {
     "id": "city-ir-city-0599",
@@ -4715,7 +4845,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایور، خراسان شمالی"
+    "imageQuery": "شهر ایور، خراسان شمالی",
+    "wikipediaTitle": "ایور"
   },
   {
     "id": "city-ir-city-0606",
@@ -4741,7 +4872,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر آغاجاری، خوزستان"
+    "imageQuery": "شهر آغاجاری، خوزستان",
+    "wikipediaTitle": "آغاجاری"
   },
   {
     "id": "city-ir-city-0710",
@@ -4767,7 +4899,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چورزق، زنجان"
+    "imageQuery": "شهر چورزق، زنجان",
+    "wikipediaTitle": "چورزق"
   },
   {
     "id": "city-ir-city-0722",
@@ -4793,7 +4926,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بسطام، سمنان"
+    "imageQuery": "شهر بسطام، سمنان",
+    "wikipediaTitle": "بسطام"
   },
   {
     "id": "city-ir-city-0763",
@@ -4819,7 +4953,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسفندک، سیستان و بلوچستان"
+    "imageQuery": "شهر اسفندک، سیستان و بلوچستان",
+    "wikipediaTitle": "اسفندک"
   },
   {
     "id": "city-ir-city-0846",
@@ -4845,7 +4980,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اردکان، فارس"
+    "imageQuery": "شهر اردکان، فارس",
+    "wikipediaTitle": "اردکان"
   },
   {
     "id": "city-ir-city-0925",
@@ -4871,7 +5007,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارداق، قزوین"
+    "imageQuery": "شهر ارداق، قزوین",
+    "wikipediaTitle": "ارداق"
   },
   {
     "id": "city-ir-city-0943",
@@ -4897,7 +5034,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر قاهان، قم"
+    "imageQuery": "شهر قاهان، قم",
+    "wikipediaTitle": "قاهان"
   },
   {
     "id": "city-ir-city-0951",
@@ -4923,7 +5061,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بانه، کردستان"
+    "imageQuery": "شهر بانه، کردستان",
+    "wikipediaTitle": "بانه"
   },
   {
     "id": "city-ir-city-0986",
@@ -4949,7 +5088,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر انار، کرمان"
+    "imageQuery": "شهر انار، کرمان",
+    "wikipediaTitle": "انار"
   },
   {
     "id": "city-ir-city-1090",
@@ -4975,7 +5115,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باینگان، کرمانشاه"
+    "imageQuery": "شهر باینگان، کرمانشاه",
+    "wikipediaTitle": "باینگان"
   },
   {
     "id": "city-ir-city-1117",
@@ -5001,7 +5142,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چرام، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر چرام، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "چرام"
   },
   {
     "id": "city-ir-city-1127",
@@ -5027,7 +5169,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر انبار آلوم، گلستان"
+    "imageQuery": "شهر انبار آلوم، گلستان",
+    "wikipediaTitle": "انبار آلوم"
   },
   {
     "id": "city-ir-city-1199",
@@ -5053,7 +5196,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسالم، گیلان"
+    "imageQuery": "شهر اسالم، گیلان",
+    "wikipediaTitle": "اسالم"
   },
   {
     "id": "city-ir-city-1222",
@@ -5079,7 +5223,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر الیگودرز، لرستان"
+    "imageQuery": "شهر الیگودرز، لرستان",
+    "wikipediaTitle": "الیگودرز"
   },
   {
     "id": "city-ir-city-1293",
@@ -5105,7 +5250,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارطه، مازندران"
+    "imageQuery": "شهر ارطه، مازندران",
+    "wikipediaTitle": "ارطه"
   },
   {
     "id": "city-ir-city-1329",
@@ -5131,7 +5277,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پرندک، مرکزی"
+    "imageQuery": "شهر پرندک، مرکزی",
+    "wikipediaTitle": "پرندک"
   },
   {
     "id": "city-ir-city-1389",
@@ -5157,7 +5304,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بند زرک، هرمزگان"
+    "imageQuery": "شهر بند زرک، هرمزگان",
+    "wikipediaTitle": "بند زرک"
   },
   {
     "id": "city-ir-city-1420",
@@ -5183,7 +5331,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسلام شهر آق گل، همدان"
+    "imageQuery": "شهر اسلام شهر آق گل، همدان",
+    "wikipediaTitle": "اسلام شهر آق گل"
   },
   {
     "id": "city-ir-city-1440",
@@ -5209,7 +5358,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اشکذر، یزد"
+    "imageQuery": "شهر اشکذر، یزد",
+    "wikipediaTitle": "اشکذر"
   },
   {
     "id": "city-ir-city-0056",
@@ -5235,7 +5385,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اچاچی، آذربایجان شرقی"
+    "imageQuery": "شهر اچاچی، آذربایجان شرقی",
+    "wikipediaTitle": "اچاچی"
   },
   {
     "id": "city-ir-city-0081",
@@ -5261,7 +5412,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باروق، آذربایجان غربی"
+    "imageQuery": "شهر باروق، آذربایجان غربی",
+    "wikipediaTitle": "باروق"
   },
   {
     "id": "city-ir-city-0149",
@@ -5287,7 +5439,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسلام اباد، اردبیل"
+    "imageQuery": "شهر اسلام اباد، اردبیل",
+    "wikipediaTitle": "اسلام اباد"
   },
   {
     "id": "city-ir-city-0282",
@@ -5313,7 +5466,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چهارباغ، البرز"
+    "imageQuery": "شهر چهارباغ، البرز",
+    "wikipediaTitle": "چهارباغ"
   },
   {
     "id": "city-ir-city-0296",
@@ -5339,7 +5493,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بدره، ایلام"
+    "imageQuery": "شهر بدره، ایلام",
+    "wikipediaTitle": "بدره"
   },
   {
     "id": "city-ir-city-0324",
@@ -5365,7 +5520,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر انارستان، بوشهر"
+    "imageQuery": "شهر انارستان، بوشهر",
+    "wikipediaTitle": "انارستان"
   },
   {
     "id": "city-ir-city-0359",
@@ -5391,7 +5547,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسلامشهر، تهران"
+    "imageQuery": "شهر اسلامشهر، تهران",
+    "wikipediaTitle": "اسلامشهر"
   },
   {
     "id": "city-ir-city-0412",
@@ -5417,7 +5574,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بروجن، چهارمحال و بختیاری"
+    "imageQuery": "شهر بروجن، چهارمحال و بختیاری",
+    "wikipediaTitle": "بروجن"
   },
   {
     "id": "city-ir-city-0456",
@@ -5443,7 +5601,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسدیه، خراسان جنوبی"
+    "imageQuery": "شهر اسدیه، خراسان جنوبی",
+    "wikipediaTitle": "اسدیه"
   },
   {
     "id": "city-ir-city-0548",
@@ -5469,7 +5628,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باجگیران، خراسان رضوی"
+    "imageQuery": "شهر باجگیران، خراسان رضوی",
+    "wikipediaTitle": "باجگیران"
   },
   {
     "id": "city-ir-city-0598",
@@ -5495,7 +5655,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پیش قلعه، خراسان شمالی"
+    "imageQuery": "شهر پیش قلعه، خراسان شمالی",
+    "wikipediaTitle": "پیش قلعه"
   },
   {
     "id": "city-ir-city-0652",
@@ -5521,7 +5682,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ابوحمیظه، خوزستان"
+    "imageQuery": "شهر ابوحمیظه، خوزستان",
+    "wikipediaTitle": "ابوحمیظه"
   },
   {
     "id": "city-ir-city-0694",
@@ -5547,7 +5709,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حلب، زنجان"
+    "imageQuery": "شهر حلب، زنجان",
+    "wikipediaTitle": "حلب"
   },
   {
     "id": "city-ir-city-0725",
@@ -5573,7 +5736,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیارجمند، سمنان"
+    "imageQuery": "شهر بیارجمند، سمنان",
+    "wikipediaTitle": "بیارجمند"
   },
   {
     "id": "city-ir-city-0742",
@@ -5599,7 +5763,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسماعیل آباد، سیستان و بلوچستان"
+    "imageQuery": "شهر اسماعیل آباد، سیستان و بلوچستان",
+    "wikipediaTitle": "اسماعیل آباد"
   },
   {
     "id": "city-ir-city-0795",
@@ -5625,7 +5790,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ارسنجان، فارس"
+    "imageQuery": "شهر ارسنجان، فارس",
+    "wikipediaTitle": "ارسنجان"
   },
   {
     "id": "city-ir-city-0931",
@@ -5651,7 +5817,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسفرورین، قزوین"
+    "imageQuery": "شهر اسفرورین، قزوین",
+    "wikipediaTitle": "اسفرورین"
   },
   {
     "id": "city-ir-city-0948",
@@ -5677,7 +5844,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر قنوات، قم"
+    "imageQuery": "شهر قنوات، قم",
+    "wikipediaTitle": "قنوات"
   },
   {
     "id": "city-ir-city-0977",
@@ -5703,7 +5871,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر برده رشه، کردستان"
+    "imageQuery": "شهر برده رشه، کردستان",
+    "wikipediaTitle": "برده رشه"
   },
   {
     "id": "city-ir-city-1050",
@@ -5729,7 +5898,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اندوهجرد، کرمان"
+    "imageQuery": "شهر اندوهجرد، کرمان",
+    "wikipediaTitle": "اندوهجرد"
   },
   {
     "id": "city-ir-city-1087",
@@ -5755,7 +5925,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیستون، کرمانشاه"
+    "imageQuery": "شهر بیستون، کرمانشاه",
+    "wikipediaTitle": "بیستون"
   },
   {
     "id": "city-ir-city-1111",
@@ -5781,7 +5952,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چیتاب، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر چیتاب، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "چیتاب"
   },
   {
     "id": "city-ir-city-1157",
@@ -5807,7 +5979,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اینچه برون، گلستان"
+    "imageQuery": "شهر اینچه برون، گلستان",
+    "wikipediaTitle": "اینچه برون"
   },
   {
     "id": "city-ir-city-1209",
@@ -5833,7 +6006,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اطاقور، گیلان"
+    "imageQuery": "شهر اطاقور، گیلان",
+    "wikipediaTitle": "اطاقور"
   },
   {
     "id": "city-ir-city-1230",
@@ -5859,7 +6033,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر برخوردار، لرستان"
+    "imageQuery": "شهر برخوردار، لرستان",
+    "wikipediaTitle": "برخوردار"
   },
   {
     "id": "city-ir-city-1278",
@@ -5885,7 +6060,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اکند، مازندران"
+    "imageQuery": "شهر اکند، مازندران",
+    "wikipediaTitle": "اکند"
   },
   {
     "id": "city-ir-city-1318",
@@ -5911,7 +6087,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تفرش، مرکزی"
+    "imageQuery": "شهر تفرش، مرکزی",
+    "wikipediaTitle": "تفرش"
   },
   {
     "id": "city-ir-city-1369",
@@ -5937,7 +6114,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندر جاسک، هرمزگان"
+    "imageQuery": "شهر بندر جاسک، هرمزگان",
+    "wikipediaTitle": "بندر جاسک"
   },
   {
     "id": "city-ir-city-1423",
@@ -5963,7 +6141,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر برزول، همدان"
+    "imageQuery": "شهر برزول، همدان",
+    "wikipediaTitle": "برزول"
   },
   {
     "id": "city-ir-city-1442",
@@ -5989,7 +6168,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بافق، یزد"
+    "imageQuery": "شهر بافق، یزد",
+    "wikipediaTitle": "بافق"
   },
   {
     "id": "city-ir-city-0060",
@@ -6015,7 +6195,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اربطان، آذربایجان شرقی"
+    "imageQuery": "شهر اربطان، آذربایجان شرقی",
+    "wikipediaTitle": "اربطان"
   },
   {
     "id": "city-ir-city-0103",
@@ -6041,7 +6222,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بازرگان، آذربایجان غربی"
+    "imageQuery": "شهر بازرگان، آذربایجان غربی",
+    "wikipediaTitle": "بازرگان"
   },
   {
     "id": "city-ir-city-0127",
@@ -6067,7 +6249,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اصلاندوز، اردبیل"
+    "imageQuery": "شهر اصلاندوز، اردبیل",
+    "wikipediaTitle": "اصلاندوز"
   },
   {
     "id": "city-ir-city-0253",
@@ -6093,7 +6276,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اژیه، اصفهان"
+    "imageQuery": "شهر اژیه، اصفهان",
+    "wikipediaTitle": "اژیه"
   },
   {
     "id": "city-ir-city-0313",
@@ -6119,7 +6303,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بلاوه، ایلام"
+    "imageQuery": "شهر بلاوه، ایلام",
+    "wikipediaTitle": "بلاوه"
   },
   {
     "id": "city-ir-city-0323",
@@ -6145,7 +6330,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اهرم، بوشهر"
+    "imageQuery": "شهر اهرم، بوشهر",
+    "wikipediaTitle": "اهرم"
   },
   {
     "id": "city-ir-city-0385",
@@ -6171,7 +6357,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اندیشه، تهران"
+    "imageQuery": "شهر اندیشه، تهران",
+    "wikipediaTitle": "اندیشه"
   },
   {
     "id": "city-ir-city-0411",
@@ -6197,7 +6384,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بلداجی، چهارمحال و بختیاری"
+    "imageQuery": "شهر بلداجی، چهارمحال و بختیاری",
+    "wikipediaTitle": "بلداجی"
   },
   {
     "id": "city-ir-city-0475",
@@ -6223,7 +6411,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسفدن، خراسان جنوبی"
+    "imageQuery": "شهر اسفدن، خراسان جنوبی",
+    "wikipediaTitle": "اسفدن"
   },
   {
     "id": "city-ir-city-0482",
@@ -6249,7 +6438,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باخرز، خراسان رضوی"
+    "imageQuery": "شهر باخرز، خراسان رضوی",
+    "wikipediaTitle": "باخرز"
   },
   {
     "id": "city-ir-city-0596",
@@ -6275,7 +6465,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تیتکانلو، خراسان شمالی"
+    "imageQuery": "شهر تیتکانلو، خراسان شمالی",
+    "wikipediaTitle": "تیتکانلو"
   },
   {
     "id": "city-ir-city-0602",
@@ -6301,7 +6492,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اروندکنار، خوزستان"
+    "imageQuery": "شهر اروندکنار، خوزستان",
+    "wikipediaTitle": "اروندکنار"
   },
   {
     "id": "city-ir-city-0703",
@@ -6327,7 +6519,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خرمدره، زنجان"
+    "imageQuery": "شهر خرمدره، زنجان",
+    "wikipediaTitle": "خرمدره"
   },
   {
     "id": "city-ir-city-0717",
@@ -6353,7 +6546,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دامغان، سمنان"
+    "imageQuery": "شهر دامغان، سمنان",
+    "wikipediaTitle": "دامغان"
   },
   {
     "id": "city-ir-city-0736",
@@ -6379,7 +6573,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایرانشهر، سیستان و بلوچستان"
+    "imageQuery": "شهر ایرانشهر، سیستان و بلوچستان",
+    "wikipediaTitle": "ایرانشهر"
   },
   {
     "id": "city-ir-city-0797",
@@ -6405,7 +6600,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر استهبان، فارس"
+    "imageQuery": "شهر استهبان، فارس",
+    "wikipediaTitle": "استهبان"
   },
   {
     "id": "city-ir-city-0939",
@@ -6431,7 +6627,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اقبالیه، قزوین"
+    "imageQuery": "شهر اقبالیه، قزوین",
+    "wikipediaTitle": "اقبالیه"
   },
   {
     "id": "city-ir-city-0949",
@@ -6457,7 +6654,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کهک، قم"
+    "imageQuery": "شهر کهک، قم",
+    "wikipediaTitle": "کهک"
   },
   {
     "id": "city-ir-city-0959",
@@ -6483,7 +6681,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بلبان آباد، کردستان"
+    "imageQuery": "شهر بلبان آباد، کردستان",
+    "wikipediaTitle": "بلبان آباد"
   },
   {
     "id": "city-ir-city-1056",
@@ -6509,7 +6708,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باغین، کرمان"
+    "imageQuery": "شهر باغین، کرمان",
+    "wikipediaTitle": "باغین"
   },
   {
     "id": "city-ir-city-1091",
@@ -6535,7 +6735,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پاوه، کرمانشاه"
+    "imageQuery": "شهر پاوه، کرمانشاه",
+    "wikipediaTitle": "پاوه"
   },
   {
     "id": "city-ir-city-1122",
@@ -6561,7 +6762,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دوگنبدان، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر دوگنبدان، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "دوگنبدان"
   },
   {
     "id": "city-ir-city-1131",
@@ -6587,7 +6789,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندرترکمن، گلستان"
+    "imageQuery": "شهر بندرترکمن، گلستان",
+    "wikipediaTitle": "بندرترکمن"
   },
   {
     "id": "city-ir-city-1165",
@@ -6613,7 +6816,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر املش، گیلان"
+    "imageQuery": "شهر املش، گیلان",
+    "wikipediaTitle": "املش"
   },
   {
     "id": "city-ir-city-1225",
@@ -6639,7 +6843,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بروجرد، لرستان"
+    "imageQuery": "شهر بروجرد، لرستان",
+    "wikipediaTitle": "بروجرد"
   },
   {
     "id": "city-ir-city-1249",
@@ -6665,7 +6870,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر امامزاده عبدالله، مازندران"
+    "imageQuery": "شهر امامزاده عبدالله، مازندران",
+    "wikipediaTitle": "امامزاده عبدالله"
   },
   {
     "id": "city-ir-city-1340",
@@ -6691,7 +6897,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تلخاب، مرکزی"
+    "imageQuery": "شهر تلخاب، مرکزی",
+    "wikipediaTitle": "تلخاب"
   },
   {
     "id": "city-ir-city-1360",
@@ -6717,7 +6924,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندر عباس، هرمزگان"
+    "imageQuery": "شهر بندر عباس، هرمزگان",
+    "wikipediaTitle": "بندر عباس"
   },
   {
     "id": "city-ir-city-1405",
@@ -6743,7 +6951,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بهار، همدان"
+    "imageQuery": "شهر بهار، همدان",
+    "wikipediaTitle": "بهار"
   },
   {
     "id": "city-ir-city-1446",
@@ -6769,7 +6978,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بخ، یزد"
+    "imageQuery": "شهر بخ، یزد",
+    "wikipediaTitle": "بخ"
   },
   {
     "id": "city-ir-city-0015",
@@ -6795,7 +7005,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسفهلان، آذربایجان شرقی"
+    "imageQuery": "شهر اسفهلان، آذربایجان شرقی",
+    "wikipediaTitle": "اسفهلان"
   },
   {
     "id": "city-ir-city-0108",
@@ -6821,7 +7032,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بکتاش، آذربایجان غربی"
+    "imageQuery": "شهر بکتاش، آذربایجان غربی",
+    "wikipediaTitle": "بکتاش"
   },
   {
     "id": "city-ir-city-0140",
@@ -6847,7 +7059,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر النی، اردبیل"
+    "imageQuery": "شهر النی، اردبیل",
+    "wikipediaTitle": "النی"
   },
   {
     "id": "city-ir-city-0216",
@@ -6873,7 +7086,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اشترجان، اصفهان"
+    "imageQuery": "شهر اشترجان، اصفهان",
+    "wikipediaTitle": "اشترجان"
   },
   {
     "id": "city-ir-city-0277",
@@ -6899,7 +7113,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر طالقان، البرز"
+    "imageQuery": "شهر طالقان، البرز",
+    "wikipediaTitle": "طالقان"
   },
   {
     "id": "city-ir-city-0339",
@@ -6925,7 +7140,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بادوله، بوشهر"
+    "imageQuery": "شهر بادوله، بوشهر",
+    "wikipediaTitle": "بادوله"
   },
   {
     "id": "city-ir-city-0386",
@@ -6951,7 +7167,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باغستان، تهران"
+    "imageQuery": "شهر باغستان، تهران",
+    "wikipediaTitle": "باغستان"
   },
   {
     "id": "city-ir-city-0418",
@@ -6977,7 +7194,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بن، چهارمحال و بختیاری"
+    "imageQuery": "شهر بن، چهارمحال و بختیاری",
+    "wikipediaTitle": "بن"
   },
   {
     "id": "city-ir-city-0471",
@@ -7003,7 +7221,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسلامیه، خراسان جنوبی"
+    "imageQuery": "شهر اسلامیه، خراسان جنوبی",
+    "wikipediaTitle": "اسلامیه"
   },
   {
     "id": "city-ir-city-0559",
@@ -7029,7 +7248,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بار، خراسان رضوی"
+    "imageQuery": "شهر بار، خراسان رضوی",
+    "wikipediaTitle": "بار"
   },
   {
     "id": "city-ir-city-0584",
@@ -7055,7 +7275,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جاجرم، خراسان شمالی"
+    "imageQuery": "شهر جاجرم، خراسان شمالی",
+    "wikipediaTitle": "جاجرم"
   },
   {
     "id": "city-ir-city-0685",
@@ -7081,7 +7302,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر الوان، خوزستان"
+    "imageQuery": "شهر الوان، خوزستان",
+    "wikipediaTitle": "الوان"
   },
   {
     "id": "city-ir-city-0712",
@@ -7107,7 +7329,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دندی، زنجان"
+    "imageQuery": "شهر دندی، زنجان",
+    "wikipediaTitle": "دندی"
   },
   {
     "id": "city-ir-city-0729",
@@ -7133,7 +7356,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر درجزین، سمنان"
+    "imageQuery": "شهر درجزین، سمنان",
+    "wikipediaTitle": "درجزین"
   },
   {
     "id": "city-ir-city-0744",
@@ -7159,7 +7383,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بریس، سیستان و بلوچستان"
+    "imageQuery": "شهر بریس، سیستان و بلوچستان",
+    "wikipediaTitle": "بریس"
   },
   {
     "id": "city-ir-city-0892",
@@ -7185,7 +7410,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسیر، فارس"
+    "imageQuery": "شهر اسیر، فارس",
+    "wikipediaTitle": "اسیر"
   },
   {
     "id": "city-ir-city-0924",
@@ -7211,7 +7437,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر الوند، قزوین"
+    "imageQuery": "شهر الوند، قزوین",
+    "wikipediaTitle": "الوند"
   },
   {
     "id": "city-ir-city-0953",
@@ -7237,7 +7464,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بویین سفلی، کردستان"
+    "imageQuery": "شهر بویین سفلی، کردستان",
+    "wikipediaTitle": "بویین سفلی"
   },
   {
     "id": "city-ir-city-0988",
@@ -7263,7 +7491,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بافت، کرمان"
+    "imageQuery": "شهر بافت، کرمان",
+    "wikipediaTitle": "بافت"
   },
   {
     "id": "city-ir-city-1072",
@@ -7289,7 +7518,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تازه آباد، کرمانشاه"
+    "imageQuery": "شهر تازه آباد، کرمانشاه",
+    "wikipediaTitle": "تازه آباد"
   },
   {
     "id": "city-ir-city-1120",
@@ -7315,7 +7545,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دهدشت، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر دهدشت، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "دهدشت"
   },
   {
     "id": "city-ir-city-1128",
@@ -7341,7 +7572,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندرگز، گلستان"
+    "imageQuery": "شهر بندرگز، گلستان",
+    "wikipediaTitle": "بندرگز"
   },
   {
     "id": "city-ir-city-1214",
@@ -7367,7 +7599,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بازار جمعه، گیلان"
+    "imageQuery": "شهر بازار جمعه، گیلان",
+    "wikipediaTitle": "بازار جمعه"
   },
   {
     "id": "city-ir-city-1226",
@@ -7393,7 +7626,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیران شهر، لرستان"
+    "imageQuery": "شهر بیران شهر، لرستان",
+    "wikipediaTitle": "بیران شهر"
   },
   {
     "id": "city-ir-city-1259",
@@ -7419,7 +7653,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر امیرکلا، مازندران"
+    "imageQuery": "شهر امیرکلا، مازندران",
+    "wikipediaTitle": "امیرکلا"
   },
   {
     "id": "city-ir-city-1334",
@@ -7445,7 +7680,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر توره، مرکزی"
+    "imageQuery": "شهر توره، مرکزی",
+    "wikipediaTitle": "توره"
   },
   {
     "id": "city-ir-city-1364",
@@ -7471,7 +7707,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندر لنگه، هرمزگان"
+    "imageQuery": "شهر بندر لنگه، هرمزگان",
+    "wikipediaTitle": "بندر لنگه"
   },
   {
     "id": "city-ir-city-1400",
@@ -7497,7 +7734,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پالیز، همدان"
+    "imageQuery": "شهر پالیز، همدان",
+    "wikipediaTitle": "پالیز"
   },
   {
     "id": "city-ir-city-1451",
@@ -7523,7 +7761,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بفروییه، یزد"
+    "imageQuery": "شهر بفروییه، یزد",
+    "wikipediaTitle": "بفروییه"
   },
   {
     "id": "city-ir-city-0006",
@@ -7549,7 +7788,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اسکو، آذربایجان شرقی"
+    "imageQuery": "شهر اسکو، آذربایجان شرقی",
+    "wikipediaTitle": "اسکو"
   },
   {
     "id": "city-ir-city-0083",
@@ -7575,7 +7815,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بوکان، آذربایجان غربی"
+    "imageQuery": "شهر بوکان، آذربایجان غربی",
+    "wikipediaTitle": "بوکان"
   },
   {
     "id": "city-ir-city-0151",
@@ -7601,7 +7842,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اولتان، اردبیل"
+    "imageQuery": "شهر اولتان، اردبیل",
+    "wikipediaTitle": "اولتان"
   },
   {
     "id": "city-ir-city-0184",
@@ -7627,7 +7869,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اصغرآباد، اصفهان"
+    "imageQuery": "شهر اصغرآباد، اصفهان",
+    "wikipediaTitle": "اصغرآباد"
   },
   {
     "id": "city-ir-city-0278",
@@ -7653,7 +7896,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر فردیس، البرز"
+    "imageQuery": "شهر فردیس، البرز",
+    "wikipediaTitle": "فردیس"
   },
   {
     "id": "city-ir-city-0301",
@@ -7679,7 +7923,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پهله، ایلام"
+    "imageQuery": "شهر پهله، ایلام",
+    "wikipediaTitle": "پهله"
   },
   {
     "id": "city-ir-city-0377",
@@ -7705,7 +7950,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باقرشهر، تهران"
+    "imageQuery": "شهر باقرشهر، تهران",
+    "wikipediaTitle": "باقرشهر"
   },
   {
     "id": "city-ir-city-0434",
@@ -7731,7 +7977,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پردنجان، چهارمحال و بختیاری"
+    "imageQuery": "شهر پردنجان، چهارمحال و بختیاری",
+    "wikipediaTitle": "پردنجان"
   },
   {
     "id": "city-ir-city-0472",
@@ -7757,7 +8004,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باغستان، خراسان جنوبی"
+    "imageQuery": "شهر باغستان، خراسان جنوبی",
+    "wikipediaTitle": "باغستان"
   },
   {
     "id": "city-ir-city-0496",
@@ -7783,7 +8031,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بایک، خراسان رضوی"
+    "imageQuery": "شهر بایک، خراسان رضوی",
+    "wikipediaTitle": "بایک"
   },
   {
     "id": "city-ir-city-0580",
@@ -7809,7 +8058,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چناران شهر، خراسان شمالی"
+    "imageQuery": "شهر چناران شهر، خراسان شمالی",
+    "wikipediaTitle": "چناران شهر"
   },
   {
     "id": "city-ir-city-0618",
@@ -7835,7 +8085,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر الهایی، خوزستان"
+    "imageQuery": "شهر الهایی، خوزستان",
+    "wikipediaTitle": "الهایی"
   },
   {
     "id": "city-ir-city-0695",
@@ -7861,7 +8112,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زرین آباد، زنجان"
+    "imageQuery": "شهر زرین آباد، زنجان",
+    "wikipediaTitle": "زرین آباد"
   },
   {
     "id": "city-ir-city-0718",
@@ -7887,7 +8139,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دیباج، سمنان"
+    "imageQuery": "شهر دیباج، سمنان",
+    "wikipediaTitle": "دیباج"
   },
   {
     "id": "city-ir-city-0735",
@@ -7913,7 +8166,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بزمان، سیستان و بلوچستان"
+    "imageQuery": "شهر بزمان، سیستان و بلوچستان",
+    "wikipediaTitle": "بزمان"
   },
   {
     "id": "city-ir-city-0875",
@@ -7939,7 +8193,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اشکنان، فارس"
+    "imageQuery": "شهر اشکنان، فارس",
+    "wikipediaTitle": "اشکنان"
   },
   {
     "id": "city-ir-city-0928",
@@ -7965,7 +8220,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بویین زهرا، قزوین"
+    "imageQuery": "شهر بویین زهرا، قزوین",
+    "wikipediaTitle": "بویین زهرا"
   },
   {
     "id": "city-ir-city-0954",
@@ -7991,7 +8247,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیجار، کردستان"
+    "imageQuery": "شهر بیجار، کردستان",
+    "wikipediaTitle": "بیجار"
   },
   {
     "id": "city-ir-city-0991",
@@ -8017,7 +8274,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بردسیر، کرمان"
+    "imageQuery": "شهر بردسیر، کرمان",
+    "wikipediaTitle": "بردسیر"
   },
   {
     "id": "city-ir-city-1073",
@@ -8043,7 +8301,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جوانرود، کرمانشاه"
+    "imageQuery": "شهر جوانرود، کرمانشاه",
+    "wikipediaTitle": "جوانرود"
   },
   {
     "id": "city-ir-city-1118",
@@ -8069,7 +8328,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دیشموک، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر دیشموک، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "دیشموک"
   },
   {
     "id": "city-ir-city-1133",
@@ -8095,7 +8355,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تاتار علیا، گلستان"
+    "imageQuery": "شهر تاتار علیا، گلستان",
+    "wikipediaTitle": "تاتار علیا"
   },
   {
     "id": "city-ir-city-1178",
@@ -8121,7 +8382,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بره سر، گیلان"
+    "imageQuery": "شهر بره سر، گیلان",
+    "wikipediaTitle": "بره سر"
   },
   {
     "id": "city-ir-city-1241",
@@ -8147,7 +8409,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پلدختر، لرستان"
+    "imageQuery": "شهر پلدختر، لرستان",
+    "wikipediaTitle": "پلدختر"
   },
   {
     "id": "city-ir-city-1300",
@@ -8173,7 +8436,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایزدشهر، مازندران"
+    "imageQuery": "شهر ایزدشهر، مازندران",
+    "wikipediaTitle": "ایزدشهر"
   },
   {
     "id": "city-ir-city-1321",
@@ -8199,7 +8463,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جاورسیان، مرکزی"
+    "imageQuery": "شهر جاورسیان، مرکزی",
+    "wikipediaTitle": "جاورسیان"
   },
   {
     "id": "city-ir-city-1376",
@@ -8225,7 +8490,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیکاء، هرمزگان"
+    "imageQuery": "شهر بیکاء، هرمزگان",
+    "wikipediaTitle": "بیکاء"
   },
   {
     "id": "city-ir-city-1407",
@@ -8251,7 +8517,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تویسرکان، همدان"
+    "imageQuery": "شهر تویسرکان، همدان",
+    "wikipediaTitle": "تویسرکان"
   },
   {
     "id": "city-ir-city-1443",
@@ -8277,7 +8544,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بهاباد، یزد"
+    "imageQuery": "شهر بهاباد، یزد",
+    "wikipediaTitle": "بهاباد"
   },
   {
     "id": "city-ir-city-0008",
@@ -8303,7 +8571,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اهر، آذربایجان شرقی"
+    "imageQuery": "شهر اهر، آذربایجان شرقی",
+    "wikipediaTitle": "اهر"
   },
   {
     "id": "city-ir-city-0114",
@@ -8329,7 +8598,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پلدشت، آذربایجان غربی"
+    "imageQuery": "شهر پلدشت، آذربایجان غربی",
+    "wikipediaTitle": "پلدشت"
   },
   {
     "id": "city-ir-city-0126",
@@ -8355,7 +8625,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بران علیا، اردبیل"
+    "imageQuery": "شهر بران علیا، اردبیل",
+    "wikipediaTitle": "بران علیا"
   },
   {
     "id": "city-ir-city-0175",
@@ -8381,7 +8652,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر افوس، اصفهان"
+    "imageQuery": "شهر افوس، اصفهان",
+    "wikipediaTitle": "افوس"
   },
   {
     "id": "city-ir-city-0287",
@@ -8407,7 +8679,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کمال شهر، البرز"
+    "imageQuery": "شهر کمال شهر، البرز",
+    "wikipediaTitle": "کمال شهر"
   },
   {
     "id": "city-ir-city-0311",
@@ -8433,7 +8706,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر توحید، ایلام"
+    "imageQuery": "شهر توحید، ایلام",
+    "wikipediaTitle": "توحید"
   },
   {
     "id": "city-ir-city-0335",
@@ -8459,7 +8733,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر برازجان، بوشهر"
+    "imageQuery": "شهر برازجان، بوشهر",
+    "wikipediaTitle": "برازجان"
   },
   {
     "id": "city-ir-city-0433",
@@ -8485,7 +8760,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جونقان، چهارمحال و بختیاری"
+    "imageQuery": "شهر جونقان، چهارمحال و بختیاری",
+    "wikipediaTitle": "جونقان"
   },
   {
     "id": "city-ir-city-0451",
@@ -8511,7 +8787,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بشرویه، خراسان جنوبی"
+    "imageQuery": "شهر بشرویه، خراسان جنوبی",
+    "wikipediaTitle": "بشرویه"
   },
   {
     "id": "city-ir-city-0483",
@@ -8537,7 +8814,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بجستان، خراسان رضوی"
+    "imageQuery": "شهر بجستان، خراسان رضوی",
+    "wikipediaTitle": "بجستان"
   },
   {
     "id": "city-ir-city-0581",
@@ -8563,7 +8841,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حصارگرمخان، خراسان شمالی"
+    "imageQuery": "شهر حصارگرمخان، خراسان شمالی",
+    "wikipediaTitle": "حصارگرمخان"
   },
   {
     "id": "city-ir-city-0608",
@@ -8589,7 +8868,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر امیدیه، خوزستان"
+    "imageQuery": "شهر امیدیه، خوزستان",
+    "wikipediaTitle": "امیدیه"
   },
   {
     "id": "city-ir-city-0697",
@@ -8615,7 +8895,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زرین رود، زنجان"
+    "imageQuery": "شهر زرین رود، زنجان",
+    "wikipediaTitle": "زرین رود"
   },
   {
     "id": "city-ir-city-0732",
@@ -8641,7 +8922,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رضوان، سمنان"
+    "imageQuery": "شهر رضوان، سمنان",
+    "wikipediaTitle": "رضوان"
   },
   {
     "id": "city-ir-city-0737",
@@ -8667,7 +8949,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بمپور، سیستان و بلوچستان"
+    "imageQuery": "شهر بمپور، سیستان و بلوچستان",
+    "wikipediaTitle": "بمپور"
   },
   {
     "id": "city-ir-city-0863",
@@ -8693,7 +8976,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر افزر، فارس"
+    "imageQuery": "شهر افزر، فارس",
+    "wikipediaTitle": "افزر"
   },
   {
     "id": "city-ir-city-0921",
@@ -8719,7 +9003,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیدستان، قزوین"
+    "imageQuery": "شهر بیدستان، قزوین",
+    "wikipediaTitle": "بیدستان"
   },
   {
     "id": "city-ir-city-0957",
@@ -8745,7 +9030,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پیرتاج، کردستان"
+    "imageQuery": "شهر پیرتاج، کردستان",
+    "wikipediaTitle": "پیرتاج"
   },
   {
     "id": "city-ir-city-0995",
@@ -8771,7 +9057,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بروات، کرمان"
+    "imageQuery": "شهر بروات، کرمان",
+    "wikipediaTitle": "بروات"
   },
   {
     "id": "city-ir-city-1068",
@@ -8797,7 +9084,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حمیل، کرمانشاه"
+    "imageQuery": "شهر حمیل، کرمانشاه",
+    "wikipediaTitle": "حمیل"
   },
   {
     "id": "city-ir-city-1108",
@@ -8823,7 +9111,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سپیدار، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر سپیدار، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "سپیدار"
   },
   {
     "id": "city-ir-city-1153",
@@ -8849,7 +9138,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جلین، گلستان"
+    "imageQuery": "شهر جلین، گلستان",
+    "wikipediaTitle": "جلین"
   },
   {
     "id": "city-ir-city-1166",
@@ -8875,7 +9165,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندرانزلی، گیلان"
+    "imageQuery": "شهر بندرانزلی، گیلان",
+    "wikipediaTitle": "بندرانزلی"
   },
   {
     "id": "city-ir-city-1220",
@@ -8901,7 +9192,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تیتکان بزنوید، لرستان"
+    "imageQuery": "شهر تیتکان بزنوید، لرستان",
+    "wikipediaTitle": "تیتکان بزنوید"
   },
   {
     "id": "city-ir-city-1251",
@@ -8927,7 +9219,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بابکان، مازندران"
+    "imageQuery": "شهر بابکان، مازندران",
+    "wikipediaTitle": "بابکان"
   },
   {
     "id": "city-ir-city-1327",
@@ -8953,7 +9246,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خشکرود، مرکزی"
+    "imageQuery": "شهر خشکرود، مرکزی",
+    "wikipediaTitle": "خشکرود"
   },
   {
     "id": "city-ir-city-1397",
@@ -8979,7 +9273,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پارسیان، هرمزگان"
+    "imageQuery": "شهر پارسیان، هرمزگان",
+    "wikipediaTitle": "پارسیان"
   },
   {
     "id": "city-ir-city-1427",
@@ -9005,7 +9300,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جورقان، همدان"
+    "imageQuery": "شهر جورقان، همدان",
+    "wikipediaTitle": "جورقان"
   },
   {
     "id": "city-ir-city-1444",
@@ -9031,7 +9327,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تفت، یزد"
+    "imageQuery": "شهر تفت، یزد",
+    "wikipediaTitle": "تفت"
   },
   {
     "id": "city-ir-city-0005",
@@ -9057,7 +9354,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایلخچی، آذربایجان شرقی"
+    "imageQuery": "شهر ایلخچی، آذربایجان شرقی",
+    "wikipediaTitle": "ایلخچی"
   },
   {
     "id": "city-ir-city-0116",
@@ -9083,7 +9381,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پیرانشهر، آذربایجان غربی"
+    "imageQuery": "شهر پیرانشهر، آذربایجان غربی",
+    "wikipediaTitle": "پیرانشهر"
   },
   {
     "id": "city-ir-city-0131",
@@ -9109,7 +9408,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیله سوار، اردبیل"
+    "imageQuery": "شهر بیله سوار، اردبیل",
+    "wikipediaTitle": "بیله سوار"
   },
   {
     "id": "city-ir-city-0240",
@@ -9135,7 +9435,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر انارک، اصفهان"
+    "imageQuery": "شهر انارک، اصفهان",
+    "wikipediaTitle": "انارک"
   },
   {
     "id": "city-ir-city-0276",
@@ -9161,7 +9462,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کوهسار، البرز"
+    "imageQuery": "شهر کوهسار، البرز",
+    "wikipediaTitle": "کوهسار"
   },
   {
     "id": "city-ir-city-0292",
@@ -9187,7 +9489,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جعفراباد، ایلام"
+    "imageQuery": "شهر جعفراباد، ایلام",
+    "wikipediaTitle": "جعفراباد"
   },
   {
     "id": "city-ir-city-0342",
@@ -9213,7 +9516,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بردخون، بوشهر"
+    "imageQuery": "شهر بردخون، بوشهر",
+    "wikipediaTitle": "بردخون"
   },
   {
     "id": "city-ir-city-0401",
@@ -9239,7 +9543,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بومهن، تهران"
+    "imageQuery": "شهر بومهن، تهران",
+    "wikipediaTitle": "بومهن"
   },
   {
     "id": "city-ir-city-0461",
@@ -9265,7 +9570,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حاجی آباد، خراسان جنوبی"
+    "imageQuery": "شهر حاجی آباد، خراسان جنوبی",
+    "wikipediaTitle": "حاجی آباد"
   },
   {
     "id": "city-ir-city-0487",
@@ -9291,7 +9597,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بردسکن، خراسان رضوی"
+    "imageQuery": "شهر بردسکن، خراسان رضوی",
+    "wikipediaTitle": "بردسکن"
   },
   {
     "id": "city-ir-city-0593",
@@ -9317,7 +9624,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خانلق، خراسان شمالی"
+    "imageQuery": "شهر خانلق، خراسان شمالی",
+    "wikipediaTitle": "خانلق"
   },
   {
     "id": "city-ir-city-0613",
@@ -9343,7 +9651,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اندیمشک، خوزستان"
+    "imageQuery": "شهر اندیمشک، خوزستان",
+    "wikipediaTitle": "اندیمشک"
   },
   {
     "id": "city-ir-city-0698",
@@ -9369,7 +9678,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سجاس، زنجان"
+    "imageQuery": "شهر سجاس، زنجان",
+    "wikipediaTitle": "سجاس"
   },
   {
     "id": "city-ir-city-0726",
@@ -9395,7 +9705,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رودیان، سمنان"
+    "imageQuery": "شهر رودیان، سمنان",
+    "wikipediaTitle": "رودیان"
   },
   {
     "id": "city-ir-city-0780",
@@ -9421,7 +9732,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بنت، سیستان و بلوچستان"
+    "imageQuery": "شهر بنت، سیستان و بلوچستان",
+    "wikipediaTitle": "بنت"
   },
   {
     "id": "city-ir-city-0802",
@@ -9447,7 +9759,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اقلید، فارس"
+    "imageQuery": "شهر اقلید، فارس",
+    "wikipediaTitle": "اقلید"
   },
   {
     "id": "city-ir-city-0934",
@@ -9473,7 +9786,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تاکستان، قزوین"
+    "imageQuery": "شهر تاکستان، قزوین",
+    "wikipediaTitle": "تاکستان"
   },
   {
     "id": "city-ir-city-0955",
@@ -9499,7 +9813,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر توپ آغاج، کردستان"
+    "imageQuery": "شهر توپ آغاج، کردستان",
+    "wikipediaTitle": "توپ آغاج"
   },
   {
     "id": "city-ir-city-0989",
@@ -9525,7 +9840,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بزنجان، کرمان"
+    "imageQuery": "شهر بزنجان، کرمان",
+    "wikipediaTitle": "بزنجان"
   },
   {
     "id": "city-ir-city-1083",
@@ -9551,7 +9867,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دینور، کرمانشاه"
+    "imageQuery": "شهر دینور، کرمانشاه",
+    "wikipediaTitle": "دینور"
   },
   {
     "id": "city-ir-city-1105",
@@ -9577,7 +9894,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرآسیاب یوسفی، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر سرآسیاب یوسفی، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "سرآسیاب یوسفی"
   },
   {
     "id": "city-ir-city-1132",
@@ -9603,7 +9921,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خان ببین، گلستان"
+    "imageQuery": "شهر خان ببین، گلستان",
+    "wikipediaTitle": "خان ببین"
   },
   {
     "id": "city-ir-city-1177",
@@ -9629,7 +9948,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پره سر، گیلان"
+    "imageQuery": "شهر پره سر، گیلان",
+    "wikipediaTitle": "پره سر"
   },
   {
     "id": "city-ir-city-1233",
@@ -9655,7 +9975,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چالانچولان، لرستان"
+    "imageQuery": "شهر چالانچولان، لرستان",
+    "wikipediaTitle": "چالانچولان"
   },
   {
     "id": "city-ir-city-1260",
@@ -9681,7 +10002,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بابل، مازندران"
+    "imageQuery": "شهر بابل، مازندران",
+    "wikipediaTitle": "بابل"
   },
   {
     "id": "city-ir-city-1319",
@@ -9707,7 +10029,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خمین، مرکزی"
+    "imageQuery": "شهر خمین، مرکزی",
+    "wikipediaTitle": "خمین"
   },
   {
     "id": "city-ir-city-1375",
@@ -9733,7 +10056,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پل، هرمزگان"
+    "imageQuery": "شهر پل، هرمزگان",
+    "wikipediaTitle": "پل"
   },
   {
     "id": "city-ir-city-1416",
@@ -9759,7 +10083,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جوکار، همدان"
+    "imageQuery": "شهر جوکار، همدان",
+    "wikipediaTitle": "جوکار"
   },
   {
     "id": "city-ir-city-1454",
@@ -9785,7 +10110,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حمیدیا، یزد"
+    "imageQuery": "شهر حمیدیا، یزد",
+    "wikipediaTitle": "حمیدیا"
   },
   {
     "id": "city-ir-city-0014",
@@ -9811,7 +10137,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باسمنج، آذربایجان شرقی"
+    "imageQuery": "شهر باسمنج، آذربایجان شرقی",
+    "wikipediaTitle": "باسمنج"
   },
   {
     "id": "city-ir-city-0095",
@@ -9837,7 +10164,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تازه شهر، آذربایجان غربی"
+    "imageQuery": "شهر تازه شهر، آذربایجان غربی",
+    "wikipediaTitle": "تازه شهر"
   },
   {
     "id": "city-ir-city-0152",
@@ -9863,7 +10191,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پارس آباد، اردبیل"
+    "imageQuery": "شهر پارس آباد، اردبیل",
+    "wikipediaTitle": "پارس آباد"
   },
   {
     "id": "city-ir-city-0249",
@@ -9889,7 +10218,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بادرود، اصفهان"
+    "imageQuery": "شهر بادرود، اصفهان",
+    "wikipediaTitle": "بادرود"
   },
   {
     "id": "city-ir-city-0288",
@@ -9915,7 +10245,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر گرمدره، البرز"
+    "imageQuery": "شهر گرمدره، البرز",
+    "wikipediaTitle": "گرمدره"
   },
   {
     "id": "city-ir-city-0297",
@@ -9941,7 +10272,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چشمه شیرین، ایلام"
+    "imageQuery": "شهر چشمه شیرین، ایلام",
+    "wikipediaTitle": "چشمه شیرین"
   },
   {
     "id": "city-ir-city-0343",
@@ -9967,7 +10299,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بردستان، بوشهر"
+    "imageQuery": "شهر بردستان، بوشهر",
+    "wikipediaTitle": "بردستان"
   },
   {
     "id": "city-ir-city-0400",
@@ -9993,7 +10326,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پاکدشت، تهران"
+    "imageQuery": "شهر پاکدشت، تهران",
+    "wikipediaTitle": "پاکدشت"
   },
   {
     "id": "city-ir-city-0445",
@@ -10019,7 +10353,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چلگرد، چهارمحال و بختیاری"
+    "imageQuery": "شهر چلگرد، چهارمحال و بختیاری",
+    "wikipediaTitle": "چلگرد"
   },
   {
     "id": "city-ir-city-0573",
@@ -10045,7 +10380,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بیدخت، خراسان رضوی"
+    "imageQuery": "شهر بیدخت، خراسان رضوی",
+    "wikipediaTitle": "بیدخت"
   },
   {
     "id": "city-ir-city-0600",
@@ -10071,7 +10407,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر درق، خراسان شمالی"
+    "imageQuery": "شهر درق، خراسان شمالی",
+    "wikipediaTitle": "درق"
   },
   {
     "id": "city-ir-city-0620",
@@ -10097,7 +10434,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایذه، خوزستان"
+    "imageQuery": "شهر ایذه، خوزستان",
+    "wikipediaTitle": "ایذه"
   },
   {
     "id": "city-ir-city-0708",
@@ -10123,7 +10461,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سلطانیه، زنجان"
+    "imageQuery": "شهر سلطانیه، زنجان",
+    "wikipediaTitle": "سلطانیه"
   },
   {
     "id": "city-ir-city-0720",
@@ -10149,7 +10488,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرخه، سمنان"
+    "imageQuery": "شهر سرخه، سمنان",
+    "wikipediaTitle": "سرخه"
   },
   {
     "id": "city-ir-city-0751",
@@ -10175,7 +10515,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بنجار، سیستان و بلوچستان"
+    "imageQuery": "شهر بنجار، سیستان و بلوچستان",
+    "wikipediaTitle": "بنجار"
   },
   {
     "id": "city-ir-city-0908",
@@ -10201,7 +10542,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اکبرآباد، فارس"
+    "imageQuery": "شهر اکبرآباد، فارس",
+    "wikipediaTitle": "اکبرآباد"
   },
   {
     "id": "city-ir-city-0915",
@@ -10227,7 +10569,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خاکعلی، قزوین"
+    "imageQuery": "شهر خاکعلی، قزوین",
+    "wikipediaTitle": "خاکعلی"
   },
   {
     "id": "city-ir-city-0978",
@@ -10253,7 +10596,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چناره، کردستان"
+    "imageQuery": "شهر چناره، کردستان",
+    "wikipediaTitle": "چناره"
   },
   {
     "id": "city-ir-city-1023",
@@ -10279,7 +10623,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بلورد، کرمان"
+    "imageQuery": "شهر بلورد، کرمان",
+    "wikipediaTitle": "بلورد"
   },
   {
     "id": "city-ir-city-1096",
@@ -10305,7 +10650,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رباط، کرمانشاه"
+    "imageQuery": "شهر رباط، کرمانشاه",
+    "wikipediaTitle": "رباط"
   },
   {
     "id": "city-ir-city-1116",
@@ -10331,7 +10677,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرفاریاب، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر سرفاریاب، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "سرفاریاب"
   },
   {
     "id": "city-ir-city-1134",
@@ -10357,7 +10704,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دلند، گلستان"
+    "imageQuery": "شهر دلند، گلستان",
+    "wikipediaTitle": "دلند"
   },
   {
     "id": "city-ir-city-1173",
@@ -10383,7 +10731,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پیربازار، گیلان"
+    "imageQuery": "شهر پیربازار، گیلان",
+    "wikipediaTitle": "پیربازار"
   },
   {
     "id": "city-ir-city-1236",
@@ -10409,7 +10758,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چقابل، لرستان"
+    "imageQuery": "شهر چقابل، لرستان",
+    "wikipediaTitle": "چقابل"
   },
   {
     "id": "city-ir-city-1264",
@@ -10435,7 +10785,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بابلسر، مازندران"
+    "imageQuery": "شهر بابلسر، مازندران",
+    "wikipediaTitle": "بابلسر"
   },
   {
     "id": "city-ir-city-1341",
@@ -10461,7 +10812,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خنجین، مرکزی"
+    "imageQuery": "شهر خنجین، مرکزی",
+    "wikipediaTitle": "خنجین"
   },
   {
     "id": "city-ir-city-1361",
@@ -10487,7 +10839,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تازیان پایین، هرمزگان"
+    "imageQuery": "شهر تازیان پایین، هرمزگان",
+    "wikipediaTitle": "تازیان پایین"
   },
   {
     "id": "city-ir-city-1412",
@@ -10513,7 +10866,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دمق، همدان"
+    "imageQuery": "شهر دمق، همدان",
+    "wikipediaTitle": "دمق"
   },
   {
     "id": "city-ir-city-1435",
@@ -10539,7 +10893,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خرانق، یزد"
+    "imageQuery": "شهر خرانق، یزد",
+    "wikipediaTitle": "خرانق"
   },
   {
     "id": "city-ir-city-0062",
@@ -10565,7 +10920,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بخشایش، آذربایجان شرقی"
+    "imageQuery": "شهر بخشایش، آذربایجان شرقی",
+    "wikipediaTitle": "بخشایش"
   },
   {
     "id": "city-ir-city-0084",
@@ -10591,7 +10947,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تخت سلیمان، آذربایجان غربی"
+    "imageQuery": "شهر تخت سلیمان، آذربایجان غربی",
+    "wikipediaTitle": "تخت سلیمان"
   },
   {
     "id": "city-ir-city-0129",
@@ -10617,7 +10974,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تازه کندانگوت، اردبیل"
+    "imageQuery": "شهر تازه کندانگوت، اردبیل",
+    "wikipediaTitle": "تازه کندانگوت"
   },
   {
     "id": "city-ir-city-0224",
@@ -10643,7 +11001,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باغ بهادران، اصفهان"
+    "imageQuery": "شهر باغ بهادران، اصفهان",
+    "wikipediaTitle": "باغ بهادران"
   },
   {
     "id": "city-ir-city-0275",
@@ -10669,7 +11028,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر گلسار، البرز"
+    "imageQuery": "شهر گلسار، البرز",
+    "wikipediaTitle": "گلسار"
   },
   {
     "id": "city-ir-city-0316",
@@ -10695,7 +11055,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چوار، ایلام"
+    "imageQuery": "شهر چوار، ایلام",
+    "wikipediaTitle": "چوار"
   },
   {
     "id": "city-ir-city-0344",
@@ -10721,7 +11082,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندردیر، بوشهر"
+    "imageQuery": "شهر بندردیر، بوشهر",
+    "wikipediaTitle": "بندردیر"
   },
   {
     "id": "city-ir-city-0404",
@@ -10747,7 +11109,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پردیس، تهران"
+    "imageQuery": "شهر پردیس، تهران",
+    "wikipediaTitle": "پردیس"
   },
   {
     "id": "city-ir-city-0435",
@@ -10773,7 +11136,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چلیچه، چهارمحال و بختیاری"
+    "imageQuery": "شهر چلیچه، چهارمحال و بختیاری",
+    "wikipediaTitle": "چلیچه"
   },
   {
     "id": "city-ir-city-0477",
@@ -10799,7 +11163,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خضری دشت بیاض، خراسان جنوبی"
+    "imageQuery": "شهر خضری دشت بیاض، خراسان جنوبی",
+    "wikipediaTitle": "خضری دشت بیاض"
   },
   {
     "id": "city-ir-city-0587",
@@ -10825,7 +11190,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر راز، خراسان شمالی"
+    "imageQuery": "شهر راز، خراسان شمالی",
+    "wikipediaTitle": "راز"
   },
   {
     "id": "city-ir-city-0622",
@@ -10851,7 +11217,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باغ ملک، خوزستان"
+    "imageQuery": "شهر باغ ملک، خوزستان",
+    "wikipediaTitle": "باغ ملک"
   },
   {
     "id": "city-ir-city-0699",
@@ -10877,7 +11244,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سهرورد، زنجان"
+    "imageQuery": "شهر سهرورد، زنجان",
+    "wikipediaTitle": "سهرورد"
   },
   {
     "id": "city-ir-city-0727",
@@ -10903,7 +11271,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شاهرود، سمنان"
+    "imageQuery": "شهر شاهرود، سمنان",
+    "wikipediaTitle": "شاهرود"
   },
   {
     "id": "city-ir-city-0749",
@@ -10929,7 +11298,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پارود، سیستان و بلوچستان"
+    "imageQuery": "شهر پارود، سیستان و بلوچستان",
+    "wikipediaTitle": "پارود"
   },
   {
     "id": "city-ir-city-0864",
@@ -10955,7 +11325,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر امام شهر، فارس"
+    "imageQuery": "شهر امام شهر، فارس",
+    "wikipediaTitle": "امام شهر"
   },
   {
     "id": "city-ir-city-0932",
@@ -10981,7 +11352,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خرمدشت، قزوین"
+    "imageQuery": "شهر خرمدشت، قزوین",
+    "wikipediaTitle": "خرمدشت"
   },
   {
     "id": "city-ir-city-0969",
@@ -11007,7 +11379,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حسین آباد، کردستان"
+    "imageQuery": "شهر حسین آباد، کردستان",
+    "wikipediaTitle": "حسین آباد"
   },
   {
     "id": "city-ir-city-0999",
@@ -11033,7 +11406,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بلوک، کرمان"
+    "imageQuery": "شهر بلوک، کرمان",
+    "wikipediaTitle": "بلوک"
   },
   {
     "id": "city-ir-city-1079",
@@ -11059,7 +11433,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر روانسر، کرمانشاه"
+    "imageQuery": "شهر روانسر، کرمانشاه",
+    "wikipediaTitle": "روانسر"
   },
   {
     "id": "city-ir-city-1119",
@@ -11085,7 +11460,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سوق، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر سوق، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "سوق"
   },
   {
     "id": "city-ir-city-1144",
@@ -11111,7 +11487,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دوزین، گلستان"
+    "imageQuery": "شهر دوزین، گلستان",
+    "wikipediaTitle": "دوزین"
   },
   {
     "id": "city-ir-city-1179",
@@ -11137,7 +11514,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر توتکابن، گیلان"
+    "imageQuery": "شهر توتکابن، گیلان",
+    "wikipediaTitle": "توتکابن"
   },
   {
     "id": "city-ir-city-1242",
@@ -11163,7 +11541,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چم پلک، لرستان"
+    "imageQuery": "شهر چم پلک، لرستان",
+    "wikipediaTitle": "چم پلک"
   },
   {
     "id": "city-ir-city-1299",
@@ -11189,7 +11568,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بلده، مازندران"
+    "imageQuery": "شهر بلده، مازندران",
+    "wikipediaTitle": "بلده"
   },
   {
     "id": "city-ir-city-1322",
@@ -11215,7 +11595,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خنداب، مرکزی"
+    "imageQuery": "شهر خنداب، مرکزی",
+    "wikipediaTitle": "خنداب"
   },
   {
     "id": "city-ir-city-1356",
@@ -11241,7 +11622,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تخت، هرمزگان"
+    "imageQuery": "شهر تخت، هرمزگان",
+    "wikipediaTitle": "تخت"
   },
   {
     "id": "city-ir-city-1413",
@@ -11267,7 +11649,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رزن، همدان"
+    "imageQuery": "شهر رزن، همدان",
+    "wikipediaTitle": "رزن"
   },
   {
     "id": "city-ir-city-1439",
@@ -11293,7 +11676,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خضرآباد، یزد"
+    "imageQuery": "شهر خضرآباد، یزد",
+    "wikipediaTitle": "خضرآباد"
   },
   {
     "id": "city-ir-city-0010",
@@ -11319,7 +11703,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بستان آباد، آذربایجان شرقی"
+    "imageQuery": "شهر بستان آباد، آذربایجان شرقی",
+    "wikipediaTitle": "بستان آباد"
   },
   {
     "id": "city-ir-city-0085",
@@ -11345,7 +11730,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تکاب، آذربایجان غربی"
+    "imageQuery": "شهر تکاب، آذربایجان غربی",
+    "wikipediaTitle": "تکاب"
   },
   {
     "id": "city-ir-city-0122",
@@ -11371,7 +11757,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ثمرین، اردبیل"
+    "imageQuery": "شهر ثمرین، اردبیل",
+    "wikipediaTitle": "ثمرین"
   },
   {
     "id": "city-ir-city-0226",
@@ -11397,7 +11784,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باغشاد، اصفهان"
+    "imageQuery": "شهر باغشاد، اصفهان",
+    "wikipediaTitle": "باغشاد"
   },
   {
     "id": "city-ir-city-0284",
@@ -11423,7 +11811,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ماهدشت، البرز"
+    "imageQuery": "شهر ماهدشت، البرز",
+    "wikipediaTitle": "ماهدشت"
   },
   {
     "id": "city-ir-city-0299",
@@ -11449,7 +11838,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دره شهر، ایلام"
+    "imageQuery": "شهر دره شهر، ایلام",
+    "wikipediaTitle": "دره شهر"
   },
   {
     "id": "city-ir-city-0347",
@@ -11475,7 +11865,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندردیلم، بوشهر"
+    "imageQuery": "شهر بندردیلم، بوشهر",
+    "wikipediaTitle": "بندردیلم"
   },
   {
     "id": "city-ir-city-0372",
@@ -11501,7 +11892,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پرند، تهران"
+    "imageQuery": "شهر پرند، تهران",
+    "wikipediaTitle": "پرند"
   },
   {
     "id": "city-ir-city-0446",
@@ -11527,7 +11919,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دستنا، چهارمحال و بختیاری"
+    "imageQuery": "شهر دستنا، چهارمحال و بختیاری",
+    "wikipediaTitle": "دستنا"
   },
   {
     "id": "city-ir-city-0454",
@@ -11553,7 +11946,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خوسف، خراسان جنوبی"
+    "imageQuery": "شهر خوسف، خراسان جنوبی",
+    "wikipediaTitle": "خوسف"
   },
   {
     "id": "city-ir-city-0488",
@@ -11579,7 +11973,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تایباد، خراسان رضوی"
+    "imageQuery": "شهر تایباد، خراسان رضوی",
+    "wikipediaTitle": "تایباد"
   },
   {
     "id": "city-ir-city-0657",
@@ -11605,7 +12000,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باوج، خوزستان"
+    "imageQuery": "شهر باوج، خوزستان",
+    "wikipediaTitle": "باوج"
   },
   {
     "id": "city-ir-city-0692",
@@ -11631,7 +12027,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر صایین قلعه، زنجان"
+    "imageQuery": "شهر صایین قلعه، زنجان",
+    "wikipediaTitle": "صایین قلعه"
   },
   {
     "id": "city-ir-city-0728",
@@ -11657,7 +12054,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شهمیرزاد، سمنان"
+    "imageQuery": "شهر شهمیرزاد، سمنان",
+    "wikipediaTitle": "شهمیرزاد"
   },
   {
     "id": "city-ir-city-0787",
@@ -11683,7 +12081,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پلان، سیستان و بلوچستان"
+    "imageQuery": "شهر پلان، سیستان و بلوچستان",
+    "wikipediaTitle": "پلان"
   },
   {
     "id": "city-ir-city-0805",
@@ -11709,7 +12108,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اوز، فارس"
+    "imageQuery": "شهر اوز، فارس",
+    "wikipediaTitle": "اوز"
   },
   {
     "id": "city-ir-city-0926",
@@ -11735,7 +12135,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دانسفهان، قزوین"
+    "imageQuery": "شهر دانسفهان، قزوین",
+    "wikipediaTitle": "دانسفهان"
   },
   {
     "id": "city-ir-city-0976",
@@ -11761,7 +12162,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دزج، کردستان"
+    "imageQuery": "شهر دزج، کردستان",
+    "wikipediaTitle": "دزج"
   },
   {
     "id": "city-ir-city-0997",
@@ -11787,7 +12189,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بم، کرمان"
+    "imageQuery": "شهر بم، کرمان",
+    "wikipediaTitle": "بم"
   },
   {
     "id": "city-ir-city-1075",
@@ -11813,7 +12216,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ریجاب، کرمانشاه"
+    "imageQuery": "شهر ریجاب، کرمانشاه",
+    "wikipediaTitle": "ریجاب"
   },
   {
     "id": "city-ir-city-1112",
@@ -11839,7 +12243,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سی سخت، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر سی سخت، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "سی سخت"
   },
   {
     "id": "city-ir-city-1135",
@@ -11865,7 +12270,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رامیان، گلستان"
+    "imageQuery": "شهر رامیان، گلستان",
+    "wikipediaTitle": "رامیان"
   },
   {
     "id": "city-ir-city-1180",
@@ -11891,7 +12297,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جیرنده، گیلان"
+    "imageQuery": "شهر جیرنده، گیلان",
+    "wikipediaTitle": "جیرنده"
   },
   {
     "id": "city-ir-city-1218",
@@ -11917,7 +12324,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چمن سلطان، لرستان"
+    "imageQuery": "شهر چمن سلطان، لرستان",
+    "wikipediaTitle": "چمن سلطان"
   },
   {
     "id": "city-ir-city-1265",
@@ -11943,7 +12351,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بهشهر، مازندران"
+    "imageQuery": "شهر بهشهر، مازندران",
+    "wikipediaTitle": "بهشهر"
   },
   {
     "id": "city-ir-city-1316",
@@ -11969,7 +12378,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر داودآباد، مرکزی"
+    "imageQuery": "شهر داودآباد، مرکزی",
+    "wikipediaTitle": "داودآباد"
   },
   {
     "id": "city-ir-city-1347",
@@ -11995,7 +12405,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تنب بزرگ، هرمزگان"
+    "imageQuery": "شهر تنب بزرگ، هرمزگان",
+    "wikipediaTitle": "تنب بزرگ"
   },
   {
     "id": "city-ir-city-1418",
@@ -12021,7 +12432,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زنگنه، همدان"
+    "imageQuery": "شهر زنگنه، همدان",
+    "wikipediaTitle": "زنگنه"
   },
   {
     "id": "city-ir-city-1448",
@@ -12047,7 +12459,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زارچ، یزد"
+    "imageQuery": "شهر زارچ، یزد",
+    "wikipediaTitle": "زارچ"
   },
   {
     "id": "city-ir-city-0012",
@@ -12073,7 +12486,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بناب، آذربایجان شرقی"
+    "imageQuery": "شهر بناب، آذربایجان شرقی",
+    "wikipediaTitle": "بناب"
   },
   {
     "id": "city-ir-city-0121",
@@ -12099,7 +12513,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چهاربرج، آذربایجان غربی"
+    "imageQuery": "شهر چهاربرج، آذربایجان غربی",
+    "wikipediaTitle": "چهاربرج"
   },
   {
     "id": "city-ir-city-0130",
@@ -12125,7 +12540,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جعفرآباد، اردبیل"
+    "imageQuery": "شهر جعفرآباد، اردبیل",
+    "wikipediaTitle": "جعفرآباد"
   },
   {
     "id": "city-ir-city-0241",
@@ -12151,7 +12567,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بافران، اصفهان"
+    "imageQuery": "شهر بافران، اصفهان",
+    "wikipediaTitle": "بافران"
   },
   {
     "id": "city-ir-city-0285",
@@ -12177,7 +12594,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر محمد شهر، البرز"
+    "imageQuery": "شهر محمد شهر، البرز",
+    "wikipediaTitle": "محمد شهر"
   },
   {
     "id": "city-ir-city-0300",
@@ -12203,7 +12621,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دشت عباس، ایلام"
+    "imageQuery": "شهر دشت عباس، ایلام",
+    "wikipediaTitle": "دشت عباس"
   },
   {
     "id": "city-ir-city-0356",
@@ -12229,7 +12648,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندرریگ، بوشهر"
+    "imageQuery": "شهر بندرریگ، بوشهر",
+    "wikipediaTitle": "بندرریگ"
   },
   {
     "id": "city-ir-city-0406",
@@ -12255,7 +12675,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پیشوا، تهران"
+    "imageQuery": "شهر پیشوا، تهران",
+    "wikipediaTitle": "پیشوا"
   },
   {
     "id": "city-ir-city-0408",
@@ -12281,7 +12702,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دشتک، چهارمحال و بختیاری"
+    "imageQuery": "شهر دشتک، چهارمحال و بختیاری",
+    "wikipediaTitle": "دشتک"
   },
   {
     "id": "city-ir-city-0465",
@@ -12307,7 +12729,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر درح، خراسان جنوبی"
+    "imageQuery": "شهر درح، خراسان جنوبی",
+    "wikipediaTitle": "درح"
   },
   {
     "id": "city-ir-city-0493",
@@ -12333,7 +12756,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تربت جام، خراسان رضوی"
+    "imageQuery": "شهر تربت جام، خراسان رضوی",
+    "wikipediaTitle": "تربت جام"
   },
   {
     "id": "city-ir-city-0594",
@@ -12359,7 +12783,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زیارت، خراسان شمالی"
+    "imageQuery": "شهر زیارت، خراسان شمالی",
+    "wikipediaTitle": "زیارت"
   },
   {
     "id": "city-ir-city-0700",
@@ -12385,7 +12810,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر قیدار، زنجان"
+    "imageQuery": "شهر قیدار، زنجان",
+    "wikipediaTitle": "قیدار"
   },
   {
     "id": "city-ir-city-0719",
@@ -12411,7 +12837,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کلاته، سمنان"
+    "imageQuery": "شهر کلاته، سمنان",
+    "wikipediaTitle": "کلاته"
   },
   {
     "id": "city-ir-city-0750",
@@ -12437,7 +12864,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پیشین، سیستان و بلوچستان"
+    "imageQuery": "شهر پیشین، سیستان و بلوچستان",
+    "wikipediaTitle": "پیشین"
   },
   {
     "id": "city-ir-city-0876",
@@ -12463,7 +12891,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر اهل، فارس"
+    "imageQuery": "شهر اهل، فارس",
+    "wikipediaTitle": "اهل"
   },
   {
     "id": "city-ir-city-0937",
@@ -12489,7 +12918,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رازمیان، قزوین"
+    "imageQuery": "شهر رازمیان، قزوین",
+    "wikipediaTitle": "رازمیان"
   },
   {
     "id": "city-ir-city-0972",
@@ -12515,7 +12945,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دلبران، کردستان"
+    "imageQuery": "شهر دلبران، کردستان",
+    "wikipediaTitle": "دلبران"
   },
   {
     "id": "city-ir-city-1011",
@@ -12541,7 +12972,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بهرمان، کرمان"
+    "imageQuery": "شهر بهرمان، کرمان",
+    "wikipediaTitle": "بهرمان"
   },
   {
     "id": "city-ir-city-1080",
@@ -12567,7 +12999,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرپل ذهاب، کرمانشاه"
+    "imageQuery": "شهر سرپل ذهاب، کرمانشاه",
+    "wikipediaTitle": "سرپل ذهاب"
   },
   {
     "id": "city-ir-city-1121",
@@ -12593,7 +13026,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر قلعه رییسی، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر قلعه رییسی، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "قلعه رییسی"
   },
   {
     "id": "city-ir-city-1151",
@@ -12619,7 +13053,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرخنکلاته، گلستان"
+    "imageQuery": "شهر سرخنکلاته، گلستان",
+    "wikipediaTitle": "سرخنکلاته"
   },
   {
     "id": "city-ir-city-1187",
@@ -12645,7 +13080,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چابکسر، گیلان"
+    "imageQuery": "شهر چابکسر، گیلان",
+    "wikipediaTitle": "چابکسر"
   },
   {
     "id": "city-ir-city-1228",
@@ -12671,7 +13107,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خرم آباد، لرستان"
+    "imageQuery": "شهر خرم آباد، لرستان",
+    "wikipediaTitle": "خرم آباد"
   },
   {
     "id": "city-ir-city-1262",
@@ -12697,7 +13134,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بهنمیر، مازندران"
+    "imageQuery": "شهر بهنمیر، مازندران",
+    "wikipediaTitle": "بهنمیر"
   },
   {
     "id": "city-ir-city-1323",
@@ -12723,7 +13161,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دلیجان، مرکزی"
+    "imageQuery": "شهر دلیجان، مرکزی",
+    "wikipediaTitle": "دلیجان"
   },
   {
     "id": "city-ir-city-1394",
@@ -12749,7 +13188,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تیرور، هرمزگان"
+    "imageQuery": "شهر تیرور، هرمزگان",
+    "wikipediaTitle": "تیرور"
   },
   {
     "id": "city-ir-city-1419",
@@ -12775,7 +13215,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سامن، همدان"
+    "imageQuery": "شهر سامن، همدان",
+    "wikipediaTitle": "سامن"
   },
   {
     "id": "city-ir-city-1455",
@@ -12801,7 +13242,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شاهدیه، یزد"
+    "imageQuery": "شهر شاهدیه، یزد",
+    "wikipediaTitle": "شاهدیه"
   },
   {
     "id": "city-ir-city-0047",
@@ -12827,7 +13269,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بناب مرند، آذربایجان شرقی"
+    "imageQuery": "شهر بناب مرند، آذربایجان شرقی",
+    "wikipediaTitle": "بناب مرند"
   },
   {
     "id": "city-ir-city-0119",
@@ -12853,7 +13296,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حاجیلار، آذربایجان غربی"
+    "imageQuery": "شهر حاجیلار، آذربایجان غربی",
+    "wikipediaTitle": "حاجیلار"
   },
   {
     "id": "city-ir-city-0134",
@@ -12879,7 +13323,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خلخال، اردبیل"
+    "imageQuery": "شهر خلخال، اردبیل",
+    "wikipediaTitle": "خلخال"
   },
   {
     "id": "city-ir-city-0258",
@@ -12905,7 +13350,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر برزک، اصفهان"
+    "imageQuery": "شهر برزک، اصفهان",
+    "wikipediaTitle": "برزک"
   },
   {
     "id": "city-ir-city-0279",
@@ -12931,7 +13377,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر مشکین دشت، البرز"
+    "imageQuery": "شهر مشکین دشت، البرز",
+    "wikipediaTitle": "مشکین دشت"
   },
   {
     "id": "city-ir-city-0307",
@@ -12957,7 +13404,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دلگشا، ایلام"
+    "imageQuery": "شهر دلگشا، ایلام",
+    "wikipediaTitle": "دلگشا"
   },
   {
     "id": "city-ir-city-0354",
@@ -12983,7 +13431,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندرکنگان، بوشهر"
+    "imageQuery": "شهر بندرکنگان، بوشهر",
+    "wikipediaTitle": "بندرکنگان"
   },
   {
     "id": "city-ir-city-0379",
@@ -13009,7 +13458,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تجریش، تهران"
+    "imageQuery": "شهر تجریش، تهران",
+    "wikipediaTitle": "تجریش"
   },
   {
     "id": "city-ir-city-0422",
@@ -13035,7 +13485,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سامان، چهارمحال و بختیاری"
+    "imageQuery": "شهر سامان، چهارمحال و بختیاری",
+    "wikipediaTitle": "سامان"
   },
   {
     "id": "city-ir-city-0469",
@@ -13061,7 +13512,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دیهوک، خراسان جنوبی"
+    "imageQuery": "شهر دیهوک، خراسان جنوبی",
+    "wikipediaTitle": "دیهوک"
   },
   {
     "id": "city-ir-city-0499",
@@ -13087,7 +13539,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تربت حیدریه، خراسان رضوی"
+    "imageQuery": "شهر تربت حیدریه، خراسان رضوی",
+    "wikipediaTitle": "تربت حیدریه"
   },
   {
     "id": "city-ir-city-0582",
@@ -13113,7 +13566,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سنخواست، خراسان شمالی"
+    "imageQuery": "شهر سنخواست، خراسان شمالی",
+    "wikipediaTitle": "سنخواست"
   },
   {
     "id": "city-ir-city-0651",
@@ -13139,7 +13593,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بستان، خوزستان"
+    "imageQuery": "شهر بستان، خوزستان",
+    "wikipediaTitle": "بستان"
   },
   {
     "id": "city-ir-city-0724",
@@ -13165,7 +13620,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کلاته خیج، سمنان"
+    "imageQuery": "شهر کلاته خیج، سمنان",
+    "wikipediaTitle": "کلاته خیج"
   },
   {
     "id": "city-ir-city-0789",
@@ -13191,7 +13647,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جالق، سیستان و بلوچستان"
+    "imageQuery": "شهر جالق، سیستان و بلوچستان",
+    "wikipediaTitle": "جالق"
   },
   {
     "id": "city-ir-city-0798",
@@ -13217,7 +13674,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایج، فارس"
+    "imageQuery": "شهر ایج، فارس",
+    "wikipediaTitle": "ایج"
   },
   {
     "id": "city-ir-city-0917",
@@ -13243,7 +13701,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زیاران، قزوین"
+    "imageQuery": "شهر زیاران، قزوین",
+    "wikipediaTitle": "زیاران"
   },
   {
     "id": "city-ir-city-0960",
@@ -13269,7 +13728,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دهگلان، کردستان"
+    "imageQuery": "شهر دهگلان، کردستان",
+    "wikipediaTitle": "دهگلان"
   },
   {
     "id": "city-ir-city-1028",
@@ -13295,7 +13755,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پاریز، کرمان"
+    "imageQuery": "شهر پاریز، کرمان",
+    "wikipediaTitle": "پاریز"
   },
   {
     "id": "city-ir-city-1102",
@@ -13321,7 +13782,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرمست، کرمانشاه"
+    "imageQuery": "شهر سرمست، کرمانشاه",
+    "wikipediaTitle": "سرمست"
   },
   {
     "id": "city-ir-city-1107",
@@ -13347,7 +13809,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر قلعه ممبی، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر قلعه ممبی، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "قلعه ممبی"
   },
   {
     "id": "city-ir-city-1136",
@@ -13373,7 +13836,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سنگدوین، گلستان"
+    "imageQuery": "شهر سنگدوین، گلستان",
+    "wikipediaTitle": "سنگدوین"
   },
   {
     "id": "city-ir-city-1211",
@@ -13399,7 +13863,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چاف و چمخاله، گیلان"
+    "imageQuery": "شهر چاف و چمخاله، گیلان",
+    "wikipediaTitle": "چاف و چمخاله"
   },
   {
     "id": "city-ir-city-1245",
@@ -13425,7 +13890,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر درب گنبد، لرستان"
+    "imageQuery": "شهر درب گنبد، لرستان",
+    "wikipediaTitle": "درب گنبد"
   },
   {
     "id": "city-ir-city-1282",
@@ -13451,7 +13917,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پایین هولار، مازندران"
+    "imageQuery": "شهر پایین هولار، مازندران",
+    "wikipediaTitle": "پایین هولار"
   },
   {
     "id": "city-ir-city-1325",
@@ -13477,7 +13944,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رازقان، مرکزی"
+    "imageQuery": "شهر رازقان، مرکزی",
+    "wikipediaTitle": "رازقان"
   },
   {
     "id": "city-ir-city-1349",
@@ -13503,7 +13971,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جناح، هرمزگان"
+    "imageQuery": "شهر جناح، هرمزگان",
+    "wikipediaTitle": "جناح"
   },
   {
     "id": "city-ir-city-1408",
@@ -13529,7 +13998,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرکان، همدان"
+    "imageQuery": "شهر سرکان، همدان",
+    "wikipediaTitle": "سرکان"
   },
   {
     "id": "city-ir-city-1436",
@@ -13555,7 +14025,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر عقدا، یزد"
+    "imageQuery": "شهر عقدا، یزد",
+    "wikipediaTitle": "عقدا"
   },
   {
     "id": "city-ir-city-0059",
@@ -13581,7 +14052,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ترک، آذربایجان شرقی"
+    "imageQuery": "شهر ترک، آذربایجان شرقی",
+    "wikipediaTitle": "ترک"
   },
   {
     "id": "city-ir-city-0105",
@@ -13607,7 +14079,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خلیفان، آذربایجان غربی"
+    "imageQuery": "شهر خلیفان، آذربایجان غربی",
+    "wikipediaTitle": "خلیفان"
   },
   {
     "id": "city-ir-city-0137",
@@ -13633,7 +14106,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر رضی، اردبیل"
+    "imageQuery": "شهر رضی، اردبیل",
+    "wikipediaTitle": "رضی"
   },
   {
     "id": "city-ir-city-0211",
@@ -13659,7 +14133,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر برف انبار، اصفهان"
+    "imageQuery": "شهر برف انبار، اصفهان",
+    "wikipediaTitle": "برف انبار"
   },
   {
     "id": "city-ir-city-0273",
@@ -13685,7 +14160,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر مهستان، البرز"
+    "imageQuery": "شهر مهستان، البرز",
+    "wikipediaTitle": "مهستان"
   },
   {
     "id": "city-ir-city-0303",
@@ -13711,7 +14187,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دهلران، ایلام"
+    "imageQuery": "شهر دهلران، ایلام",
+    "wikipediaTitle": "دهلران"
   },
   {
     "id": "city-ir-city-0357",
@@ -13737,7 +14214,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندرگناوه، بوشهر"
+    "imageQuery": "شهر بندرگناوه، بوشهر",
+    "wikipediaTitle": "بندرگناوه"
   },
   {
     "id": "city-ir-city-0405",
@@ -13763,7 +14241,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جلیل اباد، تهران"
+    "imageQuery": "شهر جلیل اباد، تهران",
+    "wikipediaTitle": "جلیل اباد"
   },
   {
     "id": "city-ir-city-0410",
@@ -13789,7 +14268,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرخون، چهارمحال و بختیاری"
+    "imageQuery": "شهر سرخون، چهارمحال و بختیاری",
+    "wikipediaTitle": "سرخون"
   },
   {
     "id": "city-ir-city-0459",
@@ -13815,7 +14295,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زهان، خراسان جنوبی"
+    "imageQuery": "شهر زهان، خراسان جنوبی",
+    "wikipediaTitle": "زهان"
   },
   {
     "id": "city-ir-city-0501",
@@ -13841,7 +14322,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جغتای، خراسان رضوی"
+    "imageQuery": "شهر جغتای، خراسان رضوی",
+    "wikipediaTitle": "جغتای"
   },
   {
     "id": "city-ir-city-0583",
@@ -13867,7 +14349,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شوقان، خراسان شمالی"
+    "imageQuery": "شهر شوقان، خراسان شمالی",
+    "wikipediaTitle": "شوقان"
   },
   {
     "id": "city-ir-city-0627",
@@ -13893,7 +14376,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندرامام خمینی، خوزستان"
+    "imageQuery": "شهر بندرامام خمینی، خوزستان",
+    "wikipediaTitle": "بندرامام خمینی"
   },
   {
     "id": "city-ir-city-0702",
@@ -13919,7 +14403,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کرسف، زنجان"
+    "imageQuery": "شهر کرسف، زنجان",
+    "wikipediaTitle": "کرسف"
   },
   {
     "id": "city-ir-city-0757",
@@ -13945,7 +14430,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جزینک، سیستان و بلوچستان"
+    "imageQuery": "شهر جزینک، سیستان و بلوچستان",
+    "wikipediaTitle": "جزینک"
   },
   {
     "id": "city-ir-city-0793",
@@ -13971,7 +14457,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ایزدخواست، فارس"
+    "imageQuery": "شهر ایزدخواست، فارس",
+    "wikipediaTitle": "ایزدخواست"
   },
   {
     "id": "city-ir-city-0929",
@@ -13997,7 +14484,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سگزآباد، قزوین"
+    "imageQuery": "شهر سگزآباد، قزوین",
+    "wikipediaTitle": "سگزآباد"
   },
   {
     "id": "city-ir-city-0962",
@@ -14023,7 +14511,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دیواندره، کردستان"
+    "imageQuery": "شهر دیواندره، کردستان",
+    "wikipediaTitle": "دیواندره"
   },
   {
     "id": "city-ir-city-1038",
@@ -14049,7 +14538,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پاسفید، کرمان"
+    "imageQuery": "شهر پاسفید، کرمان",
+    "wikipediaTitle": "پاسفید"
   },
   {
     "id": "city-ir-city-1082",
@@ -14075,7 +14565,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سطر، کرمانشاه"
+    "imageQuery": "شهر سطر، کرمانشاه",
+    "wikipediaTitle": "سطر"
   },
   {
     "id": "city-ir-city-1109",
@@ -14101,7 +14592,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر گراب سفلی، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر گراب سفلی، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "گراب سفلی"
   },
   {
     "id": "city-ir-city-1130",
@@ -14127,7 +14619,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سیجوال، گلستان"
+    "imageQuery": "شهر سیجوال، گلستان",
+    "wikipediaTitle": "سیجوال"
   },
   {
     "id": "city-ir-city-1201",
@@ -14153,7 +14646,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چوبر، گیلان"
+    "imageQuery": "شهر چوبر، گیلان",
+    "wikipediaTitle": "چوبر"
   },
   {
     "id": "city-ir-city-1234",
@@ -14179,7 +14673,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دورود، لرستان"
+    "imageQuery": "شهر دورود، لرستان",
+    "wikipediaTitle": "دورود"
   },
   {
     "id": "city-ir-city-1285",
@@ -14205,7 +14700,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پل سفید، مازندران"
+    "imageQuery": "شهر پل سفید، مازندران",
+    "wikipediaTitle": "پل سفید"
   },
   {
     "id": "city-ir-city-1326",
@@ -14231,7 +14727,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زاویه، مرکزی"
+    "imageQuery": "شهر زاویه، مرکزی",
+    "wikipediaTitle": "زاویه"
   },
   {
     "id": "city-ir-city-1363",
@@ -14257,7 +14754,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چارک، هرمزگان"
+    "imageQuery": "شهر چارک، هرمزگان",
+    "wikipediaTitle": "چارک"
   },
   {
     "id": "city-ir-city-1409",
@@ -14283,7 +14781,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شاهنجرین، همدان"
+    "imageQuery": "شهر شاهنجرین، همدان",
+    "wikipediaTitle": "شاهنجرین"
   },
   {
     "id": "city-ir-city-1441",
@@ -14309,7 +14808,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر مجومرد، یزد"
+    "imageQuery": "شهر مجومرد، یزد",
+    "wikipediaTitle": "مجومرد"
   },
   {
     "id": "city-ir-city-0055",
@@ -14335,7 +14835,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ترکمانچای، آذربایجان شرقی"
+    "imageQuery": "شهر ترکمانچای، آذربایجان شرقی",
+    "wikipediaTitle": "ترکمانچای"
   },
   {
     "id": "city-ir-city-0090",
@@ -14361,7 +14862,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خوی، آذربایجان غربی"
+    "imageQuery": "شهر خوی، آذربایجان غربی",
+    "wikipediaTitle": "خوی"
   },
   {
     "id": "city-ir-city-0156",
@@ -14387,7 +14889,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زهرا، اردبیل"
+    "imageQuery": "شهر زهرا، اردبیل",
+    "wikipediaTitle": "زهرا"
   },
   {
     "id": "city-ir-city-0217",
@@ -14413,7 +14916,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بوستان زر، اصفهان"
+    "imageQuery": "شهر بوستان زر، اصفهان",
+    "wikipediaTitle": "بوستان زر"
   },
   {
     "id": "city-ir-city-0281",
@@ -14439,7 +14943,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر نظرآباد، البرز"
+    "imageQuery": "شهر نظرآباد، البرز",
+    "wikipediaTitle": "نظرآباد"
   },
   {
     "id": "city-ir-city-0294",
@@ -14465,7 +14970,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زرنه، ایلام"
+    "imageQuery": "شهر زرنه، ایلام",
+    "wikipediaTitle": "زرنه"
   },
   {
     "id": "city-ir-city-0355",
@@ -14491,7 +14997,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بنک، بوشهر"
+    "imageQuery": "شهر بنک، بوشهر",
+    "wikipediaTitle": "بنک"
   },
   {
     "id": "city-ir-city-0396",
@@ -14517,7 +15024,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جوادآباد، تهران"
+    "imageQuery": "شهر جوادآباد، تهران",
+    "wikipediaTitle": "جوادآباد"
   },
   {
     "id": "city-ir-city-0440",
@@ -14543,7 +15051,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سردشت، چهارمحال و بختیاری"
+    "imageQuery": "شهر سردشت، چهارمحال و بختیاری",
+    "wikipediaTitle": "سردشت"
   },
   {
     "id": "city-ir-city-0463",
@@ -14569,7 +15078,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سرایان، خراسان جنوبی"
+    "imageQuery": "شهر سرایان، خراسان جنوبی",
+    "wikipediaTitle": "سرایان"
   },
   {
     "id": "city-ir-city-0536",
@@ -14595,7 +15105,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جنت آباد، خراسان رضوی"
+    "imageQuery": "شهر جنت آباد، خراسان رضوی",
+    "wikipediaTitle": "جنت آباد"
   },
   {
     "id": "city-ir-city-0595",
@@ -14621,7 +15132,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شیروان، خراسان شمالی"
+    "imageQuery": "شهر شیروان، خراسان شمالی",
+    "wikipediaTitle": "شیروان"
   },
   {
     "id": "city-ir-city-0628",
@@ -14647,7 +15159,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بندرماهشهر، خوزستان"
+    "imageQuery": "شهر بندرماهشهر، خوزستان",
+    "wikipediaTitle": "بندرماهشهر"
   },
   {
     "id": "city-ir-city-0696",
@@ -14673,7 +15186,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر گرماب، زنجان"
+    "imageQuery": "شهر گرماب، زنجان",
+    "wikipediaTitle": "گرماب"
   },
   {
     "id": "city-ir-city-0715",
@@ -14699,7 +15213,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر کهن آباد، سمنان"
+    "imageQuery": "شهر کهن آباد، سمنان",
+    "wikipediaTitle": "کهن آباد"
   },
   {
     "id": "city-ir-city-0823",
@@ -14725,7 +15240,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر باب انار، فارس"
+    "imageQuery": "شهر باب انار، فارس",
+    "wikipediaTitle": "باب انار"
   },
   {
     "id": "city-ir-city-0938",
@@ -14751,7 +15267,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سیردان، قزوین"
+    "imageQuery": "شهر سیردان، قزوین",
+    "wikipediaTitle": "سیردان"
   },
   {
     "id": "city-ir-city-0963",
@@ -14777,7 +15294,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زرینه، کردستان"
+    "imageQuery": "شهر زرینه، کردستان",
+    "wikipediaTitle": "زرینه"
   },
   {
     "id": "city-ir-city-1000",
@@ -14803,7 +15321,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جبالبارز، کرمان"
+    "imageQuery": "شهر جبالبارز، کرمان",
+    "wikipediaTitle": "جبالبارز"
   },
   {
     "id": "city-ir-city-1081",
@@ -14829,7 +15348,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سنقر، کرمانشاه"
+    "imageQuery": "شهر سنقر، کرمانشاه",
+    "wikipediaTitle": "سنقر"
   },
   {
     "id": "city-ir-city-1114",
@@ -14855,7 +15375,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر لنده، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر لنده، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "لنده"
   },
   {
     "id": "city-ir-city-1156",
@@ -14881,7 +15402,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سیمین شهر، گلستان"
+    "imageQuery": "شهر سیمین شهر، گلستان",
+    "wikipediaTitle": "سیمین شهر"
   },
   {
     "id": "city-ir-city-1168",
@@ -14907,7 +15429,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چوکام، گیلان"
+    "imageQuery": "شهر چوکام، گیلان",
+    "wikipediaTitle": "چوکام"
   },
   {
     "id": "city-ir-city-1227",
@@ -14933,7 +15456,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زاغه، لرستان"
+    "imageQuery": "شهر زاغه، لرستان",
+    "wikipediaTitle": "زاغه"
   },
   {
     "id": "city-ir-city-1305",
@@ -14959,7 +15483,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر پول، مازندران"
+    "imageQuery": "شهر پول، مازندران",
+    "wikipediaTitle": "پول"
   },
   {
     "id": "city-ir-city-1314",
@@ -14985,7 +15510,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ساروق، مرکزی"
+    "imageQuery": "شهر ساروق، مرکزی",
+    "wikipediaTitle": "ساروق"
   },
   {
     "id": "city-ir-city-1372",
@@ -15011,7 +15537,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حاجی آباد، هرمزگان"
+    "imageQuery": "شهر حاجی آباد، هرمزگان",
+    "wikipediaTitle": "حاجی آباد"
   },
   {
     "id": "city-ir-city-1430",
@@ -15037,7 +15564,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شیرین سو، همدان"
+    "imageQuery": "شهر شیرین سو، همدان",
+    "wikipediaTitle": "شیرین سو"
   },
   {
     "id": "city-ir-city-1449",
@@ -15063,7 +15591,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر مروست، یزد"
+    "imageQuery": "شهر مروست، یزد",
+    "wikipediaTitle": "مروست"
   },
   {
     "id": "city-ir-city-0030",
@@ -15089,7 +15618,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تسوج، آذربایجان شرقی"
+    "imageQuery": "شهر تسوج، آذربایجان شرقی",
+    "wikipediaTitle": "تسوج"
   },
   {
     "id": "city-ir-city-0091",
@@ -15115,7 +15645,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر دیزج دیز، آذربایجان غربی"
+    "imageQuery": "شهر دیزج دیز، آذربایجان غربی",
+    "wikipediaTitle": "دیزج دیز"
   },
   {
     "id": "city-ir-city-0128",
@@ -15141,7 +15672,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر زیوه، اردبیل"
+    "imageQuery": "شهر زیوه، اردبیل",
+    "wikipediaTitle": "زیوه"
   },
   {
     "id": "city-ir-city-0176",
@@ -15167,7 +15699,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بویین و میاندشت، اصفهان"
+    "imageQuery": "شهر بویین و میاندشت، اصفهان",
+    "wikipediaTitle": "بویین و میاندشت"
   },
   {
     "id": "city-ir-city-0274",
@@ -15193,7 +15726,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر هشتگرد، البرز"
+    "imageQuery": "شهر هشتگرد، البرز",
+    "wikipediaTitle": "هشتگرد"
   },
   {
     "id": "city-ir-city-0289",
@@ -15219,7 +15753,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سراب باغ، ایلام"
+    "imageQuery": "شهر سراب باغ، ایلام",
+    "wikipediaTitle": "سراب باغ"
   },
   {
     "id": "city-ir-city-0330",
@@ -15245,7 +15780,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بوشکان، بوشهر"
+    "imageQuery": "شهر بوشکان، بوشهر",
+    "wikipediaTitle": "بوشکان"
   },
   {
     "id": "city-ir-city-0360",
@@ -15271,7 +15807,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چهاردانگه، تهران"
+    "imageQuery": "شهر چهاردانگه، تهران",
+    "wikipediaTitle": "چهاردانگه"
   },
   {
     "id": "city-ir-city-0413",
@@ -15297,7 +15834,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سفیددشت، چهارمحال و بختیاری"
+    "imageQuery": "شهر سفیددشت، چهارمحال و بختیاری",
+    "wikipediaTitle": "سفیددشت"
   },
   {
     "id": "city-ir-city-0466",
@@ -15323,7 +15861,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سربیشه، خراسان جنوبی"
+    "imageQuery": "شهر سربیشه، خراسان جنوبی",
+    "wikipediaTitle": "سربیشه"
   },
   {
     "id": "city-ir-city-0522",
@@ -15349,7 +15888,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جنگل، خراسان رضوی"
+    "imageQuery": "شهر جنگل، خراسان رضوی",
+    "wikipediaTitle": "جنگل"
   },
   {
     "id": "city-ir-city-0578",
@@ -15375,7 +15915,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر صفی آباد، خراسان شمالی"
+    "imageQuery": "شهر صفی آباد، خراسان شمالی",
+    "wikipediaTitle": "صفی آباد"
   },
   {
     "id": "city-ir-city-0632",
@@ -15401,7 +15942,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر بهبهان، خوزستان"
+    "imageQuery": "شهر بهبهان، خوزستان",
+    "wikipediaTitle": "بهبهان"
   },
   {
     "id": "city-ir-city-0707",
@@ -15427,7 +15969,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر گوزلدره، زنجان"
+    "imageQuery": "شهر گوزلدره، زنجان",
+    "wikipediaTitle": "گوزلدره"
   },
   {
     "id": "city-ir-city-0734",
@@ -15453,7 +15996,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر گرمسار، سمنان"
+    "imageQuery": "شهر گرمسار، سمنان",
+    "wikipediaTitle": "گرمسار"
   },
   {
     "id": "city-ir-city-0779",
@@ -15479,7 +16023,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر چانف، سیستان و بلوچستان"
+    "imageQuery": "شهر چانف، سیستان و بلوچستان",
+    "wikipediaTitle": "چانف"
   },
   {
     "id": "city-ir-city-0927",
@@ -15505,7 +16050,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر شال، قزوین"
+    "imageQuery": "شهر شال، قزوین",
+    "wikipediaTitle": "شال"
   },
   {
     "id": "city-ir-city-0965",
@@ -15531,7 +16077,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سروآباد، کردستان"
+    "imageQuery": "شهر سروآباد، کردستان",
+    "wikipediaTitle": "سروآباد"
   },
   {
     "id": "city-ir-city-1012",
@@ -15557,7 +16104,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر جوادیه الهیه، کرمان"
+    "imageQuery": "شهر جوادیه الهیه، کرمان",
+    "wikipediaTitle": "جوادیه الهیه"
   },
   {
     "id": "city-ir-city-1085",
@@ -15583,7 +16131,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سومار، کرمانشاه"
+    "imageQuery": "شهر سومار، کرمانشاه",
+    "wikipediaTitle": "سومار"
   },
   {
     "id": "city-ir-city-1106",
@@ -15609,7 +16158,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر لیکک، کهگیلویه و بویراحمد"
+    "imageQuery": "شهر لیکک، کهگیلویه و بویراحمد",
+    "wikipediaTitle": "لیکک"
   },
   {
     "id": "city-ir-city-1148",
@@ -15635,7 +16185,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر صادق آباد، گلستان"
+    "imageQuery": "شهر صادق آباد، گلستان",
+    "wikipediaTitle": "صادق آباد"
   },
   {
     "id": "city-ir-city-1200",
@@ -15661,7 +16212,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر حویق، گیلان"
+    "imageQuery": "شهر حویق، گیلان",
+    "wikipediaTitle": "حویق"
   },
   {
     "id": "city-ir-city-1229",
@@ -15687,7 +16239,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر سپیددشت، لرستان"
+    "imageQuery": "شهر سپیددشت، لرستان",
+    "wikipediaTitle": "سپیددشت"
   },
   {
     "id": "city-ir-city-1269",
@@ -15713,7 +16266,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تنکابن، مازندران"
+    "imageQuery": "شهر تنکابن، مازندران",
+    "wikipediaTitle": "تنکابن"
   },
   {
     "id": "city-ir-city-1331",
@@ -15739,7 +16293,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ساوه، مرکزی"
+    "imageQuery": "شهر ساوه، مرکزی",
+    "wikipediaTitle": "ساوه"
   },
   {
     "id": "city-ir-city-1374",
@@ -15765,7 +16320,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر خمیر، هرمزگان"
+    "imageQuery": "شهر خمیر، هرمزگان",
+    "wikipediaTitle": "خمیر"
   },
   {
     "id": "city-ir-city-1402",
@@ -15791,7 +16347,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر صالح آباد، همدان"
+    "imageQuery": "شهر صالح آباد، همدان",
+    "wikipediaTitle": "صالح آباد"
   },
   {
     "id": "city-ir-city-1433",
@@ -15817,7 +16374,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر مهردشت، یزد"
+    "imageQuery": "شهر مهردشت، یزد",
+    "wikipediaTitle": "مهردشت"
   },
   {
     "id": "city-ir-city-0009",
@@ -15843,7 +16401,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر تیکمه داش، آذربایجان شرقی"
+    "imageQuery": "شهر تیکمه داش، آذربایجان شرقی",
+    "wikipediaTitle": "تیکمه داش"
   },
   {
     "id": "city-ir-city-0092",
@@ -15869,7 +16428,8 @@
         "url": "https://github.com/ildrm/iranian-cities-with-symbolic-elements"
       }
     ],
-    "imageQuery": "شهر ربط، آذربایجان غربی"
+    "imageQuery": "شهر ربط، آذربایجان غربی",
+    "wikipediaTitle": "ربط"
   },
   {
     "id": "tehran-masoudieh-mansion",
