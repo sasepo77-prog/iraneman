@@ -27,33 +27,6 @@
     "fact": "بازار تاریخی تبریز و مجموعه صومعه‌های ارمنی ایران، از جمله صومعه سنت استپانوس و کلیسای چوپان، در فهرست میراث جهانی یونسکو ثبت شده‌اند؛ کندوان نیز در سال ۲۰۲۳ در برنامه روستاهای برتر گردشگری سازمان جهانی گردشگری انتخاب شد.",
     "notablePeople": [
       {
-    "id": "east-azarbaijan",
-    "name": "آذربایجان شرقی",
-    "capital": "تبریز",
-    "region": "شمال‌غرب",
-    "intro": "آذربایجان شرقی سرزمین بازارهای تاریخی، معماری سلجوقی و صفوی، میراث ارمنی، روستاهای صخره‌ای، موسیقی عاشیقی و چشم‌اندازهای کوهستانی سهند و ارسباران است.",
-    "attractions": [
-      "بازار تاریخی تبریز",
-      "روستای صخره‌ای کندوان",
-      "ارگ علیشاه",
-      "مسجد کبود تبریز",
-      "خانه مشروطه تبریز",
-      "مقبرةالشعرا",
-      "رصدخانه مراغه",
-      "گنبد سرخ مراغه",
-      "قلعه بابک",
-      "قلعه ضحاک",
-      "کلیسای سنت استپانوس",
-      "کلیسای چوپان"
-    ],
-    "nature": [
-      "کوهستان سهند",
-      "جنگل‌های ارسباران",
-      "آبشار آسیاب خرابه"
-    ],
-    "fact": "بازار تاریخی تبریز و مجموعه صومعه‌های ارمنی ایران، از جمله صومعه سنت استپانوس و کلیسای چوپان، در فهرست میراث جهانی یونسکو ثبت شده‌اند؛ کندوان نیز در سال ۲۰۲۳ در برنامه روستاهای برتر گردشگری سازمان جهانی گردشگری انتخاب شد.",
-    "notablePeople": [
-      {
         "name": "پروین اعتصامی",
         "field": "شاعر",
         "basis": "زادۀ تبریز؛ ۱۶ مارس ۱۹۰۷.",
@@ -229,161 +202,6 @@
       "آبشار آسیاب خرابه": "https://en.wikipedia.org/wiki/Asiyab_Kharabeh"
     }
   },
-      {
-        "name": "ستارخان",
-        "field": "رهبر جنبش مشروطه",
-        "basis": "زادۀ سردارکندی در منطقه قره‌داغ آذربایجان؛ مقاله ویکی‌پدیا محل تولد را سردارکندی ثبت می‌کند و از پیوند تاریخی او با تبریز یاد می‌کند.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Sattar_Khan",
-        "wikipediaTitle": "Sattar Khan"
-      },
-      {
-        "name": "باقرخان",
-        "field": "از رهبران جنبش مشروطه",
-        "basis": "از چهره‌های برخاسته از تبریز و از رهبران مقاومت مشروطه‌خواهان تبریز.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Bagher_Khan",
-        "wikipediaTitle": "Baqir Khan"
-      },
-      {
-        "name": "محمدحسین شهریار",
-        "field": "شاعر",
-        "basis": "زادۀ تبریز؛ شاعر فارسی‌سرا و ترکی‌سرای معاصر.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Mohammad-Hossein_Shahriar",
-        "wikipediaTitle": "Mohammad-Hossein Shahriar"
-      },
-      {
-        "name": "صمد بهرنگی",
-        "field": "نویسنده و پژوهشگر فرهنگ عامه",
-        "basis": "زادۀ محله چرنداب تبریز؛ نویسنده، مترجم و گردآورندۀ قصه‌های آذربایجان.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Samad_Behrangi",
-        "wikipediaTitle": "Samad Behrangi"
-      },
-      {
-        "name": "احمد کسروی",
-        "field": "تاریخ‌نگار، زبان‌شناس و نویسنده",
-        "basis": "زادۀ حکم‌آوار در حومۀ تبریز.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Ahmad_Kasravi",
-        "wikipediaTitle": "Ahmad Kasravi"
-      },
-      {
-        "name": "حسن رشدیه",
-        "field": "پیشگام آموزش نوین",
-        "basis": "زادۀ تبریز؛ از بنیان‌گذاران مدارس نوین در ایران.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Hassan_Roshdieh",
-        "wikipediaTitle": "Haji-Mirza Hassan Roshdieh"
-      },
-      {
-        "name": "غلامحسین ساعدی",
-        "field": "نویسنده و نمایشنامه‌نویس",
-        "basis": "زادۀ تبریز؛ نویسندۀ داستان و نمایشنامه.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Gholam-Hossein_Sa'edi",
-        "wikipediaTitle": "Gholam-Hossein Sa'edi"
-      },
-      {
-        "name": "ایرج میرزا",
-        "field": "شاعر",
-        "basis": "زادۀ تبریز؛ از شاعران برجستۀ دورۀ مشروطه.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Iraj_Mirza",
-        "wikipediaTitle": "Iraj Mirza"
-      },
-      {
-        "name": "قطران تبریزی",
-        "field": "شاعر فارسی‌سرای سده پنجم هجری",
-        "basis": "زادۀ شادآباد در نزدیکی تبریز؛ از شاعران برجستۀ فارسی‌گوی آذربایجان در سدۀ پنجم هجری.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Qatran Tabrizi",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Qatran_Tabrizi"
-      },
-      {
-        "name": "ابراهیم حکیمی",
-        "field": "پزشک و سیاستمدار؛ چند دوره نخست‌وزیر ایران",
-        "basis": "زادۀ تبریز در سال ۱۸۶۹؛ پزشک تحصیل‌کرده و از رجال سیاسی دورۀ قاجار و پهلوی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Ebrahim Hakimi",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Ebrahim_Hakimi"
-      },
-      {
-        "name": "محمود جم",
-        "field": "سیاستمدار و نخست‌وزیر ایران",
-        "basis": "زادۀ تبریز در حدود سال ۱۸۸۰؛ نخست‌وزیر ایران در سال‌های ۱۹۳۵ تا ۱۹۳۹.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Mahmoud Djam",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Mahmoud_Djam"
-      },
-      {
-        "name": "علی سهیلی",
-        "field": "دیپلمات و نخست‌وزیر ایران",
-        "basis": "زادۀ تبریز در سال ۱۸۹۵؛ دیپلمات و دو دوره نخست‌وزیر ایران در دهۀ ۱۳۲۰ خورشیدی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Ali Soheili",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Ali_Soheili"
-      },
-      {
-        "name": "محمدتقی پسیان",
-        "field": "نظامی و خلبان؛ فرماندۀ ژاندارمری خراسان",
-        "basis": "زادۀ تبریز در سال ۱۸۹۲؛ افسر ژاندارمری و از چهره‌های سیاسی و نظامی دورۀ قاجار.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Mohammad Taqi Pessian",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Mohammad_Taqi_Pessian"
-      },
-      {
-        "name": "داریوش شایگان",
-        "field": "فیلسوف و نظریه‌پرداز فرهنگ",
-        "basis": "زادۀ تبریز در سال ۱۹۳۵؛ فیلسوف و پژوهشگر فرهنگ و ادیان تطبیقی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Dariush Shayegan",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Dariush_Shayegan"
-      },
-      {
-        "name": "وارتان گریگوریان",
-        "field": "تاریخ‌نگار و مدیر دانشگاهی",
-        "basis": "زادۀ تبریز در سال ۱۹۳۴؛ رئیس پیشین دانشگاه براون و بنیاد کارنگی نیویورک.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Vartan Gregorian",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Vartan_Gregorian"
-      },
-      {
-        "name": "عظیم قیچی‌ساز",
-        "field": "کوهنورد",
-        "basis": "زادۀ تبریز در سال ۱۹۸۱؛ نخستین ایرانی صعودکنندۀ هر چهارده قلۀ هشت‌هزارمتری بدون اکسیژن کمکی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Azim Gheychisaz",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Azim_Gheychisaz"
-      },
-      {
-        "name": "کریم باقری",
-        "field": "بازیکن و مربی فوتبال",
-        "basis": "زادۀ تبریز در ۲۰ فوریۀ ۱۹۷۴؛ بازیکن پیشین تیم ملی فوتبال ایران و مربی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "wikipediaTitle": "Karim Bagheri",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Karim_Bagheri"
-      }
-    ],
-    "wikipediaTitles": {
-      "بازار تاریخی تبریز": "بازار تاریخی تبریز",
-      "روستای صخره‌ای کندوان": "کندوان",
-      "ارگ علیشاه": "ارگ علیشاه",
-      "مسجد کبود تبریز": "Blue Mosque, Tabriz",
-      "خانه مشروطه تبریز": "Constitution House of Tabriz",
-      "مقبرةالشعرا": "Mausoleum of Poets",
-      "رصدخانه مراغه": "Maragheh observatory",
-      "گنبد سرخ مراغه": "Gonbad-e Sorkh, Maragheh",
-      "قلعه بابک": "Babak Fort",
-      "قلعه ضحاک": "Zahhak Castle",
-      "کلیسای سنت استپانوس": "Saint Stepanos Monastery",
-      "کلیسای چوپان": "Chapel of Chupan",
-      "کوهستان سهند": "Sahand",
-      "جنگل‌های ارسباران": "Arasbaran",
-      "آبشار آسیاب خرابه": "Asiyab Kharabeh"
-    }
-  },
   {
     "id": "west-azarbaijan",
     "name": "آذربایجان غربی",
@@ -499,26 +317,6 @@
     "name": "اردبیل",
     "capital": "اردبیل",
     "region": "شمال‌غرب",
-    "intro": "اردبیل، خاستگاه دولت صفوی و سرزمین میراث معماری سلجوقی و صفوی، محوطه‌های باستانی، کوهستان سبلان، دریاچه‌های کوهستانی و چشمه‌های آب گرم است.",
-    "attractions": [
-      "دریاچه شورابیل",
-      "بازار تاریخی اردبیل",
-      "مسجد جامع اردبیل",
-      "آرامگاه شیخ امین‌الدین جبرائیل",
-      "آرامگاه شیخ حیدر"
-    ],
-    "nature": [
-      "کوه سبلان",
-      "جنگل فندقلو",
-      "دریاچه نئور"
-    ],
-    "fact": "اردبیل خاستگاه دودمان صفوی است؛ بازار تاریخی شهر یادگار دوره صفوی، مسجد جامع از آثار دوره سلجوقی و آرامگاه شیخ امین‌الدین جبرائیل از بناهای شاخص معماری تاریخی استان‌اند.",
-    "notablePeople": [
-      {
-    "id": "ardabil",
-    "name": "اردبیل",
-    "capital": "اردبیل",
-    "region": "شمال‌غرب",
     "intro": "اردبیل، خاستگاه تاریخی دودمان صفوی و سرزمین بازارهای کهن، مسجد جامع سلجوقی و آرامگاه‌های تاریخی؛ در کنار سبلان آتشفشانی، دریاچه‌های کوهستانی و چشم‌اندازهای طبیعی شمال‌غرب ایران است.",
     "attractions": [
       "بازار تاریخی اردبیل",
@@ -607,66 +405,6 @@
       "کوه سبلان": "https://en.wikipedia.org/wiki/Sabalan",
       "دریاچه نئور": "https://en.wikipedia.org/wiki/Neor_Lake",
       "دریاچه شورابیل": "https://en.wikipedia.org/wiki/Shorabil_Lake"
-    }
-  },
-      {
-        "name": "شاه اسماعیل یکم",
-        "field": "پادشاه و بنیان‌گذار دولت صفوی",
-        "basis": "زادۀ اردبیل؛ بنیان‌گذار دولت صفوی و نخستین پادشاه این دودمان.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Ismail_I",
-        "wikipediaTitle": "Ismail I"
-      },
-      {
-        "name": "بابک خرمدین",
-        "field": "رهبر جنبش خرمدینان",
-        "basis": "زادۀ بلال‌آباد در ناحیه میمدِ آذربایجان تاریخی، در محدوده اردبیل امروزی؛ رهبر جنبش خرمدینان در سده سوم هجری.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Babak_Khorramdin",
-        "wikipediaTitle": "Babak Khorramdin"
-      },
-      {
-        "name": "علی دایی",
-        "field": "بازیکن و مربی فوتبال",
-        "basis": "زادۀ شهر اردبیل؛ بازیکن پیشین تیم ملی فوتبال ایران و از گلزنان برجسته تاریخ فوتبال ملی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Ali_Daei",
-        "wikipediaTitle": "Ali Daei"
-      },
-      {
-        "name": "کریم انصاری‌فرد",
-        "field": "بازیکن فوتبال",
-        "basis": "زادۀ اردبیل؛ بازیکن پیشین تیم ملی فوتبال ایران.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Karim_Ansarifard",
-        "wikipediaTitle": "Karim Ansarifard"
-      },
-      {
-        "name": "حسین رضازاده",
-        "field": "وزنه‌بردار و قهرمان المپیک",
-        "basis": "زادۀ اردبیل؛ قهرمان وزنه‌برداری و دارنده دو مدال طلای المپیک.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Hossein_Rezazadeh",
-        "wikipediaTitle": "Hossein Rezazadeh"
-      },
-      {
-        "name": "عبدالکریم موسوی اردبیلی",
-        "field": "فقیه و مرجع تقلید",
-        "basis": "زادۀ اردبیل؛ فقیه و از مسئولان ارشد قضایی جمهوری اسلامی ایران در دهه ۱۳۶۰.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Abdul-Karim_Mousavi_Ardebili",
-        "wikipediaTitle": "Abdul-Karim Mousavi Ardebili"
-      }
-    ],
-    "wikipediaTitles": {
-      "دریاچه شورابیل": "دریاچه شورابیل",
-      "بازار تاریخی اردبیل": "Ardabil Bazaar",
-      "مسجد جامع اردبیل": "Jome Mosque",
-      "آرامگاه شیخ امین‌الدین جبرائیل": "Tomb of Shaykh Aminuddin Gabriel",
-      "آرامگاه شیخ حیدر": "Tomb of Shaykh Haydar",
-      "کوه سبلان": "سبلان",
-      "جنگل فندقلو": "جنگل فندقلو",
-      "دریاچه نئور": "Neor Lake"
     }
   },
   {
@@ -1106,23 +844,6 @@
     "name": "زنجان",
     "capital": "زنجان",
     "region": "شمال‌غرب",
-    "intro": "استانی با صنایع‌دستی فلزی، غارهای شگفت‌انگیز و میراث تاریخی ارزشمند.",
-    "attractions": [
-      "گنبد سلطانیه",
-      "بازار تاریخی زنجان",
-      "موزه مردان نمکی"
-    ],
-    "nature": [
-      "غار کتله‌خور",
-      "منطقه حفاظت‌شده انگوران"
-    ],
-    "fact": "گنبد سلطانیه یکی از بزرگ‌ترین گنبدهای آجری جهان و میراث جهانی یونسکو است.",
-    "notablePeople": [
-      {
-    "id": "zanjan",
-    "name": "زنجان",
-    "capital": "زنجان",
-    "region": "شمال‌غرب",
     "intro": "زنجان، سرزمین معماری ایلخانی و قاجاری، میراث معدن و مردان نمکی چهرآباد، هنر فلزکاری و چشم‌اندازهای رودخانه قزل‌اوزن است؛ گنبد سلطانیه، رخت‌شوی‌خانه تاریخی و مسجد جامع از شاخص‌ترین یادگارهای فرهنگی آن‌اند.",
     "attractions": [
       "گنبد سلطانیه",
@@ -1245,50 +966,6 @@
       "مسجد جامع زنجان": "https://en.wikipedia.org/wiki/Jameh_Mosque_of_Zanjan",
       "مردان نمکی چهرآباد": "https://en.wikipedia.org/wiki/Saltmen",
       "رودخانه قزل‌اوزن": "https://en.wikipedia.org/wiki/Ghezel_Ozan"
-    }
-  },
-      {
-        "name": "میرزا ابوطالب زنجانی",
-        "field": "فقیه و عالم دینی",
-        "basis": "زادۀ زنجان؛ فقیه و دانشمند شیعی دورۀ قاجار که در مباحث دینی و اجتماعی زمان خود اثرگذار بود.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Mirza_Abutaleb_Zanjani"
-      },
-      {
-        "name": "عبادالله محمودیان",
-        "field": "ریاضی‌دان",
-        "basis": "ریاضی‌دان ایرانی و استاد دانشگاه؛ از چهره‌های علمی برخاسته از زنجان.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Ebadollah_S._Mahmoodian"
-      },
-      {
-        "name": "حسین منزوی",
-        "field": "شاعر",
-        "basis": "زادۀ زنجان؛ از چهره‌های برجستۀ غزل معاصر فارسی.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Hossein_Monzavi"
-      },
-      {
-        "name": "نرگس محمدی",
-        "field": "فعال حقوق بشر",
-        "basis": "زادۀ زنجان؛ فعال حقوق بشر و برنده جایزۀ صلح نوبل.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Narges_Mohammadi"
-      },
-      {
-        "name": "مجید شهریاری",
-        "field": "دانشمند هسته‌ای",
-        "basis": "زادۀ زنجان؛ استاد و پژوهشگر مهندسی هسته‌ای دانشگاه شهید بهشتی.",
-        "source": "ویکی‌پدیای فارسی یا انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Majid_Shahriari"
-      }
-    ],
-    "wikipediaTitles": {
-      "منطقه حفاظت‌شده انگوران": "پناهگاه حیات وحش و منطقه حفاظت‌شده انگوران",
-      "گنبد سلطانیه": "گنبد سلطانیه",
-      "بازار تاریخی زنجان": "بازار زنجان",
-      "موزه مردان نمکی": "مردان نمکی",
-      "غار کتله‌خور": "غار کتله‌خور"
     }
   },
   {
@@ -1541,26 +1218,6 @@
     "name": "کردستان",
     "capital": "سنندج",
     "region": "غرب",
-    "intro": "کردستان، سرزمین امارت اردلان، معماری پلکانی اورامان و پالنگان، غارها و دژهای باستانی زاگرس و میراث زنده موسیقی و هنر کردی است.",
-    "attractions": [
-      "روستای پالنگان",
-      "عمارت خسروآباد",
-      "غار کرفتو",
-      "قلعه زیویه",
-      "قلعه قمچقای",
-      "مسجد دارالاحسان"
-    ],
-    "nature": [
-      "دریاچه زریوار",
-      "کوه آبیدر"
-    ],
-    "fact": "چشم‌انداز فرهنگی هورامان/اورامانات در سال ۲۰۲۱ در فهرست میراث جهانی یونسکو ثبت شد؛ بخش مرکزی-شرقی این منظر فرهنگی در استان کردستان قرار دارد. سنندج نیز در سال ۲۰۱۹ به‌عنوان شهر خلاق موسیقی یونسکو معرفی شد.",
-    "notablePeople": [
-      {
-    "id": "kurdistan",
-    "name": "کردستان",
-    "capital": "سنندج",
-    "region": "غرب",
     "intro": "کردستان، سرزمین امارت اردلان، منظر فرهنگی هورامان و روستاهای پلکانی زاگرس؛ با دژها و محوطه‌های باستانی، غارهای تاریخی، دریاچه زریوار و میراث زنده موسیقی و هنر کردی است.",
     "attractions": [
       "منظر فرهنگی هورامان/اورامانات",
@@ -1655,66 +1312,6 @@
       "مسجد دارالاحسان": "https://en.wikipedia.org/wiki/Dar_ul-Ihsan_Mosque",
       "دریاچه زریوار": "https://en.wikipedia.org/wiki/Zarivar_Lake",
       "کوه آبیدر": "https://en.wikipedia.org/wiki/Abidar"
-    }
-  },
-      {
-        "name": "ناصر رزازی",
-        "field": "خواننده، شاعر و نویسندۀ موسیقی کردی",
-        "basis": "زادۀ سنندج در سال ۱۹۵۵؛ از چهره‌های شناخته‌شدۀ موسیقی فولکلور کردی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Nasser_Razazi",
-        "wikipediaTitle": "Nasser Razazi"
-      },
-      {
-        "name": "مظهر خالقی",
-        "field": "خواننده و موسیقی‌دان",
-        "basis": "زادۀ سنندج در ۹ سپتامبر ۱۹۳۸؛ از خوانندگان برجستۀ موسیقی کلاسیک و فولکلور کردی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Mazhar_Khaleqi",
-        "wikipediaTitle": "Mazhar Khaleqi"
-      },
-      {
-        "name": "عباس کمندی",
-        "field": "خواننده، ترانه‌سرا، شاعر و نویسنده",
-        "basis": "زادۀ سنندج در ۵ مه ۱۹۵۲؛ هنرمند چندرشته‌ای و از چهره‌های موسیقی کردی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Abbas_Kamandi",
-        "wikipediaTitle": "Abbas Kamandi"
-      },
-      {
-        "name": "وریا غفوری",
-        "field": "بازیکن و مربی فوتبال",
-        "basis": "زادۀ سنندج در ۱۹ نوامبر ۱۹۸۷؛ بازیکن پیشین تیم ملی فوتبال ایران.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Voria_Ghafouri",
-        "wikipediaTitle": "Voria Ghafouri"
-      },
-      {
-        "name": "جلال ملکشاه",
-        "field": "شاعر، نویسنده و مترجم",
-        "basis": "زادۀ روستای ملکشاه در شهرستان سنندج در سال ۱۹۵۱؛ شاعر و نویسندۀ کردی و فارسی.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Jalal_Malaksha",
-        "wikipediaTitle": "Jalal Malaksha"
-      },
-      {
-        "name": "علی زندی",
-        "field": "خواننده و موسیقی‌دان سنتی کردی",
-        "basis": "زادۀ سنندج در سال ۱۹۵۶؛ از خوانندگان موسیقی محلی منطقه لیلاخ و کردستان.",
-        "source": "ویکی‌پدیای انگلیسی",
-        "sourceUrl": "https://en.wikipedia.org/wiki/Ali_Zandi",
-        "wikipediaTitle": "Ali Zandi"
-      }
-    ],
-    "wikipediaTitles": {
-      "روستای پالنگان": "Palangan, Kurdistan",
-      "عمارت خسروآباد": "Khosro Abad Mansion",
-      "غار کرفتو": "Karaftu Caves",
-      "قلعه زیویه": "Ziwiyeh Castle",
-      "قلعه قمچقای": "Qomchoqay Castle",
-      "مسجد دارالاحسان": "Dar ul-Ihsan Mosque",
-      "دریاچه زریوار": "Zarivar Lake",
-      "کوه آبیدر": "Abidar"
     }
   },
   {
