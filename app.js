@@ -1,6 +1,6 @@
 /* هسته برنامه: ناوبری، استان‌ها، دانشنامه، پروفایل. داده‌ها از data/*.json بارگذاری می‌شوند. */
 (function(){
-let provinces=[],wiki=[],badges=[],wikiLoaded=false,wikiPromise=null,region='همه',wikiCat='همه',curProv=null,curWiki=null,view='home',lvl=0,cat='';
+let provinces=[],wiki=[],badges=[],wikiLoaded=false,wikiPromise=null,region='همه',wikiCat='همه',wikiShown=40,curProv=null,curWiki=null,view='home',lvl=0,cat='';
 const S=()=>Store.get();
 const NAV={home:'home',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
@@ -193,7 +193,8 @@ function buildWikiCats(){if(!wikiLoaded)return;const cats=['همه',...new Set(w
 function renderWiki(){if(!wikiLoaded)return;const q=$('wikiSearch').value.trim();
  const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
  const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
- $('wikiList').innerHTML=w.map(e=>{
+ const shown=w.slice(0,wikiShown);
+ $('wikiList').innerHTML=shown.map(e=>{
    const text=visibleWikiText(e);
    const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
    return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(e.title)} در ویکی‌پدیای فارسی">
@@ -205,7 +206,7 @@ function renderWiki(){if(!wikiLoaded)return;const q=$('wikiSearch').value.trim()
        <span class="wiki-card-more">مطالعه در ویکی‌پدیا <b>↗</b></span>
      </span>
    </a>`;
- }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')||'<p class="muted">موردی پیدا نشد.</p>';
+ }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')+(w.length>wikiShown?`<button class="filter wide" id="wikiLoadMore" type="button">نمایش ۴۰ مدخل دیگر (${fa(w.length-wikiShown)} باقی‌مانده)</button>`:'')||'<p class="muted">موردی پیدا نشد.</p>';
  wireWikiImages($('wikiList'));
 }
 async function openWiki(id){try{await ensureWiki()}catch(_){toast('بارگذاری دانشنامه ناموفق بود؛ دوباره تلاش کن.');return}const e=wiki.find(x=>x.id===id);if(!e)return;curWiki=id;const s=S();
@@ -243,8 +244,9 @@ function renderProfile(){const s=S(),acc=s.answered?Math.round(s.correct/s.answe
 function bind(){
  document.addEventListener('click',e=>{const t=e.target.closest('[data-ref],[data-go]');if(!t)return;if(t.dataset.ref)openRef(t.dataset.ref);else show(t.dataset.go)});
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
- $('wikiSearch').oninput=renderWiki;
- $('wikiCats').onclick=e=>{const b=e.target.closest('button');if(!b)return;wikiCat=b.dataset.wcat;buildWikiCats();renderWiki()};
+ $('wikiSearch').oninput=()=>{wikiShown=40;renderWiki()};
+  $('wikiList').onclick=e=>{if(e.target.closest('#wikiLoadMore')){wikiShown+=40;renderWiki()}};
+ $('wikiCats').onclick=e=>{const b=e.target.closest('button');if(!b)return;wikiCat=b.dataset.wcat;wikiShown=40;buildWikiCats();renderWiki()};
  $('lvlRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.lvl;$('lvlRow').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))};
  $('catRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;$('catRow').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b))};
  $('battleStart').onclick=()=>Quiz.start({level:lvl,cat,timed:$('timedChk').checked});
