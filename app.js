@@ -369,7 +369,7 @@ async function validateWikipediaCardsCached(items){
  }
  return {items:items.filter(item=>wikiArticleValidationCache.get(wikiValidationKey(item))===true),checked:true};
 }
-function buildWikiCats(){if(!wikiLoaded)return;const cats=['همه',...new Set(wiki.map(w=>w.cat).filter(c=>c!=='نمایه اداری شهرها'))];if(wiki.some(w=>w.cat==='نمایه اداری شهرها'))cats.push('نمایه اداری شهرها');$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}${c==='نمایه اداری شهرها'?' ('+fa(wiki.filter(w=>w.cat===c).length)+')':''}</button>`).join('')}
+function buildWikiCats(){if(!wikiLoaded)return;const cats=['همه',...new Set(wiki.map(w=>w.cat).filter(c=>c!=='نمایه اداری شهرها'))];if(wiki.some(w=>w.cat==='نمایه اداری شهرها'))cats.push('نمایه اداری شهرها');$('wikiCats').innerHTML=cats.map(c=>{const label=c==='نمایه اداری شهرها'?'نمایه گزیده شهرها (مبنای ۱۴۰۳)':c;return `<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(label)}${c==='نمایه اداری شهرها'?' ('+fa(wiki.filter(w=>w.cat===c).length)+')':''}</button>`}).join('')}
 async function renderWiki(){if(!wikiLoaded)return;const token=++wikiRenderToken;const q=$('wikiSearch').value.trim();
  const w=wiki.filter(e=>(wikiCat==='همه'?e.cat!=='نمایه اداری شهرها':e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
  const p=q?provinces.filter(x=>[x.name,x.capital,x.intro,...(x.attractions||[]),...(x.nature||[]),...(x.traditions||[])].join(' ').includes(q)):[];
@@ -378,7 +378,8 @@ async function renderWiki(){if(!wikiLoaded)return;const token=++wikiRenderToken;
  if(token!==wikiRenderToken)return;
  const shown=checked.checked?checked.items:[];
  const validationNotice=checked.checked?'':'<p class="muted">برای جلوگیری از نمایش مقصد نامعتبر، بررسی اتصال ویکی‌پدیا انجام نشد؛ کارت‌ها موقتاً پنهان شدند.</p>';
- $('wikiList').innerHTML=shown.map(e=>{
+ const cityNotice=wikiCat==='نمایه اداری شهرها'?'<div class="muted" style="padding:12px;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;line-height:1.9"><strong>درباره این نمایه:</strong> این بخش شامل ۵۶۰ مدخل گزیده از فهرست ۱٬۴۵۶ شهریِ منبع پژوهشی است؛ فهرست کامل شهرهای ایران نیست. منبع، داده‌ها را بازسازی پژوهشی پایان سال ۱۴۰۳ معرفی می‌کند، نه آمار رسمی و جاری. بخشی از کدها و تغییرات اداری نیز باید با تازه‌ترین داده‌های رسمی وزارت کشور تطبیق داده شوند. پیوند مقاله ویکی‌پدیا فقط برای مطالعه است و تأییدکننده وضعیت اداری شهر نیست.</div>':'';
+ $('wikiList').innerHTML=cityNotice+shown.map(e=>{
    const text=visibleWikiText(e);
    const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
    return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" ${wikiArticleLinkAttrs(e)} target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(e.title)} در ویکی‌پدیای فارسی">
