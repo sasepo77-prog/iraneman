@@ -264,8 +264,13 @@ async function openProvince(id){
  const peopleWiki=related.filter(w=>/چهره‌های شاخص/.test(w.cat||''));
  const historicWiki=related.filter(w=>!/طبیعت|چهره‌های شاخص/.test(w.cat||''));
  const fallback=(name,cat)=>({title:name,cat,loc:id,intro:'',imageQuery:name});
- const attractions=uniqueProvinceItems([...historicWiki,...(p.attractions||[]).map(name=>related.find(w=>w.title===name)||fallback(name,'تاریخ و میراث فرهنگی'))]);
- const nature=uniqueProvinceItems([...natureWiki,...(p.nature||[]).flatMap(name=>name.split(/ و /).map(part=>related.find(w=>w.title===part.trim())||fallback(part.trim(),'طبیعت و گردشگری')))]);
+ const splitPlaceNames={
+  'حافظیه و سعدیه':['حافظیه','سعدیه'],
+  'دربند و درکه':['دربند','درکه'],
+  'طرقبه و شاندیز':['طرقبه','شاندیز']
+ };
+ const attractions=uniqueProvinceItems([...historicWiki,...(p.attractions||[]).flatMap(name=>(splitPlaceNames[name]||[name]).map(part=>related.find(w=>w.title===part)||fallback(part,'تاریخ و میراث فرهنگی')))]);
+ const nature=uniqueProvinceItems([...natureWiki,...(p.nature||[]).flatMap(name=>(splitPlaceNames[name]||[name]).map(part=>related.find(w=>w.title===part)||fallback(part,'طبیعت و گردشگری')))]);
  const people=uniqueProvinceItems([...peopleWiki,...(p.notablePeople||[]).map(person=>({
    title:person.name,field:person.field,basis:person.basis,intro:person.basis,loc:id,
    imageQuery:person.name,cat:'چهره‌های شاخص',sourceUrl:person.sourceUrl||''
