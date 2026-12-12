@@ -41,7 +41,7 @@ async function resolveWikipediaArticle(e){
  if(!raw)return null;
  const makeUrl=title=>'https://fa.wikipedia.org/wiki/'+encodeURIComponent(String(title||raw).replace(/ /g,'_'));
  const candidates=[];
- // اگر کارت یک نشانی صریح ویکی‌پدیا داشته باشد، همان مقاله را در زبان خودش اعتبارسنجی می‌کنیم.
+ // اگر منبع انگلیسی باشد، ابتدا پیوند زبانی همان مقاله به ویکی‌پدیای فارسی را پیدا می‌کنیم.
  const explicit=String(e.sourceUrl||'').trim();
  if(explicit){
   try{
@@ -49,11 +49,29 @@ async function resolveWikipediaArticle(e){
    const match=u.hostname.match(/^(fa|en)\.wikipedia\.org$/);
    const slug=u.pathname.match(/^\/wiki\/([^/]+)$/);
    if(match&&slug&&!u.search){
-    const title=decodeURIComponent(slug[1]).replace(/_/g,' ');
-    candidates.push({api:'https://'+match[1]+'.wikipedia.org/w/api.php',title,preferred:true});
+    const sourceTitle=decodeURIComponent(slug[1]).replace(/_/g,' ');
+    if(match[1]==='fa'){
+     candidates.push({api:'https://fa.wikipedia.org/w/api.php',title:sourceTitle,preferred:true});
+    }else{
+     const params=new URLSearchParams({
+      action:'query',titles:sourceTitle,prop:'langlinks|pageprops',
+      lllang:'fa',lllimit:'1',ppprop:'disambiguation',format:'json',origin:'*'
+     });
+     const response=await fetch('https://en.wikipedia.org/w/api.php?'+params.toString());
+     if(response.ok){
+      const data=await response.json();
+      const page=Object.values((data.query&&data.query.pages)||{}).find(x=>!x.missing&&Number(x.ns)===0);
+      if(page&&!(page.pageprops&&Object.prototype.hasOwnProperty.call(page.pageprops,'disambiguation'))){
+       const link=(page.langlinks||[]).find(x=>x.lang==='fa');
+       const faTitle=link&&(link.title||link['*']);
+       if(faTitle)candidates.push({api:'https://fa.wikipedia.org/w/api.php',title:faTitle,preferred:true});
+      }
+     }
+    }
    }
   }catch(_){}
  }
+ // عنوان فارسی نمایشی فقط fallback است؛ هیچ‌گاه به نسخه انگلیسی هدایت نمی‌کنیم.
  candidates.push({api:'https://fa.wikipedia.org/w/api.php',title:cleanWikiText(raw
   .replace(/^شهر\s+/,'')
   .replace(/[,،]\s*(استان|تهران|ایران).*$/,'')),preferred:false});
@@ -72,11 +90,9 @@ async function resolveWikipediaArticle(e){
    if(!page)continue;
    if(page.pageprops&&Object.prototype.hasOwnProperty.call(page.pageprops,'disambiguation'))continue;
    const redirects=(data.query&&data.query.redirects)||[];
-   // در نشانی صریح، مقصد نهایی تغییرمسیر رسمی پذیرفته می‌شود؛
-   // برای عنوان فارسی نیز فقط تطابق دقیق یا تغییرمسیر رسمی مجاز است.
    if(candidate.preferred||normalizeWikiTitle(page.title||'')===normalizeWikiTitle(candidate.title)||
       redirects.some(x=>normalizeWikiTitle(x.from)===normalizeWikiTitle(candidate.title))){
-    return page.fullurl||candidate.api.replace('/w/api.php','/wiki/')+encodeURIComponent(String(page.title||candidate.title).replace(/ /g,'_'));
+    return page.fullurl||makeUrl(page.title||candidate.title);
    }
   }catch(_){}
  }
