@@ -39,7 +39,8 @@ async function resolveWikipediaArticle(e){
  if(!raw)return null;
  const makeUrl=title=>'https://fa.wikipedia.org/wiki/'+encodeURIComponent(String(title||raw).replace(/ /g,'_'));
  const candidates=[];
- // اگر منبع انگلیسی باشد، ابتدا پیوند زبانی همان مقاله به ویکی‌پدیای فارسی را پیدا می‌کنیم.
+ let explicitEnglish=false;
+ // اگر منبع انگلیسی باشد، فقط پیوند زبانی همان مقاله به ویکی‌پدیای فارسی پذیرفته می‌شود.
  const explicit=String(e.sourceUrl||'').trim();
  if(explicit){
   try{
@@ -51,6 +52,7 @@ async function resolveWikipediaArticle(e){
     if(match[1]==='fa'){
      candidates.push({api:'https://fa.wikipedia.org/w/api.php',title:sourceTitle,preferred:true});
     }else{
+     explicitEnglish=true;
      const params=new URLSearchParams({
       action:'query',titles:sourceTitle,prop:'langlinks|pageprops',
       lllang:'fa',lllimit:'1',ppprop:'disambiguation',format:'json',origin:'*'
@@ -69,8 +71,10 @@ async function resolveWikipediaArticle(e){
    }
   }catch(_){}
  }
- // عنوان فارسی نمایشی فقط fallback است؛ هیچ‌گاه به نسخه انگلیسی هدایت نمی‌کنیم.
- candidates.push({api:'https://fa.wikipedia.org/w/api.php',title:cleanWikiText(raw
+ // برای منبع انگلیسی، نبود پیوند زبانی یعنی نبود معادل فارسی؛ از حدس عنوان مشابه خودداری می‌کنیم.
+ if(explicitEnglish&&candidates.length===0)return null;
+ // فقط کارت‌های فاقد منبع انگلیسی صریح اجازه fallback بر اساس عنوان فارسی را دارند.
+ if(!explicitEnglish)candidates.push({api:'https://fa.wikipedia.org/w/api.php',title:cleanWikiText(raw
   .replace(/^شهر\s+/,'')
   .replace(/[,،]\s*(استان|تهران|ایران).*$/,'')),preferred:false});
  for(const candidate of candidates){
