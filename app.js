@@ -174,21 +174,56 @@ function toggleFav(k,btn){const s=S(),i=s.fav.indexOf(k);i>=0?s.fav.splice(i,1):
 function favUI(btn,k){const on=S().fav.includes(k);btn.textContent=on?'♥':'♡';btn.classList.toggle('on',on)}
 function openRef(r){const[k,v]=r.split(':');Quiz.close();k==='p'?openProvince(v):openWiki(v)}
 /* استان‌ها */
-function openProvince(id){const p=provinces.find(x=>x.id===id);if(!p)return;curProv=id;const s=S();
+function provinceGalleryCard(e,kind){
+ const title=String(e.title||e.name||'').trim();
+ const summary=e.intro||e.basis||e.summary||'برای آشنایی بیشتر، صفحهٔ معرفی این مورد را ببینید.';
+ const href=e.sourceUrl||wikiArticleUrl(e);
+ return `<a class="wiki-card" href="${escAttr(href)}" target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(title)}">
+   ${imageMarkup({...e,title,cat:e.cat||(kind==='nature'?'طبیعت و گردشگری':kind==='person'?'چهره‌های شاخص':'تاریخ و میراث فرهنگی'),imageQuery:e.imageQuery||title})}
+   <span class="wiki-card-content">
+     <strong>${esc(title)}</strong>
+     <small>${esc(e.field||e.cat||(kind==='nature'?'طبیعت و گردشگری':kind==='person'?'چهره شاخص':'دیدنی تاریخی و فرهنگی'))}</small>
+     <span class="wiki-card-summary">${esc(summary)}</span>
+     <span class="wiki-card-more">مطالعه و اطلاعات بیشتر <b>↗</b></span>
+   </span>
+ </a>`;
+}
+function uniqueProvinceItems(items){
+ const seen=new Set();
+ return items.filter(e=>{const key=cleanWikiText(e.title||e.name||'').toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true});
+}
+async function openProvince(id){
+ const p=provinces.find(x=>x.id===id);if(!p)return;curProv=id;const s=S();
  if(!s.seenP.includes(id))s.seenP.push(id);s.lastRead='p:'+id;Store.save();checkBadges();render();
  $('detailTitle').textContent=p.name;favUI($('favProv'),'p:'+id);
+ show('detail');
+ $('provinceDetail').innerHTML='<div class="detail-hero"><span class="eyebrow">'+esc(p.region)+' | مرکز: '+esc(p.capital)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.intro)+'</p></div><div class="detail-section"><p class="media-note">در حال آماده‌سازی کارت‌های تصویری دیدنی‌ها، جاذبه‌های طبیعی و چهره‌های شاخص استان…</p></div>';
+ try{await ensureWiki()}catch(_){toast('بارگذاری اطلاعات تکمیلی استان ناموفق بود؛ دوباره تلاش کن.');return}
+ if(curProv!==id)return;
+ const related=wiki.filter(w=>w.loc===id&&!/شهرها و جغرافیای انسانی/.test(w.cat||''));
+ const natureWiki=related.filter(w=>/طبیعت/.test(w.cat||''));
+ const peopleWiki=related.filter(w=>/چهره‌های شاخص/.test(w.cat||''));
+ const historicWiki=related.filter(w=>!/طبیعت|چهره‌های شاخص/.test(w.cat||''));
+ const fallback=(name,cat)=>({title:name,cat,intro:'',imageQuery:name});
+ const attractions=uniqueProvinceItems([...historicWiki,...(p.attractions||[]).map(name=>related.find(w=>w.title===name)||fallback(name,'تاریخ و میراث فرهنگی'))]);
+ const nature=uniqueProvinceItems([...natureWiki,...(p.nature||[]).flatMap(name=>name.split(/ و /).map(part=>related.find(w=>w.title===part.trim())||fallback(part.trim(),'طبیعت و گردشگری')))]);
+ const people=uniqueProvinceItems([...peopleWiki,...(p.notablePeople||[]).map(person=>({
+   title:person.name,field:person.field,basis:person.basis,intro:person.basis,
+   imageQuery:person.name,cat:'چهره‌های شاخص',sourceUrl:person.sourceUrl||''
+ }))]);
  const n=encodeURIComponent(p.name);
  $('provinceDetail').innerHTML=`<div class="detail-hero"><span class="eyebrow">${esc(p.region)} | مرکز: ${esc(p.capital)}</span><h3>${esc(p.name)}</h3><p>${esc(p.intro)}</p></div>
-<p class="media-note">با لمس هر مورد، صفحهٔ ویکی‌پدیای فارسی آن باز می‌شود (نیازمند اینترنت). اگر صفحه‌ای دقیقاً با همین عنوان نباشد، نتایج جست‌وجو نشان داده می‌شود.</p>
-<div class="detail-section"><h3>🏛️ دیدنی‌های تاریخی و فرهنگی</h3>${chips(p.attractions)}</div>
-<div class="detail-section"><h3>🏞️ طبیعت و جاذبه‌ها</h3>${chips(p.nature)}</div>
-<div class="detail-section"><h3>🌟 چهره‌های شاخص استان</h3>${Array.isArray(p.notablePeople)&&p.notablePeople.length?p.notablePeople.map(person=>`<div class="person-card" style="padding:12px 0;border-bottom:1px solid var(--line,#e5e7eb)"><h4 style="margin:0 0 5px">${esc(person.name)}</h4><p class="muted" style="margin:0 0 5px">${esc(person.field||'')}</p><p style="margin:0 0 7px">${esc(person.basis||'')}</p>${person.sourceUrl?`<a class="ref-btn" href="${escAttr(person.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(person.source||'منبع زندگی‌نامه')} ↗</a>`:''}</div>`).join(''):'<p class="muted">با معیار سخت‌گیرانهٔ این دانشنامه، هنوز شخصیتی با محل تولد یا محل درگذشت و آرامگاهِ مستند برای این استان تأیید نشده است؛ برای جلوگیری از انتساب نادرست، فعلاً نامی درج نشده است.</p>'}</div>
-<div class="detail-section"><h3>💡 دانستنی</h3><p class="fact">${esc(p.fact)}</p></div>
-<div id="provinceRelated"></div>
-<div class="detail-section"><h3>🎵 موسیقی محلی</h3><button class="ref-btn" onclick="MapUI.play('${esc(id)}')">پخش موسیقی این استان</button></div>
-<div class="detail-section"><h3>🎬 تصاویر و فیلم</h3><div class="media-grid"><a class="media-link" target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=${n}%20Iran&title=Special:MediaSearch&type=image"><b>🖼️</b>جست‌وجوی تصاویر در ویکی‌مدیا</a><a class="media-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${n}%20ایران%20گردشگری"><b>▶️</b>فیلم‌های معرفی استان</a></div><p class="media-note">رسانه‌ها هنوز داخل برنامه میزبانی نمی‌شوند؛ پیوندها به جست‌وجوی خارجی می‌روند و به اینترنت نیاز دارند. پیش از افزودن هر تصویر یا فیلم، منبع و مجوز آن باید بررسی شود.</p></div>`;
- show('detail');ensureWiki().then(()=>{if(curProv!==id)return;const rel=wiki.filter(w=>w.loc===id);const box=$('provinceRelated');if(box&&rel.length)box.innerHTML=`<div class="detail-section"><h3>📚 مطالب مرتبط در دانشنامه</h3><div class="chips">${rel.map(relatedWikiBtn).join('')}</div></div>`}).catch(()=>{});}
-/* دانشنامه */
+ <div class="detail-section province-gallery-section"><h3>🏛️ دیدنی‌های تاریخی و فرهنگی <small>${fa(attractions.length)} مورد</small></h3><div class="province-gallery-grid">${attractions.map(e=>provinceGalleryCard(e,'historic')).join('')}</div></div>
+ <div class="detail-section province-gallery-section"><h3>🏞️ طبیعت و جاذبه‌ها <small>${fa(nature.length)} مورد</small></h3><div class="province-gallery-grid">${nature.map(e=>provinceGalleryCard(e,'nature')).join('')}</div></div>
+ <div class="detail-section province-gallery-section"><h3>🌟 چهره‌های شاخص استان <small>${fa(people.length)} نفر</small></h3><div class="province-gallery-grid">${people.length?people.map(e=>provinceGalleryCard(e,'person')).join(''):'<p class="muted">اطلاعات مستند این بخش هنوز تکمیل نشده است.</p>'}</div></div>
+ <div class="detail-section"><h3>💡 دانستنی</h3><p class="fact">${esc(p.fact)}</p></div>
+ <div id="provinceRelated"></div>
+ <div class="detail-section"><h3>🎵 موسیقی محلی</h3><button class="ref-btn" onclick="MapUI.play('${esc(id)}')">پخش موسیقی این استان</button></div>
+ <div class="detail-section"><h3>🎬 تصاویر و فیلم</h3><div class="media-grid"><a class="media-link" target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=${n}%20Iran&title=Special:MediaSearch&type=image"><b>🖼️</b>جست‌وجوی تصاویر در ویکی‌مدیا</a><a class="media-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${n}%20ایران%20گردشگری"><b>▶️</b>فیلم‌های معرفی استان</a></div><p class="media-note">تصاویر کارت‌ها از منابع تصویری ویکی‌مدیا و ویکی‌پدیا دریافت می‌شوند؛ بارگذاری تصاویر به اینترنت نیاز دارد.</p></div>`;
+ wireWikiImages($('provinceDetail'));
+ const box=$('provinceRelated');
+ if(box&&related.length)box.innerHTML=`<div class="detail-section"><h3>📚 مدخل‌های مرتبط دانشنامه</h3><p class="media-note">کارت‌های مرتبط در سه بخش بالا نمایش داده شده‌اند.</p></div>`;
+}/* دانشنامه */
 function buildWikiCats(){if(!wikiLoaded)return;const cats=['همه',...new Set(wiki.map(w=>w.cat))];$('wikiCats').innerHTML=cats.map(c=>`<button class="filter${c===wikiCat?' active':''}" data-wcat="${esc(c)}">${esc(c)}</button>`).join('')}
 function renderWiki(){if(!wikiLoaded)return;const q=$('wikiSearch').value.trim();
  const w=wiki.filter(e=>(wikiCat==='همه'||e.cat===wikiCat)&&(!q||((e.title||'')+' '+(e.intro||'')+' '+(Array.isArray(e.body)?e.body.join(' '):'')).includes(q)));
