@@ -387,6 +387,7 @@ function provinceAlbumEl(id){return document.getElementById(id)}
 function openProvinceAlbum(node){
  const province=provinces.find(p=>p.id===curProv);
  if(!province){toast('استان انتخاب‌شده پیدا نشد.');return}
+ provinceAlbumToken++;
  provinceAlbumItems=[];
  provinceAlbumIndex=0;
  provinceAlbumSearchTerms=[province.name+' Iran',province.name];
@@ -413,27 +414,30 @@ function openProvinceAlbum(node){
  provinceAlbumEl('provinceAlbumProvince').textContent=province.name;
  renderProvinceAlbum();
  provinceAlbumEl('provinceAlbumClose').focus();
- if(!provinceAlbumItems.length)fetchProvinceAlbumPage();
- else fetchProvinceAlbumPage();
+ fetchProvinceAlbumPage();
 }
 async function fetchProvinceAlbumPage(){
  if(provinceAlbumLoading||!provinceAlbumHasMore)return;
  provinceAlbumLoading=true;
  const token=provinceAlbumToken;
  const empty=provinceAlbumEl('provinceAlbumEmpty');
- if(!provinceAlbumItems.length){empty.hidden=false;empty.textContent='در حال دریافت تصاویر استان از ویکی‌مدیا…'}
+ if(!provinceAlbumItems.length){empty.hidden=false;empty.textContent='در حال آماده‌سازی نخستین تصویر…'}
  try{
   let data=null;
   while(provinceAlbumQueryIndex<provinceAlbumSearchTerms.length){
    const params=new URLSearchParams({
     action:'query',generator:'search',
     gsrsearch:provinceAlbumSearchTerms[provinceAlbumQueryIndex],
-    gsrnamespace:'6',gsrlimit:'20',
-    prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'1000',
+    gsrnamespace:'6',gsrlimit:'8',
+    prop:'imageinfo',iiprop:'url',iiurlwidth:'720',
     format:'json',origin:'*'
    });
    if(provinceAlbumContinue)Object.entries(provinceAlbumContinue).forEach(([k,v])=>params.set(k,v));
-   const response=await fetch('https://commons.wikimedia.org/w/api.php?'+params.toString());
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),12000);
+   let response;
+   try{response=await fetch('https://commons.wikimedia.org/w/api.php?'+params.toString(),{signal:controller.signal,cache:'force-cache'})}
+   finally{clearTimeout(timeout)}
    if(!response.ok)throw new Error('Commons API '+response.status);
    data=await response.json();
    const pages=Object.values((data.query&&data.query.pages)||{}).sort((a,b)=>(a.index||0)-(b.index||0));
@@ -442,16 +446,9 @@ async function fetchProvinceAlbumPage(){
     const info=(page.imageinfo||[])[0];
     if(!info||!info.thumburl||!String(info.mime||'').startsWith('image/'))continue;
     const title=page.title||'';
-    const meta=info.extmetadata||{};
-    const plain=value=>cleanWikiText(String((value&&value.value)||'')
-      .replace(/<[^>]*>/g,' ')
-      .replace(/&amp;/g,'&').replace(/&#39;/g,"'")
-      .replace(/&quot;/g,'"').replace(/&nbsp;/g,' '));
     const result={
-     url:info.thumburl,page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_')),
-     title,author:plain(meta.Artist)||plain(meta.Credit)||'نام صاحب اثر در صفحه فایل',
-     license:plain(meta.LicenseShortName)||'جزئیات مجوز در صفحه فایل',
-     licenseUrl:plain(meta.LicenseUrl)||'',description:plain(meta.ImageDescription)||''
+     url:info.thumburl||info.url,page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_')),
+     title,author:'',license:'',licenseUrl:''
     };
     if(provinceAlbumSeen.has(result.url))continue;
     provinceAlbumSeen.add(result.url);
@@ -487,9 +484,15 @@ async function fetchProvinceAlbumPage(){
     if(provinceAlbumHasMore)fetchProvinceAlbumPage();
    }else{
     const counter=provinceAlbumEl('provinceAlbumCounter');
-    if(counter)counter.textContent=fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length)+(provinceAlbumHasMore?' +':'');
+    if(counter)counter.textContent=provinceAlbumItems.length?fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length)+(provinceAlbumHasMore?' +':''):'…';
    }
   }
+ }
+}
+function preloadProvinceAlbumImages(){
+ for(let offset=1;offset<=2;offset++){
+  const item=provinceAlbumItems[provinceAlbumIndex+offset];
+  if(item&&item.result&&item.result.url){const preload=new Image();preload.decoding='async';preload.src=item.result.url}
  }
 }
 function renderProvinceAlbum(){
@@ -503,7 +506,7 @@ function renderProvinceAlbum(){
  provinceAlbumEl('provinceAlbumProvince').textContent=provinces.find(p=>p.id===curProv)?.name||'ایران‌من';
  if(!item){
   img.hidden=true;img.removeAttribute('src');empty.hidden=false;
-  empty.textContent=provinceAlbumLoading?'در حال دریافت تصاویر استان از ویکی‌مدیا…':'تصویری برای نمایش موجود نیست.';
+  empty.textContent=provinceAlbumLoading?'در حال آماده‌سازی نخستین تصویر…':'تصویری برای نمایش موجود نیست.';
   title.textContent='آلبوم تصاویر استان';category.textContent='Wikimedia Commons';
   credit.textContent='نتایج جست‌وجوی تصاویر استان';
   provinceAlbumEl('provinceAlbumCounter').textContent='…';
@@ -512,7 +515,7 @@ function renderProvinceAlbum(){
  provinceAlbumEl('provinceAlbumCounter').textContent=fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length)+(provinceAlbumHasMore?' +':'');
  title.textContent=item.title;
  category.textContent=item.category||'تصاویر ویکی‌مدیا';
- credit.textContent='در حال دریافت مشخصات تصویر…';
+ credit.textContent='مشخصات عکاس و مجوز در صفحه منبع تصویر';
  img.hidden=true;img.removeAttribute('src');empty.hidden=false;empty.textContent='در حال بارگذاری تصویر…';
  const result=item.result;
  if(!result||!result.url){
@@ -525,6 +528,7 @@ function renderProvinceAlbum(){
  credit.textContent=(result.author||'نام صاحب اثر در صفحه فایل')+
   (result.license?' · '+result.license:'');
  if(img.complete&&img.naturalWidth>0){img.hidden=false;empty.hidden=true}
+ preloadProvinceAlbumImages();
 }
 function moveProvinceAlbum(step){
  if(!provinceAlbumItems.length){
