@@ -107,8 +107,9 @@ import "./competition-auth.js";
       (isActive ? "وضعیت: فعال" : isFinished ? "وضعیت: پایان‌یافته" : "وضعیت: انتظار");
 
     if (isActive) {
-      status("اتاق تکمیل شد؛ همه بازیکنان عضو مسابقه هستند. زیرساخت اتاق آماده است و اجرای پرسش‌های زنده در مرحله بعد اضافه می‌شود.", "success");
+      status("اتاق تکمیل شد؛ مسابقه زنده آماده اجراست.", "success");
       stopPolling();
+      window.dispatchEvent(new CustomEvent("iraneman:match-active", { detail: { matchId: state.matchId } }));
     } else if (isFinished) {
       status("وضعیت نهایی اتاق دریافت شد.", "info");
       stopPolling();
@@ -232,6 +233,11 @@ import "./competition-auth.js";
       status(copied ? "کد اتاق کپی شد." : "کد اتاق را یادداشت کنید: " + code, copied ? "success" : "info");
     }
   }
+
+  window.IranemanCompetitionMatch = {
+    getMatchId: () => state.matchId,
+    refreshRoom
+  };
 
   function init() {
     $("competitionCreateBtn")?.addEventListener("click", createRoom);
