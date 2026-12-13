@@ -86,7 +86,7 @@ import "./competition-auth.js";
     const deadline=Date.parse(state.question.deadline_at);
     const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
     $("competitionQuestionTimer").textContent=String(remaining);
-    $("competitionGameProgressBar").style.width=(Math.max(0,Math.min(100,remaining/state.question.time_limit_seconds*100)))+"%";
+    $("competitionGameProgressBar").style.width=(Math.max(0,Math.min(100,remaining/20*100)))+"%";
     if(remaining===0 && !state.localAnswered) showStatus("زمان این پرسش به پایان رسیده؛ در حال دریافت پرسش بعدی…");
   }
   async function submit(index,button){
