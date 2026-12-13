@@ -84,6 +84,26 @@
 </div>
 <p class="muted competition-status-footnote">وضعیت اتصال پس از ورود در همین بخش باقی می‌ماند و با بسته‌شدن اعلان محو نمی‌شود.</p>
 </div>
+
+<div class="detail-section competition-room-section">
+  <h3>⚔️ اتاق رقابت آنلاین</h3>
+  <p class="muted">یک اتاق دونفره بسازید و کد ۸ نویسه‌ای آن را برای دوستتان بفرستید؛ یا با کد دریافتی وارد اتاق شوید.</p>
+  <button class="primary-btn wide" id="competitionCreateBtn" type="button">ایجاد اتاق رقابت دونفره ←</button>
+  <div class="competition-join-row">
+    <input id="competitionJoinCode" type="text" inputmode="text" maxlength="8" autocomplete="off" placeholder="کد ۸ نویسه‌ای اتاق" aria-label="کد اتاق رقابت">
+    <button class="filter" id="competitionJoinBtn" type="button">پیوستن</button>
+  </div>
+  <button class="filter wide hidden" id="competitionRestoreBtn" type="button">بازیابی اتاق قبلی</button>
+  <p id="competitionMatchStatus" class="competition-match-status" role="status" aria-live="polite">برای شروع، اتاق جدید بسازید یا کد یک اتاق را وارد کنید.</p>
+  <div id="competitionRoomCard" class="competition-room-card" hidden>
+    <div class="competition-room-card-head"><span>کد ورود اتاق</span><strong id="competitionRoomCode">—</strong></div>
+    <p id="competitionRoomState"></p>
+    <small id="competitionRoomPlayers"></small>
+    <small id="competitionRoomMeta"></small>
+    <button class="filter wide" id="competitionRefreshBtn" type="button">به‌روزرسانی وضعیت اتاق</button>
+  </div>
+</div>
+
 </section>
 
 <section id="profileView" data-v="profile" class="hidden">
@@ -195,4 +215,5 @@
 })();
 </script>
  <script type="module" src="modules/competition-auth.js"></script>
+<script type="module" src="modules/competition-match.js"></script>
 </body></html>
