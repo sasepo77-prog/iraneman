@@ -396,16 +396,7 @@ function openProvinceAlbum(node){
  provinceAlbumLoading=false;
  provinceAlbumHasMore=true;
  provinceAlbumSeen=new Set();
- if(node){
-  const image=node.querySelector('img');
-  const page=node.dataset.imageSource||'';
-  if(image&&image.src&&page){
-   const seed={url:image.currentSrc||image.src,page,title:node.dataset.wikiTitle||province.name+' - Wikimedia Commons',
-    author:node.dataset.imageAuthor||'',license:node.dataset.imageLicense||'',licenseUrl:''};
-   provinceAlbumItems.push({result:seed,title:node.dataset.wikiTitle||province.name,category:'تصویر منتخب مدخل'});
-   provinceAlbumSeen.add(seed.url);
-  }
- }
+
  const modal=provinceAlbumEl('provinceAlbum');
  if(!modal)return;
  modal.classList.remove('hidden');
@@ -429,7 +420,7 @@ async function fetchProvinceAlbumPage(){
     action:'query',generator:'search',
     gsrsearch:provinceAlbumSearchTerms[provinceAlbumQueryIndex],
     gsrnamespace:'6',gsrlimit:'8',
-    prop:'imageinfo',iiprop:'url',iiurlwidth:'720',
+    prop:'imageinfo',iiprop:'url|mime',iiurlwidth:'720',
     format:'json',origin:'*'
    });
    if(provinceAlbumContinue)Object.entries(provinceAlbumContinue).forEach(([k,v])=>params.set(k,v));
@@ -444,7 +435,7 @@ async function fetchProvinceAlbumPage(){
    const added=[];
    for(const page of pages){
     const info=(page.imageinfo||[])[0];
-    if(!info||!info.thumburl||!String(info.mime||'').startsWith('image/'))continue;
+    if(!info||!(info.thumburl||info.url)||(info.mime&&!String(info.mime).startsWith('image/')))continue;
     const title=page.title||'';
     const result={
      url:info.thumburl||info.url,page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_')),
@@ -523,6 +514,7 @@ function renderProvinceAlbum(){
  }
  img.onload=()=>{img.hidden=false;empty.hidden=true};
  img.onerror=()=>{img.hidden=true;empty.hidden=false;empty.textContent='بارگذاری این تصویر ناموفق بود.'};
+ img.loading='eager';img.decoding='async';img.fetchPriority='high';
  img.src=result.url;img.alt=item.title;
  source.href=result.page||'#';source.hidden=!result.page;
  credit.textContent=(result.author||'نام صاحب اثر در صفحه فایل')+
