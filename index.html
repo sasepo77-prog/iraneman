@@ -101,6 +101,22 @@
     <small id="competitionRoomPlayers"></small>
     <small id="competitionRoomMeta"></small>
     <button class="filter wide" id="competitionRefreshBtn" type="button">به‌روزرسانی وضعیت اتاق</button>
+    <section id="competitionGamePanel" class="competition-game-panel" hidden aria-live="polite">
+      <div id="competitionGameIntro" class="competition-game-intro">با فعال شدن اتاق، مسابقه به‌صورت خودکار آغاز می‌شود. هر پرسش ۲۰ ثانیه فرصت پاسخ‌گویی دارد.</div>
+      <div id="competitionQuestionArea" hidden>
+        <div class="competition-game-top"><span id="competitionQuestionCounter">پرسش ۱ از ۱۰</span><strong><span id="competitionQuestionTimer">۲۰</span> ثانیه</strong></div>
+        <div class="competition-game-progress"><div id="competitionGameProgressBar"></div></div>
+        <small id="competitionQuestionCategory" class="competition-question-category"></small>
+        <h4 id="competitionQuestionPrompt"></h4>
+        <div id="competitionQuestionOptions" class="competition-question-options"></div>
+        <p id="competitionQuestionStatus" class="competition-question-status" role="status" aria-live="polite">در حال دریافت پرسش…</p>
+      </div>
+      <div id="competitionResultArea" hidden>
+        <h4>🏆 نتیجه مسابقه</h4>
+        <p id="competitionResultHeadline"></p>
+        <div id="competitionScoreboard" class="competition-scoreboard"></div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -216,4 +232,5 @@
 </script>
  <script type="module" src="modules/competition-auth.js"></script>
 <script type="module" src="modules/competition-match.js"></script>
+<script type="module" src="modules/competition-game.js"></script>
 </body></html>
