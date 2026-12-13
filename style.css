@@ -2319,3 +2319,176 @@ body.album-open { overflow: hidden; }
  .province-album-bottom h2 { margin:3px 0; font-size:15px; }
  .province-album-icon { width:36px; height:36px; }
 }
+
+
+/* -------------------- Iran History Timeline (isolated section) -------------------- */
+.iran-history-entry {
+    width: 100%;
+    text-align: right;
+    font-family: inherit;
+    cursor: pointer;
+}
+.iran-history-intro {
+    position: relative;
+    margin: 14px 0 22px;
+    padding: 20px 18px;
+    overflow: hidden;
+    border: 1px solid rgba(245,197,107,.32);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 8% 10%, rgba(245,197,107,.16), transparent 34%),
+        linear-gradient(145deg, #1d3852, #10243a);
+    box-shadow: var(--shadow-md);
+}
+.iran-history-seal {
+    display: inline-grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(245,197,107,.45);
+    border-radius: 13px;
+    color: var(--gold);
+    background: rgba(245,197,107,.1);
+    font-size: 21px;
+}
+.iran-history-intro h3 {
+    margin: 10px 0 5px;
+    color: var(--gold-light);
+    font-size: 17px;
+}
+.iran-history-intro p {
+    margin: 0;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 2;
+}
+.iran-history-intro small {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+.iran-history-groups {
+    display: grid;
+    gap: 20px;
+    padding-bottom: 12px;
+}
+.iran-history-group {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    background: rgba(255,255,255,.025);
+}
+.iran-history-group-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 12px;
+}
+.iran-history-group-head > span {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(245,197,107,.35);
+    border-radius: 11px;
+    background: rgba(245,197,107,.09);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 900;
+}
+.iran-history-group-head h3 {
+    margin: 0;
+    color: var(--gold-light);
+    font-size: 14px;
+}
+.iran-history-group-head p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+.iran-history-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+.iran-history-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 74px;
+    padding: 10px 9px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(38,66,91,.8), rgba(17,36,56,.9));
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.iran-history-item:active {
+    transform: scale(.98);
+    border-color: var(--line-gold);
+}
+.iran-history-number {
+    display: grid;
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(245,197,107,.12);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 900;
+}
+.iran-history-item-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+}
+.iran-history-item-copy strong {
+    overflow-wrap: anywhere;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.7;
+}
+.iran-history-item-copy small {
+    color: var(--gold);
+    font-size: 9px;
+    line-height: 1.6;
+}
+.iran-history-item-copy em {
+    color: var(--muted);
+    font-size: 9px;
+    font-style: normal;
+    line-height: 1.6;
+}
+.iran-history-arrow {
+    flex: 0 0 auto;
+    color: var(--gold-light);
+    font-size: 14px;
+}
+@media (min-width: 650px) {
+    .iran-history-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .iran-history-item { min-height: 82px; padding: 11px; }
+}
+@media (max-width: 360px) {
+    .iran-history-group { padding: 10px; }
+    .iran-history-list { gap: 7px; }
+    .iran-history-item { gap: 6px; padding: 8px 6px; }
+    .iran-history-item-copy strong { font-size: 10px; }
+}
+@media (hover: hover) {
+    .iran-history-item:hover {
+        transform: translateY(-2px);
+        border-color: rgba(245,197,107,.48);
+        background: linear-gradient(145deg, #294967, #142c45);
+    }
+}
