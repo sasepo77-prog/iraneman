@@ -3,6 +3,7 @@
 let provinces=[],wiki=[],badges=[],wikiLoaded=false,wikiPromise=null,region='همه',wikiCat='همه',wikiShown=40,curProv=null,curWiki=null,view='home',lvl=0,cat='';
 const S=()=>Store.get();
 let provinceAlbumItems=[],provinceAlbumIndex=0,provinceAlbumToken=0,provinceAlbumTouchX=null;
+let provinceAlbumSearchTerms=[],provinceAlbumQueryIndex=0,provinceAlbumContinue=null,provinceAlbumLoading=false,provinceAlbumHasMore=true,provinceAlbumSeen=new Set();
 const NAV={home:'home',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
 const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
@@ -383,64 +384,162 @@ function openRef(r){const[k,v]=r.split(':');Quiz.close();k==='p'?openProvince(v)
 /* آلبوم تمام‌صفحه تصاویر استان */
 function provinceAlbumEl(id){return document.getElementById(id)}
 function openProvinceAlbum(node){
- const nodes=[...document.querySelectorAll('#provinceDetail .province-gallery-grid [data-wiki-image]')];
- if(!nodes.length){toast('هنوز تصویری برای این استان آماده نیست.');return}
- provinceAlbumItems=nodes.map(el=>{
-  const section=el.closest('.province-gallery-section');
-  const heading=section&&section.querySelector('h3');
-  return {el,query:el.dataset.wikiQuery||'',title:el.dataset.wikiTitle||'تصویر استان',category:heading?heading.childNodes[0].textContent.trim():'جاذبه‌های استان'};
- });
- provinceAlbumIndex=Math.max(0,nodes.indexOf(node||nodes[0]));
+ const province=provinces.find(p=>p.id===curProv);
+ if(!province){toast('استان انتخاب‌شده پیدا نشد.');return}
+ provinceAlbumItems=[];
+ provinceAlbumIndex=0;
+ provinceAlbumSearchTerms=[province.name+' Iran',province.name];
+ provinceAlbumQueryIndex=0;
+ provinceAlbumContinue=null;
+ provinceAlbumLoading=false;
+ provinceAlbumHasMore=true;
+ provinceAlbumSeen=new Set();
+ if(node){
+  const image=node.querySelector('img');
+  const page=node.dataset.imageSource||'';
+  if(image&&image.src&&page){
+   const seed={url:image.currentSrc||image.src,page,title:node.dataset.wikiTitle||province.name+' - Wikimedia Commons',
+    author:node.dataset.imageAuthor||'',license:node.dataset.imageLicense||'',licenseUrl:''};
+   provinceAlbumItems.push({result:seed,title:node.dataset.wikiTitle||province.name,category:'تصویر منتخب مدخل'});
+   provinceAlbumSeen.add(seed.url);
+  }
+ }
  const modal=provinceAlbumEl('provinceAlbum');
  if(!modal)return;
  modal.classList.remove('hidden');
  modal.setAttribute('aria-hidden','false');
  document.body.classList.add('album-open');
+ provinceAlbumEl('provinceAlbumProvince').textContent=province.name;
  renderProvinceAlbum();
  provinceAlbumEl('provinceAlbumClose').focus();
+ if(!provinceAlbumItems.length)fetchProvinceAlbumPage();
+ else fetchProvinceAlbumPage();
+}
+async function fetchProvinceAlbumPage(){
+ if(provinceAlbumLoading||!provinceAlbumHasMore)return;
+ provinceAlbumLoading=true;
+ const token=provinceAlbumToken;
+ const empty=provinceAlbumEl('provinceAlbumEmpty');
+ if(!provinceAlbumItems.length){empty.hidden=false;empty.textContent='در حال دریافت تصاویر استان از ویکی‌مدیا…'}
+ try{
+  let data=null;
+  while(provinceAlbumQueryIndex<provinceAlbumSearchTerms.length){
+   const params=new URLSearchParams({
+    action:'query',generator:'search',
+    gsrsearch:provinceAlbumSearchTerms[provinceAlbumQueryIndex],
+    gsrnamespace:'6',gsrlimit:'50',
+    prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'1800',
+    format:'json',origin:'*'
+   });
+   if(provinceAlbumContinue)Object.entries(provinceAlbumContinue).forEach(([k,v])=>params.set(k,v));
+   const response=await fetch('https://commons.wikimedia.org/w/api.php?'+params.toString());
+   if(!response.ok)throw new Error('Commons API '+response.status);
+   data=await response.json();
+   const pages=Object.values((data.query&&data.query.pages)||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+   const added=[];
+   for(const page of pages){
+    const info=(page.imageinfo||[])[0];
+    if(!info||!info.thumburl||!String(info.mime||'').startsWith('image/'))continue;
+    const title=page.title||'';
+    const meta=info.extmetadata||{};
+    const plain=value=>cleanWikiText(String((value&&value.value)||'')
+      .replace(/<[^>]*>/g,' ')
+      .replace(/&amp;/g,'&').replace(/&#39;/g,"'")
+      .replace(/&quot;/g,'"').replace(/&nbsp;/g,' '));
+    const result={
+     url:info.thumburl,page:'https://commons.wikimedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_')),
+     title,author:plain(meta.Artist)||plain(meta.Credit)||'نام صاحب اثر در صفحه فایل',
+     license:plain(meta.LicenseShortName)||'جزئیات مجوز در صفحه فایل',
+     licenseUrl:plain(meta.LicenseUrl)||'',description:plain(meta.ImageDescription)||''
+    };
+    if(provinceAlbumSeen.has(result.url))continue;
+    provinceAlbumSeen.add(result.url);
+    added.push({result,title:title.replace(/^File:/,''),category:'تصاویر ویکی‌مدیا'});
+   }
+   provinceAlbumItems.push(...added);
+   provinceAlbumContinue=data.continue||null;
+   if(added.length||provinceAlbumContinue)break;
+   provinceAlbumQueryIndex++;
+   provinceAlbumContinue=null;
+  }
+  if(provinceAlbumQueryIndex>=provinceAlbumSearchTerms.length&&!provinceAlbumContinue)provinceAlbumHasMore=false;
+  if(data&&provinceAlbumContinue)provinceAlbumHasMore=true;
+  if(token!==provinceAlbumToken)return;
+  if(!provinceAlbumItems.length&&!provinceAlbumHasMore){
+   empty.hidden=false;empty.textContent='تصویری برای این استان در جست‌وجوی ویکی‌مدیا پیدا نشد.';
+  }else if(provinceAlbumItems.length){
+   if(provinceAlbumIndex>=provinceAlbumItems.length)provinceAlbumIndex=provinceAlbumItems.length-1;
+   renderProvinceAlbum();
+  }
+ }catch(error){
+  if(token===provinceAlbumToken){
+   provinceAlbumHasMore=false;
+   empty.hidden=false;empty.textContent='دریافت تصاویر ویکی‌مدیا ناموفق بود. اتصال اینترنت را بررسی کنید.';
+   console.warn('Province Wikimedia album failed:',error);
+  }
+ }finally{
+  provinceAlbumLoading=false;
+  if(token===provinceAlbumToken){
+   const counter=provinceAlbumEl('provinceAlbumCounter');
+   if(counter)counter.textContent=provinceAlbumItems.length
+    ?fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length)+(provinceAlbumHasMore?' +':'')
+    :'۰ تصویر';
+  }
+ }
 }
 function renderProvinceAlbum(){
  const item=provinceAlbumItems[provinceAlbumIndex];
- if(!item)return;
- const token=++provinceAlbumToken;
  const img=provinceAlbumEl('provinceAlbumImage');
  const empty=provinceAlbumEl('provinceAlbumEmpty');
  const source=provinceAlbumEl('provinceAlbumSource');
  const title=provinceAlbumEl('provinceAlbumTitle');
  const category=provinceAlbumEl('provinceAlbumCategory');
  const credit=provinceAlbumEl('provinceAlbumCredit');
- provinceAlbumEl('provinceAlbumCounter').textContent=fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length);
  provinceAlbumEl('provinceAlbumProvince').textContent=provinces.find(p=>p.id===curProv)?.name||'ایران‌من';
+ if(!item){
+  img.hidden=true;img.removeAttribute('src');empty.hidden=false;
+  empty.textContent=provinceAlbumLoading?'در حال دریافت تصاویر استان از ویکی‌مدیا…':'تصویری برای نمایش موجود نیست.';
+  title.textContent='آلبوم تصاویر استان';category.textContent='Wikimedia Commons';
+  credit.textContent='نتایج جست‌وجوی تصاویر استان';
+  provinceAlbumEl('provinceAlbumCounter').textContent='…';
+  source.hidden=true;return;
+ }
+ provinceAlbumEl('provinceAlbumCounter').textContent=fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length)+(provinceAlbumHasMore?' +':'');
  title.textContent=item.title;
- category.textContent=item.category;
+ category.textContent=item.category||'تصاویر ویکی‌مدیا';
  credit.textContent='در حال دریافت مشخصات تصویر…';
  img.hidden=true;img.removeAttribute('src');empty.hidden=false;empty.textContent='در حال بارگذاری تصویر…';
- source.hidden=true;source.removeAttribute('href');
- resolveWikiImage(item.query).then(result=>{
-  if(token!==provinceAlbumToken)return;
-  if(!result||!result.url){
-   empty.hidden=false;empty.textContent='برای این مدخل تصویر قابل‌نمایشی پیدا نشد.';
-   credit.textContent='می‌توانید با دکمه‌های قبلی و بعدی به تصویر دیگری بروید.';
-   return;
-  }
-  img.onload=()=>{if(token===provinceAlbumToken){img.hidden=false;empty.hidden=true}};
-  img.onerror=()=>{if(token===provinceAlbumToken){img.hidden=true;empty.hidden=false;empty.textContent='بارگذاری این تصویر ناموفق بود.'}};
-  img.src=result.url;
-  img.alt=item.title;
-  source.href=result.page||'#';
-  source.hidden=!result.page;
-  credit.textContent=(result.author||'نام عکاس در منبع ثبت نشده')+(result.license?' · '+result.license:'');
-  if(img.complete&&img.naturalWidth>0){img.hidden=false;empty.hidden=true}
- }).catch(()=>{
-  if(token!==provinceAlbumToken)return;
-  empty.hidden=false;empty.textContent='دریافت تصویر ناموفق بود.';
-  credit.textContent='اتصال اینترنت را بررسی کنید.';
- });
+ const result=item.result;
+ if(!result||!result.url){
+  empty.textContent='نشانی تصویر در دسترس نیست.';return;
+ }
+ img.onload=()=>{img.hidden=false;empty.hidden=true};
+ img.onerror=()=>{img.hidden=true;empty.hidden=false;empty.textContent='بارگذاری این تصویر ناموفق بود.'};
+ img.src=result.url;img.alt=item.title;
+ source.href=result.page||'#';source.hidden=!result.page;
+ credit.textContent=(result.author||'نام صاحب اثر در صفحه فایل')+
+  (result.license?' · '+result.license:'');
+ if(img.complete&&img.naturalWidth>0){img.hidden=false;empty.hidden=true}
 }
 function moveProvinceAlbum(step){
- if(!provinceAlbumItems.length)return;
- provinceAlbumIndex=(provinceAlbumIndex+step+provinceAlbumItems.length)%provinceAlbumItems.length;
+ if(!provinceAlbumItems.length){
+  if(step>0)fetchProvinceAlbumPage();
+  return;
+ }
+ const next=provinceAlbumIndex+step;
+ if(next>=provinceAlbumItems.length){
+  if(provinceAlbumHasMore){
+   provinceAlbumIndex=provinceAlbumItems.length;
+   renderProvinceAlbum();
+   fetchProvinceAlbumPage();
+   return;
+  }
+  provinceAlbumIndex=0;
+ }else if(next<0){
+  provinceAlbumIndex=provinceAlbumItems.length-1;
+ }else provinceAlbumIndex=next;
  renderProvinceAlbum();
+ if(step>0&&provinceAlbumIndex>=provinceAlbumItems.length-3&&provinceAlbumHasMore)fetchProvinceAlbumPage();
 }
 function closeProvinceAlbum(){
  const modal=provinceAlbumEl('provinceAlbum');
