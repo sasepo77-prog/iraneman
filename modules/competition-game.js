@@ -3,7 +3,7 @@ import "./competition-auth.js";
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const state = { matchId:null, poll:null, clock:null, question:null, position:0, localAnswered:false, busy:false, lastResult:false };
+  const state = { matchId:null, poll:null, clock:null, question:null, position:0, localAnswered:false, busy:false, lastResult:false, resultLoading:false };
   const messages = {
     invalid_user_session:"نشست آنلاین معتبر نیست؛ دوباره وارد ایران‌من شوید.",
     match_not_found:"این مسابقه برای حساب فعلی پیدا نشد.",
@@ -118,10 +118,13 @@ import "./competition-auth.js";
     }finally{state.busy=false;}
   }
   async function showResult(){
-    stop();
-    state.lastResult=true;
+    if(state.lastResult || state.resultLoading) return;
+    state.resultLoading=true;
+    try {
     const data=await invoke("get-competition-result",{match_id:state.matchId});
     const result=data.result;
+    state.lastResult=true;
+    stop();
     $("competitionQuestionArea").hidden=true;
     $("competitionGameIntro").hidden=true;
     $("competitionResultArea").hidden=false;
@@ -150,9 +153,12 @@ import "./competition-auth.js";
     });
     showStatus("مسابقه پایان یافت؛ امتیازها در جدول فصل ثبت شدند.");
     $("competitionGamePanel").hidden=false;
+    } finally {
+      state.resultLoading=false;
+    }
   }
   async function loadQuestion(){
-    if(!state.matchId || state.lastResult || state.busy) return;
+    if(!state.matchId || state.lastResult || state.resultLoading || state.busy) return;
     const data=await invoke("get-competition-question",{match_id:state.matchId});
     if(data.status==="completed"){await showResult();return;}
     if(data.status!=="active" || !data.question) return;
@@ -166,6 +172,7 @@ import "./competition-auth.js";
     state.question=null;
     state.localAnswered=false;
     state.lastResult=false;
+    state.resultLoading=false;
     showPanel();
     showStatus("در حال آماده‌سازی نخستین پرسش…");
     loadQuestion().catch(error=>showStatus(error.message));
