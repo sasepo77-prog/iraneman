@@ -458,9 +458,10 @@ async function fetchProvinceAlbumPage(){
    }
    provinceAlbumItems.push(...added);
    provinceAlbumContinue=data.continue||null;
-   if(added.length||provinceAlbumContinue)break;
+   if(provinceAlbumContinue)break;
    provinceAlbumQueryIndex++;
    provinceAlbumContinue=null;
+   if(added.length)break;
   }
   if(provinceAlbumQueryIndex>=provinceAlbumSearchTerms.length&&!provinceAlbumContinue)provinceAlbumHasMore=false;
   if(data&&provinceAlbumContinue)provinceAlbumHasMore=true;
