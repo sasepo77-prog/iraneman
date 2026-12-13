@@ -622,10 +622,10 @@ async function openProvince(id){
  <div class="detail-section"><h3>💡 دانستنی</h3><p class="fact">${esc(p.fact)}</p></div>
  <div id="provinceRelated"></div>
  <div class="detail-section"><h3>🎵 موسیقی محلی</h3><button class="ref-btn" onclick="MapUI.play('${esc(id)}')">پخش موسیقی این استان</button></div>
- <div class="detail-section"><h3>🖼️ آلبوم تصاویر استان</h3><button type="button" class="ref-btn wide" data-province-album-open>نمایش آلبوم تصاویر ←</button><p class="media-note">تصاویر دیدنی‌های تاریخی، طبیعت و چهره‌های شاخص را به‌صورت تمام‌صفحه ورق بزنید.</p></div><div class="detail-section province-gallery-section"><h3>🎬 فیلم‌های استان در آپارات <small>۴ موضوع برای تماشا</small></h3><p class="media-note">فیلم‌های هر موضوع در آپارات و با جست‌وجوی نام همین استان نمایش داده می‌شوند.</p><div class="province-gallery-grid">
- ${[['معرفی و گردشگری','🧭'],['طبیعت و چشم‌اندازها','🏞️'],['آثار تاریخی و فرهنگی','🏛️'],['زندگی محلی و آیین‌ها','🎭']].map(([topic,icon])=>'<a class="wiki-card" target="_blank" rel="noopener noreferrer" href="https://www.aparat.com/search/'+n+'%20'+encodeURIComponent(topic)+'"><span class="wiki-image"><span class="wiki-image-placeholder">'+icon+'</span></span><span class="wiki-card-content"><strong>'+topic+'</strong><small>جست‌وجوی فیلم‌های '+esc(p.name)+' در آپارات</small><span class="wiki-card-more"><span>تماشای فیلم‌ها</span><b>▶</b></span></span></a>').join('')}
+ <div class="detail-section"><h3>🖼️ آلبوم تصاویر استان</h3><button type="button" class="ref-btn wide" data-province-album-open>نمایش آلبوم تصاویر ←</button><p class="media-note">تصاویر دیدنی‌های تاریخی، طبیعت و چهره‌های شاخص را به‌صورت تمام‌صفحه ورق بزنید.</p></div><div class="detail-section province-gallery-section"><h3>🎬 فیلم‌های معرفی و گردشگری استان</h3><div class="province-gallery-grid">
+ <a class="wiki-card" target="_blank" rel="noopener noreferrer" href="https://www.aparat.com/search/${n}%20${encodeURIComponent('معرفی گردشگری ایران')}"><span class="wiki-image"><span class="wiki-image-placeholder">🧭</span></span><span class="wiki-card-content"><strong>معرفی و گردشگری</strong><small>جست‌وجوی فیلم‌های ${esc(p.name)} در آپارات</small><span class="wiki-card-more"><span>تماشای فیلم‌ها</span><b>▶</b></span></span></a>
  </div></div>`;
- wireWikiImages($('provinceDetail'));
+  wireWikiImages($('provinceDetail'));
  const box=$('provinceRelated');
  if(box&&related.length)box.innerHTML=`<div class="detail-section"><h3>📚 مدخل‌های مرتبط دانشنامه</h3><p class="media-note">کارت‌های مرتبط در سه بخش بالا نمایش داده شده‌اند.</p></div>`;
 }/* دانشنامه */
