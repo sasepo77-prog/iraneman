@@ -80,6 +80,21 @@
 
 <div id="quizOverlay" class="overlay hidden"><div class="quiz-panel"><div class="quiz-top"><button id="closeQuiz">✕</button><span id="quizCounter">پرسش ۱</span><span id="quizScore">۰ امتیاز</span></div><div class="quiz-progress"><div id="quizProgress"></div></div><div class="quiz-progress timer hidden" id="timerWrap"><div id="timerBar"></div></div><div class="quiz-category" id="quizCategory">دانایی ایران</div><h2 id="questionText">پرسش</h2><div id="answers" class="answers"></div><div id="feedback" class="feedback"></div><div id="refBox"></div><button id="nextQuestion" class="primary-btn next-btn" disabled>پرسش بعدی ←</button></div></div>
 <div id="confirmOverlay" class="overlay hidden"><div class="quiz-panel"><h2 id="cfTitle"></h2><p id="cfText" class="muted"></p><button class="primary-btn wide" id="cfYes">بله، وارد می‌شوم</button><button class="filter wide" id="cfNo">انصراف</button></div></div>
+<div id="provinceAlbum" class="province-album hidden" role="dialog" aria-modal="true" aria-label="آلبوم تصاویر استان" aria-hidden="true">
+ <div class="province-album-top">
+  <div class="province-album-heading"><span id="provinceAlbumProvince">ایران‌من</span><strong id="provinceAlbumCounter">۱ / ۱</strong></div>
+  <button id="provinceAlbumClose" class="province-album-icon" type="button" aria-label="بستن آلبوم">✕</button>
+ </div>
+ <div id="provinceAlbumStage" class="province-album-stage">
+  <button id="provinceAlbumPrev" class="province-album-nav province-album-prev" type="button" aria-label="تصویر قبلی">‹</button>
+  <div class="province-album-view"><img id="provinceAlbumImage" alt="" hidden><div id="provinceAlbumEmpty" class="province-album-empty">در حال بارگذاری تصویر…</div></div>
+  <button id="provinceAlbumNext" class="province-album-nav province-album-next" type="button" aria-label="تصویر بعدی">›</button>
+ </div>
+ <div class="province-album-bottom">
+  <div><span id="provinceAlbumCategory" class="province-album-category"></span><h2 id="provinceAlbumTitle">عنوان تصویر</h2></div>
+  <div class="province-album-credit-row"><small id="provinceAlbumCredit"></small><a id="provinceAlbumSource" target="_blank" rel="noopener noreferrer" hidden>منبع و مجوز تصویر ↗</a></div>
+ </div>
+</div>
 <div id="toast" class="toast"></div>
 <script src="modules/store.js"></script>
 <script src="modules/quiz.js"></script>
@@ -98,7 +113,8 @@
 
   function syncBackButton() {
     if (!webApp.BackButton) return;
-    if (currentView() !== 'home' || !document.getElementById('quizOverlay').classList.contains('hidden') ||
+    var album = document.getElementById('provinceAlbum');
+    if ((album && !album.classList.contains('hidden')) || currentView() !== 'home' || !document.getElementById('quizOverlay').classList.contains('hidden') ||
         !document.getElementById('confirmOverlay').classList.contains('hidden')) {
       webApp.BackButton.show();
     } else {
@@ -107,9 +123,12 @@
   }
 
   function handleBack() {
+    var album = document.getElementById('provinceAlbum');
     var quiz = document.getElementById('quizOverlay');
     var confirm = document.getElementById('confirmOverlay');
-    if (quiz && !quiz.classList.contains('hidden') && window.Quiz) {
+    if (album && !album.classList.contains('hidden') && window.App && window.App.closeProvinceAlbum) {
+      window.App.closeProvinceAlbum();
+    } else if (quiz && !quiz.classList.contains('hidden') && window.Quiz) {
       window.Quiz.close();
     } else if (confirm && !confirm.classList.contains('hidden')) {
       document.getElementById('cfNo').click();
@@ -132,7 +151,7 @@
       webApp.onEvent('activated', syncBackButton);
     }
     var observer = new MutationObserver(syncBackButton);
-    document.querySelectorAll('[data-v], #quizOverlay, #confirmOverlay').forEach(function (node) {
+    document.querySelectorAll('[data-v], #quizOverlay, #confirmOverlay, #provinceAlbum').forEach(function (node) {
       observer.observe(node, { attributes: true, attributeFilter: ['class'] });
     });
     syncBackButton();
