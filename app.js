@@ -537,30 +537,43 @@ function bind(){
     cat:article.dataset.wikiArticleCat||'',
     sourceUrl:article.dataset.wikiArticleSource||''
    };
-   // در ایتا از API رسمی openLink استفاده می‌کنیم؛ window.open در WebView ممکن است مسدود شود.
+   // openLink طبق مستندات ایتا باید مستقیماً در پاسخ به کلیک کاربر فراخوانی شود.
    const eitaaWebApp=window.Eitaa&&window.Eitaa.WebApp;
    const isEitaa=!!(eitaaWebApp&&typeof eitaaWebApp.openLink==='function');
-   // در مرورگر عادی، پنجره را در همان لحظه کلیک رزرو می‌کنیم تا مسدودکننده popup مانع نشود.
-   const tab=!isEitaa?window.open('about:blank','_blank'):null;
-   article.setAttribute('aria-busy','true');
-   resolveWikipediaArticle(entry).then(url=>{
-    if(!url){
-     if(tab)tab.close();
-     toast('برای این عنوان، مقاله مستقل و دقیقی در ویکی‌پدیای فارسی پیدا نشد.');
+   if(isEitaa){
+    // از URL دقیق ثبت‌شده برای همان کارت استفاده می‌کنیم؛ اگر وجود نداشت، عنوان فارسی خود کارت.
+    let directUrl='';
+    try{
+     const source=new URL(entry.sourceUrl);
+     if(source.protocol==='https:'&&/^(fa|en)\.wikipedia\.org$/.test(source.hostname)&&/^\/wiki\/[^/]+$/.test(source.pathname)&&!source.search){
+      directUrl=source.href;
+     }
+    }catch(_){}
+    if(!directUrl&&entry.title){
+     directUrl='https://fa.wikipedia.org/wiki/'+encodeURIComponent(entry.title.trim().replace(/ /g,'_'));
+    }
+    if(!directUrl){
+     toast('پیوند معتبر ویکی‌پدیا برای این کارت ثبت نشده است.');
      return;
     }
-    if(isEitaa){
-     // openLink لینک را در مرورگر خارجی باز می‌کند و برنامک را باز نگه می‌دارد.
-     try{
-      eitaaWebApp.openLink(url,{try_browser:true});
-     }catch(err){
-      console.warn('Eitaa openLink failed:',err);
-      window.location.assign(url);
-     }
-    }else if(tab){
-     tab.location.replace(url);
+    try{
+     eitaaWebApp.openLink(directUrl,{try_browser:true});
+    }catch(err){
+     console.warn('Eitaa openLink failed:',err);
+     window.location.assign(directUrl);
+    }
+    return;
+   }
+   // در مرورگر عادی، اعتبارسنجی سخت‌گیرانه قبلی و بازکردن پنجره جدید حفظ می‌شود.
+   const tab=window.open('about:blank','_blank');
+   article.setAttribute('aria-busy','true');
+   resolveWikipediaArticle(entry).then(url=>{
+    if(url){
+     if(tab)tab.location.replace(url);
+     else window.location.assign(url);
     }else{
-     window.location.assign(url);
+     if(tab)tab.close();
+     toast('برای این عنوان، مقاله مستقل و دقیقی در ویکی‌پدیای فارسی پیدا نشد.');
     }
    }).catch(()=>{
     if(tab)tab.close();
