@@ -110,6 +110,8 @@ import "./competition-auth.js";
       status("اتاق تکمیل شد؛ مسابقه زنده آماده اجراست.", "success");
       stopPolling();
       window.dispatchEvent(new CustomEvent("iraneman:match-active", { detail: { matchId: state.matchId } }));
+      // فراخوانی مستقیم مکمل رویداد؛ اگر رویداد در ترتیب بارگذاری ماژول‌ها از دست رفت، بازی همچنان شروع می‌شود.
+      window.IranemanCompetitionGame?.start?.(state.matchId);
     } else if (isFinished) {
       status("وضعیت نهایی اتاق دریافت شد.", "info");
       stopPolling();
