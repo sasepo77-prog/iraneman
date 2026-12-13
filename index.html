@@ -73,7 +73,17 @@
 <label class="toggle"><input type="checkbox" id="timedChk"> حالت زمان‌دار (۲۰ ثانیه برای هر پرسش)</label>
 <button class="primary-btn wide" id="battleStart">شروع نبرد ←</button></div>
 <div class="detail-section"><h3>⏱️ چالش روزانه</h3><p class="muted" id="battleDaily"></p><button class="primary-btn wide" id="battleDailyBtn">چالش امروز ←</button></div>
-<div class="detail-section"><h3>🌐 رقابت آنلاین</h3><p class="muted">جدول رتبه‌بندی آنلاین به سرور و حساب کاربری نیاز دارد و در این نسخه وجود ندارد. ساختار ذخیره‌سازی (Store) برای اتصال به سرور در نسخه بعد آماده شده است.</p></div>
+<div class="detail-section competition-status-section">
+<h3>🌐 رقابت آنلاین</h3>
+<div id="competitionConnectionCard" class="competition-connection-card is-pending" role="status" aria-live="polite">
+  <span id="competitionConnectionIcon" class="competition-connection-icon" aria-hidden="true">◷</span>
+  <div class="competition-connection-copy">
+    <strong id="competitionConnectionTitle">وضعیت اتصال بررسی نشده</strong>
+    <p id="competitionConnectionText">برای فعال‌سازی هویت آنلاین، ابتدا از صفحه خوش‌آمدگویی وارد ایران‌من شوید.</p>
+  </div>
+</div>
+<p class="muted competition-status-footnote">وضعیت اتصال پس از ورود در همین بخش باقی می‌ماند و با بسته‌شدن اعلان محو نمی‌شود.</p>
+</div>
 </section>
 
 <section id="profileView" data-v="profile" class="hidden">
