@@ -4,7 +4,7 @@ import "./competition-auth.js";
   "use strict";
 
   const $ = id => document.getElementById(id);
-  const state = { matchId: null, timer: null, busy: false };
+  const state = { matchId: null, timer: null, busy: false, matchmaking: false, matchmakingTimer: null, matchmakingBusy: false };
 
   const ERROR_MESSAGES = {
     invalid_user_session: "نشست آنلاین معتبر نیست؛ دوباره وارد ایران‌من شوید.",
@@ -136,6 +136,85 @@ import "./competition-auth.js";
     }, 4000);
   }
 
+
+  async function matchmakingRequest(action = "find") {
+    return await invoke("matchmaking", { action });
+  }
+
+  function stopMatchmakingLoop() {
+    state.matchmaking = false;
+    state.matchmakingBusy = false;
+    if (state.matchmakingTimer) clearTimeout(state.matchmakingTimer);
+    state.matchmakingTimer = null;
+    const findBtn = $("competitionFindOpponentBtn");
+    const cancelBtn = $("competitionCancelSearchBtn");
+    if (findBtn) findBtn.hidden = false;
+    if (cancelBtn) cancelBtn.hidden = true;
+  }
+
+  async function pollMatchmaking() {
+    if (!state.matchmaking || state.matchmakingBusy) return;
+    state.matchmakingBusy = true;
+    try {
+      const data = await matchmakingRequest("find");
+      const result = data.result || {};
+      if (result.status === "matched" && result.match_id) {
+        stopMatchmakingLoop();
+        state.matchId = result.match_id;
+        localStorage.setItem("iraneman_active_match_id", state.matchId);
+        $("competitionRestoreBtn")?.classList.remove("hidden");
+        status("حریف پیدا شد! در حال ورود به اتاق مسابقه…", "success");
+        const match = await refreshRoom();
+        if (match?.status === "waiting") startPolling();
+        return;
+      }
+      status("در صف جست‌وجو هستید؛ به‌محض پیدا شدن حریف، مسابقه خودکار آغاز می‌شود…", "loading");
+    } catch (error) {
+      console.error("[Iraneman matchmaking]", error);
+      stopMatchmakingLoop();
+      status(errorMessage(error), "error");
+      return;
+    } finally {
+      state.matchmakingBusy = false;
+    }
+    if (state.matchmaking) state.matchmakingTimer = setTimeout(pollMatchmaking, 2500);
+  }
+
+  async function startMatchmaking() {
+    if (state.busy || state.matchmaking) return;
+    try {
+      await ensureUser();
+      stopPolling();
+      state.matchId = null;
+      state.matchmaking = true;
+      $("competitionFindOpponentBtn").hidden = true;
+      $("competitionCancelSearchBtn").hidden = false;
+      status("در حال جست‌وجوی حریف آنلاین…", "loading");
+      await pollMatchmaking();
+    } catch (error) {
+      stopMatchmakingLoop();
+      status(errorMessage(error), "error");
+    }
+  }
+
+  async function cancelMatchmaking() {
+    if (!state.matchmaking) return;
+    try {
+      const data = await matchmakingRequest("cancel");
+      if (data.result?.status === "matched" && data.result.match_id) {
+        stopMatchmakingLoop();
+        state.matchId = data.result.match_id;
+        localStorage.setItem("iraneman_active_match_id", state.matchId);
+        await refreshRoom();
+        return;
+      }
+      stopMatchmakingLoop();
+      status("جست‌وجوی حریف لغو شد.", "info");
+    } catch (error) {
+      status(errorMessage(error), "error");
+    }
+  }
+
   async function createRoom() {
     if (state.busy) return;
     setBusy(true);
@@ -243,6 +322,8 @@ import "./competition-auth.js";
 
   function init() {
     $("competitionCreateBtn")?.addEventListener("click", createRoom);
+    $("competitionFindOpponentBtn")?.addEventListener("click", startMatchmaking);
+    $("competitionCancelSearchBtn")?.addEventListener("click", cancelMatchmaking);
     $("competitionJoinBtn")?.addEventListener("click", joinRoom);
     $("competitionRestoreBtn")?.addEventListener("click", restoreRoom);
     $("competitionRefreshBtn")?.addEventListener("click", () => {
