@@ -6,6 +6,18 @@ import "./competition-auth.js";
   const $ = id => document.getElementById(id);
   const state = { matchId: null, timer: null, busy: false };
 
+  const ERROR_MESSAGES = {
+    invalid_user_session: "نشست آنلاین معتبر نیست؛ دوباره وارد ایران‌من شوید.",
+    not_enough_questions: "برای این مسابقه پرسش فعال کافی در بانک وجود ندارد.",
+    match_not_found: "اتاقی با این کد پیدا نشد یا شما عضو آن نیستید.",
+    match_full: "ظرفیت این اتاق تکمیل شده است.",
+    match_not_joinable: "این اتاق دیگر امکان پذیرش بازیکن ندارد.",
+    invalid_join_code: "کد اتاق باید دقیقاً ۸ نویسه از حروف A تا F و اعداد باشد.",
+    player_profile_required: "پروفایل آنلاین شما آماده نیست؛ اتصال امن را دوباره برقرار کنید.",
+    invalid_player_limit: "ظرفیت انتخاب‌شده معتبر نیست.",
+    invalid_question_count: "تعداد پرسش‌های انتخاب‌شده معتبر نیست."
+  };
+
   function status(message, kind = "info") {
     const el = $("competitionMatchStatus");
     if (!el) return;
@@ -14,23 +26,20 @@ import "./competition-auth.js";
   }
 
   function errorMessage(error) {
-    const code = error && error.code ? error.code : "";
-    const messages = {
-      invalid_user_session: "نشست آنلاین معتبر نیست؛ دوباره وارد ایران‌من شوید.",
-      not_enough_questions: "برای این تنظیمات، پرسش کافی در بانک مسابقه وجود ندارد.",
-      match_not_found: "اتاقی با این کد پیدا نشد.",
-      match_full: "ظرفیت این اتاق تکمیل شده است.",
-      match_not_joinable: "این اتاق دیگر امکان پذیرش بازیکن ندارد.",
-      invalid_join_code: "کد اتاق باید دقیقاً ۸ نویسه لاتین/عدد باشد.",
-      player_profile_required: "پروفایل آنلاین شما آماده نیست؛ یک‌بار اتصال امن را دوباره برقرار کنید."
-    };
-    return messages[code] || (error && error.message) || "عملیات انجام نشد؛ کمی بعد دوباره تلاش کنید.";
+    if (error?.code && ERROR_MESSAGES[error.code]) return ERROR_MESSAGES[error.code];
+    return error?.message || "عملیات انجام نشد؛ کمی بعد دوباره تلاش کنید.";
   }
 
   async function ensureUser() {
     const auth = window.IranemanCompetitionAuth;
-    if (!auth || typeof auth.ensure !== "function") throw new Error("سامانه هویت آنلاین بارگذاری نشده است.");
-    return await auth.ensure();
+    if (!auth || typeof auth.ensure !== "function") {
+      throw new Error("سامانه هویت آنلاین بارگذاری نشده است.");
+    }
+    await auth.ensure();
+    if (auth.status !== "ready" || !auth.client) {
+      throw new Error("ابتدا اتصال امن را برقرار کنید.");
+    }
+    return auth;
   }
 
   async function invoke(name, body) {
@@ -40,14 +49,16 @@ import "./competition-auth.js";
       let payload = null;
       try {
         const response = error.context;
-        if (response && typeof response.clone === "function") payload = await response.clone().json();
+        if (response && typeof response.clone === "function") {
+          payload = await response.clone().json();
+        }
       } catch (_) {}
-      const e = new Error(payload?.message || error.message || "درخواست ناموفق بود.");
+      const e = new Error(ERROR_MESSAGES[payload?.error] || error.message || "درخواست ناموفق بود.");
       e.code = payload?.error || "";
       throw e;
     }
     if (!data || data.ok !== true) {
-      const e = new Error(data?.message || "پاسخ سرور معتبر نیست.");
+      const e = new Error(ERROR_MESSAGES[data?.error] || data?.message || "پاسخ سرور معتبر نیست.");
       e.code = data?.error || "";
       throw e;
     }
@@ -72,31 +83,40 @@ import "./competition-auth.js";
     if (!card || !match) return;
     card.hidden = false;
     $("competitionRoomCode").textContent = match.join_code || "—";
-    $("competitionRoomState").textContent =
-      match.status === "active" ? "اتاق تکمیل شد؛ بازیکنان آماده‌اند."
-      : match.status === "completed" ? "این مسابقه به پایان رسیده است."
-      : match.status === "cancelled" ? "این مسابقه لغو شده است."
-      : "در انتظار پیوستن بازیکن دیگر…";
-    $("competitionRoomPlayers").textContent =
-      (match.players || []).map(p => "صندلی " + p.seat + ": " + p.display_name).join("  |  ") ||
-      (match.players_count + " از " + match.max_players + " بازیکن");
+
+    const isActive = match.status === "active";
+    const isFinished = match.status === "completed" || match.status === "cancelled";
+    $("competitionRoomState").textContent = isActive
+      ? "ظرفیت اتاق تکمیل شد؛ بازیکنان آماده‌اند."
+      : match.status === "completed"
+        ? "این مسابقه به پایان رسیده است."
+        : match.status === "cancelled"
+          ? "این مسابقه لغو شده است."
+          : "در انتظار پیوستن بازیکنان دیگر…";
+
+    const players = Array.isArray(match.players) ? match.players : [];
+    $("competitionRoomPlayers").textContent = players.length
+      ? players.map(p => "صندلی " + p.seat + ": " + p.display_name).join("  |  ")
+      : (String(match.players_count ?? match.player_count ?? 1) + " از " +
+         String(match.max_players ?? 2) + " بازیکن");
+
     $("competitionRoomMeta").textContent =
-      match.players_count + " از " + match.max_players + " بازیکن · " +
-      match.question_count + " پرسش · " +
-      (match.status === "active" ? "وضعیت: فعال" : "وضعیت: انتظار");
-    if (match.status === "active") {
-      status("اتاق تکمیل شد. هر دو بازیکن با موفقیت به مسابقه پیوسته‌اند؛ مرحله اجرای پرسش‌های زنده در گام بعدی تکمیل می‌شود.", "success");
+      String(match.players_count ?? match.player_count ?? players.length ?? 1) +
+      " از " + String(match.max_players ?? 2) + " بازیکن · " +
+      String(match.question_count ?? 10) + " پرسش · " +
+      (isActive ? "وضعیت: فعال" : isFinished ? "وضعیت: پایان‌یافته" : "وضعیت: انتظار");
+
+    if (isActive) {
+      status("اتاق تکمیل شد؛ همه بازیکنان عضو مسابقه هستند. زیرساخت اتاق آماده است و اجرای پرسش‌های زنده در مرحله بعد اضافه می‌شود.", "success");
       stopPolling();
-    } else if (match.status === "waiting") {
-      status("اتاق ساخته شد. کد را برای بازیکن دیگر بفرستید تا به مسابقه بپیوندد.", "success");
-    } else {
-      status("وضعیت اتاق به‌روزرسانی شد.", "info");
+    } else if (isFinished) {
+      status("وضعیت نهایی اتاق دریافت شد.", "info");
       stopPolling();
     }
   }
 
   async function refreshRoom() {
-    if (!state.matchId) return;
+    if (!state.matchId) return null;
     const data = await invoke("get-match", { match_id: state.matchId });
     showRoom(data.match);
     return data.match;
@@ -116,18 +136,21 @@ import "./competition-auth.js";
   async function createRoom() {
     if (state.busy) return;
     setBusy(true);
+    stopPolling();
     try {
       await ensureUser();
-      status("در حال ساخت اتاق امن و انتخاب پرسش‌ها…", "loading");
+      status("در حال ساخت اتاق امن و انتخاب محرمانه پرسش‌ها در سرور…", "loading");
       const data = await invoke("create-match", {
         question_count: 10,
-        max_players: 2,
-        category: null
+        max_players: 2
       });
-      state.matchId = data.match_id;
+      state.matchId = data.match?.match_id;
+      if (!state.matchId) throw new Error("شناسه اتاق از سرور دریافت نشد.");
       localStorage.setItem("iraneman_active_match_id", state.matchId);
+      $("competitionRestoreBtn")?.classList.remove("hidden");
       await refreshRoom();
       startPolling();
+      status("اتاق ساخته شد. کد را برای بازیکن دیگر بفرستید تا به مسابقه بپیوندد.", "success");
     } catch (error) {
       console.error("[Iraneman create match]", error);
       status(errorMessage(error), "error");
@@ -140,19 +163,25 @@ import "./competition-auth.js";
     if (state.busy) return;
     const code = ($("competitionJoinCode")?.value || "").trim().toUpperCase();
     if (!/^[A-F0-9]{8}$/.test(code)) {
-      status("کد اتاق باید ۸ نویسه لاتین/عدد باشد.", "error");
+      status("کد اتاق باید دقیقاً ۸ نویسه از حروف A تا F و اعداد باشد.", "error");
       return;
     }
+
     setBusy(true);
+    stopPolling();
     try {
       await ensureUser();
       status("در حال بررسی کد و پیوستن امن به اتاق…", "loading");
       const data = await invoke("join-match", { join_code: code });
-      state.matchId = data.match_id;
+      state.matchId = data.match?.match_id;
+      if (!state.matchId) throw new Error("شناسه اتاق از سرور دریافت نشد.");
       localStorage.setItem("iraneman_active_match_id", state.matchId);
-      await refreshRoom();
-      if (data.status === "waiting") startPolling();
-      else stopPolling();
+      $("competitionRestoreBtn")?.classList.remove("hidden");
+      const match = await refreshRoom();
+      if (match?.status === "waiting") {
+        startPolling();
+        status("با موفقیت به اتاق پیوستید. منتظر ورود بازیکنان دیگر هستید.", "success");
+      }
     } catch (error) {
       console.error("[Iraneman join match]", error);
       status(errorMessage(error), "error");
@@ -172,19 +201,39 @@ import "./competition-auth.js";
     try {
       await ensureUser();
       state.matchId = saved;
-      await refreshRoom();
-      if ($("competitionRoomState").textContent.includes("در انتظار")) startPolling();
+      const match = await refreshRoom();
+      if (match?.status === "waiting") startPolling();
+      else stopPolling();
     } catch (error) {
       console.warn("[Iraneman restore match]", error);
-      localStorage.removeItem("iraneman_active_match_id");
       state.matchId = null;
-      status("اتاق قبلی در دسترس نیست یا این حساب عضو آن نیست.", "error");
+      localStorage.removeItem("iraneman_active_match_id");
+      status(errorMessage(error), "error");
     } finally {
       setBusy(false);
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  async function copyRoomCode() {
+    const code = $("competitionRoomCode")?.textContent?.trim();
+    if (!code || code === "—") return;
+    try {
+      await navigator.clipboard.writeText(code);
+      status("کد اتاق کپی شد؛ آن را برای بازیکن دیگر بفرستید.", "success");
+    } catch (_) {
+      const helper = document.createElement("textarea");
+      helper.value = code;
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      const copied = document.execCommand("copy");
+      helper.remove();
+      status(copied ? "کد اتاق کپی شد." : "کد اتاق را یادداشت کنید: " + code, copied ? "success" : "info");
+    }
+  }
+
+  function init() {
     $("competitionCreateBtn")?.addEventListener("click", createRoom);
     $("competitionJoinBtn")?.addEventListener("click", joinRoom);
     $("competitionRestoreBtn")?.addEventListener("click", restoreRoom);
@@ -193,12 +242,21 @@ import "./competition-auth.js";
         if (match?.status === "waiting") startPolling();
       }).catch(error => status(errorMessage(error), "error"));
     });
+    $("competitionCopyCodeBtn")?.addEventListener("click", copyRoomCode);
+
     const codeInput = $("competitionJoinCode");
     codeInput?.addEventListener("input", () => {
       codeInput.value = codeInput.value.toUpperCase().replace(/[^A-F0-9]/g, "").slice(0, 8);
     });
+
     if (localStorage.getItem("iraneman_active_match_id")) {
       $("competitionRestoreBtn")?.classList.remove("hidden");
     }
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();
