@@ -2325,6 +2325,8 @@ body.album-open { overflow: hidden; }
 .iran-history-entry {
     width: 100%;
     text-align: right;
+    font: inherit;
+    color: inherit;
     font-family: inherit;
     cursor: pointer;
 }
