@@ -479,12 +479,15 @@ async function fetchProvinceAlbumPage(){
    console.warn('Province Wikimedia album failed:',error);
   }
  }finally{
-  provinceAlbumLoading=false;
   if(token===provinceAlbumToken){
-   const counter=provinceAlbumEl('provinceAlbumCounter');
-   if(counter)counter.textContent=provinceAlbumItems.length
-    ?fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length)+(provinceAlbumHasMore?' +':'')
-    :'۰ تصویر';
+   provinceAlbumLoading=false;
+   if(provinceAlbumIndex>=provinceAlbumItems.length){
+    renderProvinceAlbum();
+    if(provinceAlbumHasMore)fetchProvinceAlbumPage();
+   }else{
+    const counter=provinceAlbumEl('provinceAlbumCounter');
+    if(counter)counter.textContent=fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length)+(provinceAlbumHasMore?' +':'');
+   }
   }
  }
 }
@@ -546,6 +549,7 @@ function closeProvinceAlbum(){
  const modal=provinceAlbumEl('provinceAlbum');
  if(!modal||modal.classList.contains('hidden'))return;
  provinceAlbumToken++;
+ provinceAlbumLoading=false;
  modal.classList.add('hidden');
  modal.setAttribute('aria-hidden','true');
  document.body.classList.remove('album-open');
