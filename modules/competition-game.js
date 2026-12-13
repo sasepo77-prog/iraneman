@@ -184,6 +184,14 @@ import "./competition-auth.js";
   }
   window.addEventListener("iraneman:match-active",event=>start(event.detail?.matchId));
   window.addEventListener("iraneman:match-restored",event=>start(event.detail?.matchId));
-  const existing=window.IranemanCompetitionMatch?.getMatchId?.();
-  if(existing) start(existing);
+  // پل مستقیم برای جلوگیری از گم‌شدن رویداد فعال‌شدن اتاق بین دو ماژول.
+  window.IranemanCompetitionGame = { start };
+  const recoverActiveRoom = () => {
+    const existing = window.IranemanCompetitionMatch?.getMatchId?.();
+    if (existing) start(existing);
+  };
+  recoverActiveRoom();
+  document.addEventListener("DOMContentLoaded", recoverActiveRoom, { once:true });
+  setTimeout(recoverActiveRoom, 500);
+  setTimeout(recoverActiveRoom, 1500);
 })();
