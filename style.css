@@ -2710,3 +2710,26 @@ body.album-open { overflow: hidden; }
   padding: 7px 11px;
   font-size: 10px;
 }
+
+
+/* Live online competition */
+.competition-game-panel{margin-top:16px;padding:15px;border:1px solid rgba(37,99,235,.22);border-radius:16px;background:linear-gradient(145deg,rgba(37,99,235,.07),rgba(15,23,42,.025))}
+.competition-game-intro,.competition-question-status{font-size:.9rem;line-height:1.9;color:var(--muted,#64748b)}
+.competition-game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-weight:700}
+.competition-game-top strong{white-space:nowrap;color:var(--accent,#2563eb);font-variant-numeric:tabular-nums}
+.competition-game-progress{height:7px;overflow:hidden;border-radius:20px;background:rgba(100,116,139,.18);margin-bottom:16px}
+#competitionGameProgressBar{height:100%;width:100%;border-radius:20px;background:var(--accent,#2563eb);transition:width .25s linear}
+.competition-question-category{display:inline-block;margin-bottom:7px;color:var(--muted,#64748b);font-size:.8rem}
+#competitionQuestionPrompt{font-size:1.05rem;line-height:1.9;margin:4px 0 14px}
+.competition-question-options{display:grid;grid-template-columns:1fr;gap:9px}
+.competition-question-option{width:100%;min-height:48px;text-align:right;padding:11px 13px;border:1px solid var(--border,#dbe2ea);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;line-height:1.7}
+.competition-question-option:disabled{opacity:.68;cursor:default}
+.competition-question-option:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+.competition-question-status{margin:12px 0 0}
+.competition-scoreboard{display:grid;gap:9px;margin-top:12px}
+.competition-score-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--border,#dbe2ea)}
+.competition-score-row.is-winner{border-color:var(--accent,#2563eb);background:rgba(37,99,235,.07)}
+.competition-score-row strong{display:block}
+.competition-score-row small{color:var(--muted,#64748b)}
+.competition-score-value{white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+@media(min-width:520px){.competition-question-options{grid-template-columns:1fr 1fr}}
