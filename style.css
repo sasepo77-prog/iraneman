@@ -2733,3 +2733,9 @@ body.album-open { overflow: hidden; }
 .competition-score-row small{color:var(--muted,#64748b)}
 .competition-score-value{white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
 @media(min-width:520px){.competition-question-options{grid-template-columns:1fr 1fr}}
+
+/* Smart matchmaking */
+.competition-matchmaking-box{margin:14px 0;padding:15px;border:1px solid rgba(94,214,160,.28);border-radius:16px;background:linear-gradient(145deg,rgba(35,104,91,.18),rgba(15,35,51,.7))}
+.competition-matchmaking-box strong{display:block;color:var(--green);font-size:14px;margin-bottom:4px}
+.competition-matchmaking-box p{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:2}
+#competitionCancelSearchBtn{margin-top:8px}
