@@ -2700,3 +2700,13 @@ body.album-open { overflow: hidden; }
   .competition-join-row { grid-template-columns: 1fr; }
   .competition-join-row button { width: 100%; }
 }
+
+
+/* Align the room-code copy action with the code header */
+.competition-room-card-head > button {
+  margin-top: 0;
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 7px 11px;
+  font-size: 10px;
+}
