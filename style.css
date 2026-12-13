@@ -2722,9 +2722,8 @@ body.album-open { overflow: hidden; }
 .competition-question-category{display:inline-block;margin-bottom:7px;color:var(--muted,#64748b);font-size:.8rem}
 #competitionQuestionPrompt{font-size:1.05rem;line-height:1.9;margin:4px 0 14px}
 .competition-question-options{display:grid;grid-template-columns:1fr;gap:9px}
-.competition-question-option{width:100%;min-height:48px;text-align:right;padding:11px 13px;border:1px solid #cbd5e1;border-radius:12px;background:#eff6ff;color:#172554 !important;font:inherit;font-weight:600;cursor:pointer;line-height:1.7; -webkit-text-fill-color:#172554}
-.competition-question-option:hover:not(:disabled){background:#dbeafe;border-color:#60a5fa}
-.competition-question-option:disabled{opacity:1;color:#172554 !important;-webkit-text-fill-color:#172554;cursor:default}
+.competition-question-option{width:100%;min-height:48px;text-align:right;padding:11px 13px;border:1px solid var(--border,#dbe2ea);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;line-height:1.7}
+.competition-question-option:disabled{opacity:.68;cursor:default}
 .competition-question-option:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
 .competition-question-status{margin:12px 0 0}
 .competition-scoreboard{display:grid;gap:9px;margin-top:12px}
