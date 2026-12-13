@@ -2598,3 +2598,105 @@ body.album-open { overflow: hidden; }
   font-size: 10px;
   line-height: 1.9;
 }
+
+
+/* Online match room controls */
+.competition-room-section > p.muted {
+  font-size: 11px;
+  line-height: 1.9;
+}
+.competition-room-section > .primary-btn {
+  margin-top: 10px;
+}
+.competition-join-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 10px;
+}
+.competition-join-row input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255,255,255,.045);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+.competition-join-row input:focus {
+  border-color: var(--gold);
+}
+.competition-match-status {
+  margin: 11px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+.competition-match-status.is-loading {
+  color: var(--cyan);
+  border-color: rgba(65,195,220,.35);
+}
+.competition-match-status.is-success {
+  color: #69d6a0;
+  border-color: rgba(75,205,139,.4);
+  background: rgba(37,155,101,.06);
+}
+.competition-match-status.is-error {
+  color: #ff9b83;
+  border-color: rgba(255,125,105,.4);
+  background: rgba(255,125,105,.05);
+}
+.competition-room-card {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(245,197,107,.35);
+  border-radius: 15px;
+  background: rgba(245,197,107,.055);
+}
+.competition-room-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.competition-room-card-head span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.competition-room-card-head strong {
+  color: var(--gold-light);
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+.competition-room-card p {
+  margin: 10px 0 6px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.competition-room-card small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+.competition-room-card button {
+  margin-top: 10px;
+}
+.competition-room-section button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+@media (max-width: 360px) {
+  .competition-join-row { grid-template-columns: 1fr; }
+  .competition-join-row button { width: 100%; }
+}
