@@ -2,6 +2,7 @@
 (function(){
 let provinces=[],wiki=[],badges=[],wikiLoaded=false,wikiPromise=null,region='همه',wikiCat='همه',wikiShown=40,curProv=null,curWiki=null,view='home',lvl=0,cat='';
 const S=()=>Store.get();
+let provinceAlbumItems=[],provinceAlbumIndex=0,provinceAlbumToken=0,provinceAlbumTouchX=null;
 const NAV={home:'home',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
 const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
@@ -379,6 +380,86 @@ function linkBtn(r){const t=title(r);return t?`<button class="ref-btn" data-ref=
 function toggleFav(k,btn){const s=S(),i=s.fav.indexOf(k);i>=0?s.fav.splice(i,1):s.fav.push(k);Store.save();favUI(btn,k);checkBadges()}
 function favUI(btn,k){const on=S().fav.includes(k);btn.textContent=on?'♥':'♡';btn.classList.toggle('on',on)}
 function openRef(r){const[k,v]=r.split(':');Quiz.close();k==='p'?openProvince(v):openWiki(v)}
+/* آلبوم تمام‌صفحه تصاویر استان */
+function provinceAlbumEl(id){return document.getElementById(id)}
+function openProvinceAlbum(node){
+ const nodes=[...document.querySelectorAll('#provinceDetail .province-gallery-grid [data-wiki-image]')];
+ if(!nodes.length){toast('هنوز تصویری برای این استان آماده نیست.');return}
+ provinceAlbumItems=nodes.map(el=>{
+  const section=el.closest('.province-gallery-section');
+  const heading=section&&section.querySelector('h3');
+  return {el,query:el.dataset.wikiQuery||'',title:el.dataset.wikiTitle||'تصویر استان',category:heading?heading.childNodes[0].textContent.trim():'جاذبه‌های استان'};
+ });
+ provinceAlbumIndex=Math.max(0,nodes.indexOf(node||nodes[0]));
+ const modal=provinceAlbumEl('provinceAlbum');
+ if(!modal)return;
+ modal.classList.remove('hidden');
+ modal.setAttribute('aria-hidden','false');
+ document.body.classList.add('album-open');
+ renderProvinceAlbum();
+ provinceAlbumEl('provinceAlbumClose').focus();
+}
+function renderProvinceAlbum(){
+ const item=provinceAlbumItems[provinceAlbumIndex];
+ if(!item)return;
+ const token=++provinceAlbumToken;
+ const img=provinceAlbumEl('provinceAlbumImage');
+ const empty=provinceAlbumEl('provinceAlbumEmpty');
+ const source=provinceAlbumEl('provinceAlbumSource');
+ const title=provinceAlbumEl('provinceAlbumTitle');
+ const category=provinceAlbumEl('provinceAlbumCategory');
+ const credit=provinceAlbumEl('provinceAlbumCredit');
+ provinceAlbumEl('provinceAlbumCounter').textContent=fa(provinceAlbumIndex+1)+' / '+fa(provinceAlbumItems.length);
+ provinceAlbumEl('provinceAlbumProvince').textContent=provinces.find(p=>p.id===curProv)?.name||'ایران‌من';
+ title.textContent=item.title;
+ category.textContent=item.category;
+ credit.textContent='در حال دریافت مشخصات تصویر…';
+ img.hidden=true;img.removeAttribute('src');empty.hidden=false;empty.textContent='در حال بارگذاری تصویر…';
+ source.hidden=true;source.removeAttribute('href');
+ resolveWikiImage(item.query).then(result=>{
+  if(token!==provinceAlbumToken)return;
+  if(!result||!result.url){
+   empty.hidden=false;empty.textContent='برای این مدخل تصویر قابل‌نمایشی پیدا نشد.';
+   credit.textContent='می‌توانید با دکمه‌های قبلی و بعدی به تصویر دیگری بروید.';
+   return;
+  }
+  img.onload=()=>{if(token===provinceAlbumToken){img.hidden=false;empty.hidden=true}};
+  img.onerror=()=>{if(token===provinceAlbumToken){img.hidden=true;empty.hidden=false;empty.textContent='بارگذاری این تصویر ناموفق بود.'}};
+  img.src=result.url;
+  img.alt=item.title;
+  source.href=result.page||'#';
+  source.hidden=!result.page;
+  credit.textContent=(result.author||'نام عکاس در منبع ثبت نشده')+(result.license?' · '+result.license:'');
+  if(img.complete&&img.naturalWidth>0){img.hidden=false;empty.hidden=true}
+ }).catch(()=>{
+  if(token!==provinceAlbumToken)return;
+  empty.hidden=false;empty.textContent='دریافت تصویر ناموفق بود.';
+  credit.textContent='اتصال اینترنت را بررسی کنید.';
+ });
+}
+function moveProvinceAlbum(step){
+ if(!provinceAlbumItems.length)return;
+ provinceAlbumIndex=(provinceAlbumIndex+step+provinceAlbumItems.length)%provinceAlbumItems.length;
+ renderProvinceAlbum();
+}
+function closeProvinceAlbum(){
+ const modal=provinceAlbumEl('provinceAlbum');
+ if(!modal||modal.classList.contains('hidden'))return;
+ provinceAlbumToken++;
+ modal.classList.add('hidden');
+ modal.setAttribute('aria-hidden','true');
+ document.body.classList.remove('album-open');
+ const item=provinceAlbumItems[provinceAlbumIndex];
+ if(item&&item.el){const card=item.el.closest('.wiki-card');if(card)card.focus({preventScroll:true})}
+}
+function handleProvinceAlbumKeydown(e){
+ const modal=provinceAlbumEl('provinceAlbum');
+ if(!modal||modal.classList.contains('hidden'))return;
+ if(e.key==='Escape'){e.preventDefault();closeProvinceAlbum()}
+ else if(e.key==='ArrowLeft'){e.preventDefault();moveProvinceAlbum(1)}
+ else if(e.key==='ArrowRight'){e.preventDefault();moveProvinceAlbum(-1)}
+}
+
 /* استان‌ها */
 function provinceGalleryCard(e,kind){
  const title=String(e.title||e.name||'').trim();
@@ -440,7 +521,7 @@ async function openProvince(id){
  <div class="detail-section"><h3>💡 دانستنی</h3><p class="fact">${esc(p.fact)}</p></div>
  <div id="provinceRelated"></div>
  <div class="detail-section"><h3>🎵 موسیقی محلی</h3><button class="ref-btn" onclick="MapUI.play('${esc(id)}')">پخش موسیقی این استان</button></div>
- <div class="detail-section"><h3>🎬 تصاویر و فیلم</h3><div class="media-grid"><a class="media-link" target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=${n}%20Iran&title=Special:MediaSearch&type=image"><b>🖼️</b>جست‌وجوی تصاویر در ویکی‌مدیا</a><a class="media-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${n}%20ایران%20گردشگری"><b>▶️</b>فیلم‌های معرفی استان</a></div><p class="media-note">تصاویر کارت‌ها از منابع تصویری ویکی‌مدیا و ویکی‌پدیا دریافت می‌شوند؛ بارگذاری تصاویر به اینترنت نیاز دارد.</p></div>`;
+ <div class="detail-section"><h3>🖼️ آلبوم تصاویر استان</h3><button type="button" class="ref-btn wide" data-province-album-open>نمایش آلبوم تصاویر ←</button><p class="media-note">تصاویر دیدنی‌های تاریخی، طبیعت و چهره‌های شاخص را به‌صورت تمام‌صفحه ورق بزنید.</p></div><div class="detail-section"><h3>🎬 فیلم‌های معرفی استان</h3><div class="media-grid"><a class="media-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${n}%20ایران%20گردشگری"><b>▶️</b>فیلم‌های معرفی استان</a></div></div>`;
  wireWikiImages($('provinceDetail'));
  const box=$('provinceRelated');
  if(box&&related.length)box.innerHTML=`<div class="detail-section"><h3>📚 مدخل‌های مرتبط دانشنامه</h3><p class="media-note">کارت‌های مرتبط در سه بخش بالا نمایش داده شده‌اند.</p></div>`;
@@ -528,6 +609,11 @@ function renderProfile(){const s=S(),acc=s.answered?Math.round(s.correct/s.answe
  $('bkReset').onclick=()=>{if(confirm('همه پیشرفت پاک شود؟')){Store.reset();render();renderProfile();renderWiki()}}}
 function bind(){
  document.addEventListener('click',e=>{
+  const albumTrigger=e.target.closest('[data-province-album-open]');
+  if(albumTrigger){e.preventDefault();openProvinceAlbum();return}
+  const galleryImage=e.target.closest('#provinceDetail .province-gallery-grid [data-wiki-image]');
+  if(galleryImage){e.preventDefault();e.stopPropagation();openProvinceAlbum(galleryImage);return}
+  if(e.target.id==='provinceAlbum'){closeProvinceAlbum();return}
   const article=e.target.closest('[data-wiki-open="1"]');
   if(article){
    e.preventDefault();
@@ -594,7 +680,15 @@ function bind(){
  $('continueBtn').onclick=()=>openRef(S().lastRead);$('goEdu').onclick=()=>show('map');$('avatarBtn').onclick=()=>show('profile');
  $('favProv').onclick=()=>toggleFav('p:'+curProv,$('favProv'));$('favWiki').onclick=()=>toggleFav('w:'+curWiki,$('favWiki'));
  document.querySelectorAll('.route-card').forEach(b=>b.onclick=()=>Quiz.start({cat:b.dataset.category}));
- $('closeQuiz').onclick=()=>Quiz.close();$('nextQuestion').onclick=()=>Quiz.next();}
-window.App={render,checkBadges,toast,openProvince,show};
+ $('closeQuiz').onclick=()=>Quiz.close();$('nextQuestion').onclick=()=>Quiz.next();
+ $('provinceAlbumClose').onclick=closeProvinceAlbum;
+ $('provinceAlbumPrev').onclick=()=>moveProvinceAlbum(-1);
+ $('provinceAlbumNext').onclick=()=>moveProvinceAlbum(1);
+ const albumStage=$('provinceAlbumStage');
+ albumStage.addEventListener('touchstart',e=>{provinceAlbumTouchX=e.changedTouches[0].clientX},{passive:true});
+ albumStage.addEventListener('touchend',e=>{if(provinceAlbumTouchX===null)return;const dx=e.changedTouches[0].clientX-provinceAlbumTouchX;provinceAlbumTouchX=null;if(Math.abs(dx)>48)moveProvinceAlbum(dx<0?1:-1)},{passive:true});
+ document.addEventListener('keydown',handleProvinceAlbumKeydown);
+}
+window.App={render,checkBadges,toast,openProvince,show,closeProvinceAlbum};
 init();
 })();
