@@ -2,7 +2,9 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#101b2d"><title>ایران‌من | سرزمین دانایی</title>
+<meta name="theme-color" content="#101b2d">
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+<title>ایران‌من | سرزمین دانایی</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="splash-active">
@@ -83,6 +85,65 @@
 <script src="modules/quiz.js"></script>
 <script src="app.js"></script>
 <script src="modules/map.js"></script>
+<script>
+(function () {
+  'use strict';
+  var webApp = window.Eitaa && window.Eitaa.WebApp;
+  if (!webApp) return; // اجرای عادی وب بدون تغییر باقی می‌ماند.
+
+  function currentView() {
+    var active = document.querySelector('[data-v]:not(.hidden)');
+    return active ? active.getAttribute('data-v') : 'home';
+  }
+
+  function syncBackButton() {
+    if (!webApp.BackButton) return;
+    if (currentView() !== 'home' || !document.getElementById('quizOverlay').classList.contains('hidden') ||
+        !document.getElementById('confirmOverlay').classList.contains('hidden')) {
+      webApp.BackButton.show();
+    } else {
+      webApp.BackButton.hide();
+    }
+  }
+
+  function handleBack() {
+    var quiz = document.getElementById('quizOverlay');
+    var confirm = document.getElementById('confirmOverlay');
+    if (quiz && !quiz.classList.contains('hidden') && window.Quiz) {
+      window.Quiz.close();
+    } else if (confirm && !confirm.classList.contains('hidden')) {
+      document.getElementById('cfNo').click();
+    } else if (window.App) {
+      var view = currentView();
+      var previous = { wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home' };
+      if (previous[view]) window.App.show(previous[view]);
+    }
+    window.setTimeout(syncBackButton, 0);
+  }
+
+  try {
+    if (typeof webApp.expand === 'function') webApp.expand();
+    if (typeof webApp.enableVerticalSwipes === 'function') webApp.enableVerticalSwipes();
+    if (webApp.BackButton && typeof webApp.BackButton.onClick === 'function') {
+      webApp.BackButton.onClick(handleBack);
+    }
+    if (typeof webApp.onEvent === 'function') {
+      webApp.onEvent('viewportChanged', syncBackButton);
+      webApp.onEvent('activated', syncBackButton);
+    }
+    var observer = new MutationObserver(syncBackButton);
+    document.querySelectorAll('[data-v], #quizOverlay, #confirmOverlay').forEach(function (node) {
+      observer.observe(node, { attributes: true, attributeFilter: ['class'] });
+    });
+    syncBackButton();
+    if (typeof webApp.ready === 'function') webApp.ready();
+  } catch (error) {
+    console.warn('Eitaa WebApp initialization failed:', error);
+    try { if (typeof webApp.ready === 'function') webApp.ready(); } catch (_) {}
+  }
+})();
+</script>
+
 <script>
 (function () {
   const screen = document.getElementById('welcomeScreen');
