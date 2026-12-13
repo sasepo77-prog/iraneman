@@ -537,16 +537,30 @@ function bind(){
     cat:article.dataset.wikiArticleCat||'',
     sourceUrl:article.dataset.wikiArticleSource||''
    };
-   // پنجره فقط پس از کلیک کاربر باز می‌شود؛ مقصد اشتباه موقت نمایش داده نمی‌شود.
-   const tab=window.open('about:blank','_blank');
+   // در ایتا از API رسمی openLink استفاده می‌کنیم؛ window.open در WebView ممکن است مسدود شود.
+   const eitaaWebApp=window.Eitaa&&window.Eitaa.WebApp;
+   const isEitaa=!!(eitaaWebApp&&typeof eitaaWebApp.openLink==='function');
+   // در مرورگر عادی، پنجره را در همان لحظه کلیک رزرو می‌کنیم تا مسدودکننده popup مانع نشود.
+   const tab=!isEitaa?window.open('about:blank','_blank'):null;
    article.setAttribute('aria-busy','true');
    resolveWikipediaArticle(entry).then(url=>{
-    if(url){
-     if(tab)tab.location.replace(url);
-     else window.location.assign(url);
-    }else{
+    if(!url){
      if(tab)tab.close();
      toast('برای این عنوان، مقاله مستقل و دقیقی در ویکی‌پدیای فارسی پیدا نشد.');
+     return;
+    }
+    if(isEitaa){
+     // openLink لینک را در مرورگر خارجی باز می‌کند و برنامک را باز نگه می‌دارد.
+     try{
+      eitaaWebApp.openLink(url,{try_browser:true});
+     }catch(err){
+      console.warn('Eitaa openLink failed:',err);
+      window.location.assign(url);
+     }
+    }else if(tab){
+     tab.location.replace(url);
+    }else{
+     window.location.assign(url);
     }
    }).catch(()=>{
     if(tab)tab.close();
