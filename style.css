@@ -2447,6 +2447,12 @@ body.album-open { overflow: hidden; }
     box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 7px rgba(0,0,0,.16);
 }
 
+.iran-history-topline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
 .iran-history-action {
     display: flex;
     align-items: center;
@@ -2516,7 +2522,7 @@ body.album-open { overflow: hidden; }
 }
 @media (min-width: 650px) {
     .iran-history-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .iran-history-item { min-height: 82px; padding: 11px; }
+    .iran-history-item { min-height: 112px; padding: 12px; }
 }
 @media (max-width: 360px) {
     .iran-history-group { padding: 10px; }
