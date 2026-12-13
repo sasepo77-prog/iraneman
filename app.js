@@ -7,7 +7,7 @@ let provinceAlbumSearchTerms=[],provinceAlbumQueryIndex=0,provinceAlbumContinue=
 const NAV={home:'home',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
 const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
-const WIKI_IMAGE_CACHE_KEY='iraneman_wiki_images_v3';
+const WIKI_IMAGE_CACHE_KEY='iraneman_wiki_images_v4';
 const imageCache=(()=>{try{return JSON.parse(localStorage.getItem(WIKI_IMAGE_CACHE_KEY)||'{}')}catch(_){return {}}})();
 const escAttr=s=>esc(String(s||''));
 function isTemplateText(s){
@@ -201,7 +201,7 @@ async function findCommonsImage(query){
  const attempts=[query,query+' Iran'];
  for(const term of attempts){
   try{
-   const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:term,gsrnamespace:'6',gsrlimit:'20',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'900',format:'json',origin:'*'});
+   const params=new URLSearchParams({action:'query',generator:'search',gsrsearch:term,gsrnamespace:'6',gsrlimit:'8',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'640',format:'json',origin:'*'});
    const response=await fetch('https://commons.wikimedia.org/w/api.php?'+params.toString());
    if(!response.ok)continue;
    const data=await response.json();
@@ -230,8 +230,9 @@ async function resolveWikiImage(query){
  const key=cleanWikiText(query).toLocaleLowerCase('fa');
  if(Object.prototype.hasOwnProperty.call(imageCache,key))return imageCache[key]||null;
  let found=null;
- try{found=await findWikipediaImage(query)}catch(_){}
- if(!found)try{found=await findCommonsImage(query)}catch(_){}
+ // جست‌وجوی مستقیم در Wikimedia Commons اولویت دارد تا درخواست‌های متوالی ویکی‌پدیا حذف شوند.
+ try{found=await findCommonsImage(query)}catch(_){}
+ if(!found)try{found=await findWikipediaImage(query)}catch(_){}
  if(found){imageCache[key]=found;saveImageCache();}
  else {imageCache[key]=null;saveImageCache();}
  return found;
@@ -268,7 +269,7 @@ function wireWikiImages(root){
  if('IntersectionObserver' in window){
    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
      if(entry.isIntersecting){observer.unobserve(entry.target);load(entry.target)}
-   }),{rootMargin:'700px'});
+   }),{rootMargin:'250px'});
    nodes.forEach(n=>observer.observe(n));
  }else nodes.forEach(load);
 }
@@ -427,8 +428,8 @@ async function fetchProvinceAlbumPage(){
    const params=new URLSearchParams({
     action:'query',generator:'search',
     gsrsearch:provinceAlbumSearchTerms[provinceAlbumQueryIndex],
-    gsrnamespace:'6',gsrlimit:'50',
-    prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'1800',
+    gsrnamespace:'6',gsrlimit:'20',
+    prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'1000',
     format:'json',origin:'*'
    });
    if(provinceAlbumContinue)Object.entries(provinceAlbumContinue).forEach(([k,v])=>params.set(k,v));
@@ -731,11 +732,11 @@ function bind(){
    const eitaaWebApp=window.Eitaa&&window.Eitaa.WebApp;
    const isEitaa=!!(eitaaWebApp&&typeof eitaaWebApp.openLink==='function');
    if(isEitaa){
-    // از URL دقیق ثبت‌شده برای همان کارت استفاده می‌کنیم؛ اگر وجود نداشت، عنوان فارسی خود کارت.
+    // در محیط ایتا فقط مقصد فارسی مجاز است؛ URL انگلیسیِ sourceUrl هرگز مستقیماً باز نمی‌شود.
     let directUrl='';
     try{
      const source=new URL(entry.sourceUrl);
-     if(source.protocol==='https:'&&/^(fa|en)\.wikipedia\.org$/.test(source.hostname)&&/^\/wiki\/[^/]+$/.test(source.pathname)&&!source.search){
+     if(source.protocol==='https:'&&source.hostname==='fa.wikipedia.org'&&source.pathname.startsWith('/wiki/')&&!source.search){
       directUrl=source.href;
      }
     }catch(_){}
