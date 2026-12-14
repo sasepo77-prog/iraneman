@@ -3239,3 +3239,48 @@ body.competition-live-lock{overflow:hidden!important}
  #battleView .battle-choice-group,#battleView .battle-daily-card,#battleView .battle-matchmaking-card{transition:box-shadow .2s ease,transform .2s ease}
  #battleView .battle-choice-group:focus-within{box-shadow:0 7px 17px rgba(30,60,100,.1)}
 }
+
+
+/* Fix: make live competition an opaque viewport-level layer above the battle page.
+   Keep this block last so page-scoped card styles cannot make it translucent. */
+html body #competitionGamePanel.is-playing{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483647!important;
+  box-sizing:border-box!important;
+  width:100vw!important;
+  max-width:none!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:100vh!important;
+  margin:0!important;
+  padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#071426!important;
+  color:#fff!important;
+  opacity:1!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+  isolation:isolate!important;
+}
+html body #competitionGamePanel.is-playing #competitionQuestionArea{
+  box-sizing:border-box!important;
+  width:min(100%,760px)!important;
+  max-width:100%!important;
+  margin:auto!important;
+  background:#10233d!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:18px!important;
+  opacity:1!important;
+}
+html body #competitionGamePanel.is-playing #competitionQuestionArea[hidden]{
+  display:none!important;
+}
+html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
+  color:#fff!important;
+}
