@@ -18,6 +18,73 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 });
 
 let bootstrapPromise = null;
+let welcomePromise = null;
+
+async function sendFirstEitaaWelcome(webApp) {
+  if (!webApp || typeof webApp.requestWriteAccess !== "function" || !webApp.initData) return;
+  if (welcomePromise) return welcomePromise;
+
+  welcomePromise = (async () => {
+    const statusResult = await supabase.functions.invoke("eitaa-welcome", {
+      body: { action: "status", initData: webApp.initData }
+    });
+    if (statusResult.error || !statusResult.data?.ok) {
+      throw new Error("welcome_status_unavailable");
+    }
+    if (statusResult.data.sent || statusResult.data.pending) return;
+
+    // این فیلد فقط برای جلوگیری از نمایش دوباره پنجره مجوز به‌عنوان راهنمای رابط استفاده می‌شود؛
+    // هویت کاربر و مجوز نهایی در سرور و سرویس ارسال ایتا بررسی می‌شود.
+    let granted = webApp.initDataUnsafe?.user?.allows_write_to_pm === true;
+    if (!granted) {
+      granted = await new Promise(resolve => {
+        let settled = false;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(value === true);
+        };
+        const timer = setTimeout(() => finish(false), 30000);
+        try {
+          webApp.requestWriteAccess(finish);
+        } catch {
+          finish(false);
+        }
+      });
+    }
+
+    if (!granted) {
+      if (window.App?.toast) {
+        window.App.toast("اجازه ارسال پیام داده نشد؛ ایران‌من بدون این مجوز هم قابل استفاده است.");
+      }
+      return;
+    }
+
+    const sendResult = await supabase.functions.invoke("eitaa-welcome", {
+      body: {
+        action: "send",
+        initData: webApp.initData,
+        writeAccessGranted: true
+      }
+    });
+    if (sendResult.error || !sendResult.data?.ok) {
+      throw new Error(sendResult.data?.error || "welcome_message_delivery_failed");
+    }
+    if (sendResult.data.sent && window.App?.toast) {
+      window.App.toast("پیام خوش‌آمدگویی ایران‌من در گفتگوی ایتای شما ارسال شد.");
+    }
+  })().catch(error => {
+    console.warn("[Iraneman Eitaa welcome]", error);
+    if (window.App?.toast) {
+      window.App.toast("ارسال پیام خوش‌آمدگویی انجام نشد؛ استفاده از ایران‌من ادامه دارد.");
+    }
+  }).finally(() => {
+    welcomePromise = null;
+  });
+
+  return welcomePromise;
+}
 
 function renderConnectionStatus(status, detail = "") {
   const card = document.getElementById("competitionConnectionCard");
@@ -162,8 +229,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const enterButton = document.getElementById("enterIraneman");
   if (!enterButton) return;
   enterButton.addEventListener("click", () => {
-    ensureCompetitionIdentity().catch(() => {
-      // خطا در کارت وضعیت اتصال نمایش داده می‌شود؛ مسیر آفلاین مسدود نمی‌شود.
-    });
+    ensureCompetitionIdentity()
+      .then(() => sendFirstEitaaWelcome(getEitaaWebApp()))
+      .catch(() => {
+        // خطا در کارت وضعیت اتصال نمایش داده می‌شود؛ مسیر آفلاین مسدود نمی‌شود.
+      });
   });
 });
