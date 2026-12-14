@@ -1,0 +1,29 @@
+name: Question bank audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "data/questions.json"
+      - "tools/audit_questions.py"
+      - ".github/workflows/question-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run read-only audit
+        run: python tools/audit_questions.py --input data/questions.json --out-dir audit-output
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: iraneman-question-audit
+          path: audit-output/
+          if-no-files-found: error
