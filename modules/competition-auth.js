@@ -1,6 +1,7 @@
 /*
- * هویت آنلاین رقابت ایران‌من
- * ورود ناشناس با Supabase؛ پیشرفت فعلی بازی همچنان به‌صورت محلی و بدون تغییر باقی می‌ماند.
+ * احراز هویت آنلاین ایران‌من
+ * در ایتا: اعتبارسنجی initData در Edge Function و دریافت نشست پایدار Supabase.
+ * در مرورگر عادی: حفظ ورود ناشناس قبلی برای سازگاری نسخه وب.
  */
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 
@@ -30,9 +31,9 @@ function renderConnectionStatus(status, detail = "") {
 
   const states = {
     pending: ["◷", "وضعیت اتصال بررسی نشده", "برای فعال‌سازی هویت آنلاین، ابتدا از صفحه خوش‌آمدگویی وارد ایران‌من شوید."],
-    connecting: ["◌", "در حال برقراری اتصال امن…", "در حال بررسی نشست کاربر و ساخت پروفایل آنلاین در سرور هستیم."],
-    ready: ["✓", "اتصال امن برقرار است", "هویت آنلاین شما با موفقیت فعال شد. اکنون می‌توانید برای ورود به رقابت آنلاین آماده شوید."],
-    error: ["!", "اتصال برقرار نشد", "ورود آنلاین کامل نشد. اتصال اینترنت را بررسی و برنامه را دوباره باز کنید؛ بخش‌های آفلاین همچنان فعال‌اند."]
+    connecting: ["◌", "در حال برقراری اتصال امن…", "در حال بررسی هویت ایتا و ساخت نشست پایدار رقابت هستیم."],
+    ready: ["✓", "اتصال امن برقرار است", "هویت آنلاین شما با حساب ایتا پیوند خورد. اکنون می‌توانید وارد رقابت آنلاین شوید."],
+    error: ["!", "اتصال برقرار نشد", "احراز هویت کامل نشد. اتصال اینترنت و تنظیمات ورود امن را بررسی کنید؛ بخش‌های آفلاین همچنان فعال‌اند."]
   };
   const state = states[status] || states.pending;
   icon.textContent = state[0];
@@ -40,31 +41,74 @@ function renderConnectionStatus(status, detail = "") {
   text.textContent = detail || state[2];
 }
 
+function getEitaaWebApp() {
+  return window.Eitaa && window.Eitaa.WebApp ? window.Eitaa.WebApp : null;
+}
+
+async function establishEitaaSession(webApp) {
+  const initData = typeof webApp.initData === "string" ? webApp.initData : "";
+  if (!initData) {
+    throw new Error("Eitaa initData is unavailable; refusing insecure anonymous fallback inside Eitaa.");
+  }
+
+  const { data: current } = await supabase.auth.getSession();
+  const headers = {};
+  if (current.session?.access_token) {
+    headers.Authorization = "Bearer " + current.session.access_token;
+  }
+
+  const { data, error } = await supabase.functions.invoke("eitaa-auth", {
+    body: { initData },
+    headers
+  });
+  if (error) throw error;
+  if (!data || data.ok !== true || !data.session?.access_token || !data.session?.refresh_token) {
+    throw new Error(data?.error || "Eitaa authentication returned an invalid session.");
+  }
+
+  const { error: sessionError } = await supabase.auth.setSession({
+    access_token: data.session.access_token,
+    refresh_token: data.session.refresh_token
+  });
+  if (sessionError) throw sessionError;
+
+  return data.user || null;
+}
+
 async function ensureCompetitionIdentity() {
   if (bootstrapPromise) return bootstrapPromise;
 
   renderConnectionStatus("connecting");
   bootstrapPromise = (async () => {
-    let { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-    if (sessionError) throw sessionError;
+    const webApp = getEitaaWebApp();
+    let eitaaUser = null;
 
-    if (!sessionData.session) {
-      const { data, error } = await supabase.auth.signInAnonymously();
-      if (error) throw error;
-      sessionData = { session: data.session };
+    if (webApp) {
+      // ایتا فقط با initData امضاشده و اعتبارسنجی‌شده در سرور پذیرفته می‌شود.
+      eitaaUser = await establishEitaaSession(webApp);
+    } else {
+      // حالت وب خارج از ایتا بدون تغییر، با ورود ناشناس Supabase کار می‌کند.
+      let { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+
+      if (!sessionData.session) {
+        const { data, error } = await supabase.auth.signInAnonymously();
+        if (error) throw error;
+        sessionData = { session: data.session };
+      }
+      if (!sessionData.session?.access_token) {
+        throw new Error("Supabase browser session was not created");
+      }
     }
 
-    if (!sessionData.session || !sessionData.session.access_token) {
-      throw new Error("Supabase session was not created");
-    }
-
-    const localName = window.Store && window.Store.get
-      ? window.Store.get().nick
-      : "کاوشگر";
+    const localName = window.Store && window.Store.get ? window.Store.get().nick : "";
+    const displayName = eitaaUser?.first_name
+      ? [eitaaUser.first_name, eitaaUser.last_name].filter(Boolean).join(" ").slice(0, 40)
+      : (localName || "کاوشگر");
 
     const { data: profileData, error: profileError } =
       await supabase.functions.invoke("bootstrap-player", {
-        body: { display_name: localName || "کاوشگر" }
+        body: { display_name: displayName || "کاوشگر" }
       });
 
     if (profileError) throw profileError;
@@ -72,10 +116,12 @@ async function ensureCompetitionIdentity() {
       throw new Error("Player profile bootstrap returned an invalid response");
     }
 
+    const { data: finalSession } = await supabase.auth.getSession();
     window.IranemanCompetitionAuth.status = "ready";
     window.IranemanCompetitionAuth.user = {
-      id: sessionData.session.user.id,
-      isAnonymous: sessionData.session.user.is_anonymous === true,
+      id: finalSession.session.user.id,
+      isAnonymous: finalSession.session.user.is_anonymous === true,
+      eitaa: eitaaUser,
       profile: profileData.profile
     };
 
@@ -100,14 +146,13 @@ window.IranemanCompetitionAuth = {
   ensure: ensureCompetitionIdentity
 };
 
-// فقط پس از اقدام آگاهانه کاربر برای ورود به برنامه، حساب ناشناس ساخته/بازیابی می‌شود.
 document.addEventListener("DOMContentLoaded", () => {
   renderConnectionStatus("pending");
   const enterButton = document.getElementById("enterIraneman");
   if (!enterButton) return;
   enterButton.addEventListener("click", () => {
     ensureCompetitionIdentity().catch(() => {
-      // خطا به کاربر اطلاع داده می‌شود؛ تجربه آفلاین نباید متوقف شود.
+      // خطا در کارت وضعیت اتصال نمایش داده می‌شود؛ مسیر آفلاین مسدود نمی‌شود.
     });
   });
 });
