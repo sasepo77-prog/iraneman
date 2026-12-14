@@ -161,6 +161,7 @@ import "./competition-auth.js";
       row.append(copy,score);
       board.appendChild(row);
     });
+    window.dispatchEvent(new CustomEvent("iraneman:competition-score-updated"));
     showStatus("مسابقه پایان یافت؛ امتیازها در جدول فصل ثبت شدند.");
     $("competitionGamePanel").hidden=false;
     } finally {

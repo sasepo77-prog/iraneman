@@ -706,7 +706,7 @@ function renderProfile(){const s=S(),acc=s.answered?Math.round(s.correct/s.answe
 <div class="detail-section"><h3>🕒 تاریخچه بازی</h3>${s.history.slice(0,10).map(h=>`<p class="hist">${esc(h.d)} · ${esc(h.m)} · ${fa(h.ok)} از ${fa(h.n)} · ${fa(h.pts)} امتیاز</p>`).join('')||'<span class="muted">هنوز بازی‌ای ثبت نشده.</span>'}</div>
 <div class="detail-section"><h3>💾 پشتیبان‌گیری</h3><p class="media-note">اطلاعات فقط در همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر، متن زیر را کپی و در دستگاه دیگر وارد کن.</p><textarea id="bk" class="txt" rows="3"></textarea><div class="filter-row"><button class="filter" id="bkOut">نمایش پشتیبان</button><button class="filter" id="bkIn">بازیابی از متن</button><button class="filter" id="bkReset">پاک‌کردن همه</button></div></div>`;
  let av=s.avatar;$('profileBody').querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{av=b.dataset.av;$('profileBody').querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('active',x===b))});
- $('saveNick').onclick=()=>{s.nick=$('nickIn').value.trim().slice(0,20)||'کاوشگر';s.avatar=av;Store.save();render();renderProfile();toast('ذخیره شد')};
+ $('saveNick').onclick=()=>{s.nick=$('nickIn').value.trim().slice(0,20)||'کاوشگر';s.avatar=av;Store.save();window.dispatchEvent(new CustomEvent('iraneman:profile-updated'));render();renderProfile();toast('ذخیره شد')};
  $('bkOut').onclick=()=>{$('bk').value=Store.exportJSON();$('bk').select()};
  $('bkIn').onclick=()=>{try{Store.importJSON($('bk').value);render();renderProfile();toast('بازیابی شد')}catch(e){toast('متن پشتیبان معتبر نیست')}};
  $('bkReset').onclick=()=>{if(confirm('همه پیشرفت پاک شود؟')){Store.reset();render();renderProfile();renderWiki()}}}

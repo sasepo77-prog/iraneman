@@ -2763,3 +2763,26 @@ body.competition-live-lock{overflow:hidden!important}
 #competitionGamePanel.is-playing .competition-question-options{gap:12px}
 #competitionGamePanel.is-playing .competition-question-option{min-height:60px;font-size:1.05rem;padding:14px 16px}
 #competitionGamePanel.is-playing .competition-question-status{text-align:center;margin-top:18px}
+
+
+/* Online competition ranking on the home screen */
+.online-ranking-card{margin:0 0 16px;padding:17px;border:1px solid rgba(224,177,76,.32);background:linear-gradient(145deg,rgba(224,177,76,.10),rgba(22,39,58,.92))}
+.online-ranking-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.online-ranking-heading h3{margin:3px 0 0;font-size:1.05rem}
+.online-ranking-emblem{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:rgba(224,177,76,.14);font-size:23px}
+.online-ranking-personal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
+.online-ranking-personal>div{padding:12px;border-radius:13px;background:rgba(10,24,40,.48);border:1px solid rgba(255,255,255,.07)}
+.online-ranking-personal small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.online-ranking-personal strong{display:block;font-size:1.3rem;font-weight:900;color:var(--text,#fff);font-variant-numeric:tabular-nums}
+.online-ranking-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.online-ranking-list-head strong{font-size:.9rem}
+.online-ranking-list-head small,.online-ranking-status{color:var(--muted);font-size:10px}
+.online-leaderboard-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.online-leaderboard-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:11px;background:rgba(10,24,40,.36);border:1px solid rgba(255,255,255,.06);font-size:12px}
+.online-leaderboard-list li.is-me{border-color:rgba(224,177,76,.55);background:rgba(224,177,76,.10)}
+.online-leaderboard-player{display:flex;align-items:center;gap:9px;min-width:0}
+.online-leaderboard-rank{min-width:25px;font-weight:900;color:var(--accent,#e0b14c);font-variant-numeric:tabular-nums}
+.online-leaderboard-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.online-leaderboard-points{white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+.online-ranking-placeholder{justify-content:center!important;color:var(--muted);text-align:center}
+.online-ranking-status{margin:10px 0 0;line-height:1.8}

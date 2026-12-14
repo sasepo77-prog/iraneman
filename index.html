@@ -24,6 +24,20 @@
 <main id="homeView" data-v="home">
 <section class="hero card"><div class="hero-copy"><span class="pill">ماجراجویی دانایی</span><h2>ایران را کشف کن؛<br>قهرمان دانایی شو!</h2><p>از تاریخ و تمدن تا طبیعت و فرهنگ؛ هر روز چیز تازه‌ای کشف کن.</p><button class="primary-btn" id="startBtn">شروع ماجراجویی ←</button></div><div class="hero-art"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="map-mark">ایران</div></div></section>
 <section class="stats-grid"><div class="stat card"><span>⭐</span><strong id="points">۰</strong><small>امتیاز کل</small></div><div class="stat card"><span>🏅</span><strong id="level">۱</strong><small>سطح دانایی</small></div><div class="stat card"><span>🔥</span><strong id="streak">۰</strong><small>روز پیاپی</small></div></section>
+
+<section class="online-ranking-card card" id="onlineRankingCard" aria-live="polite">
+  <div class="online-ranking-heading">
+    <div><span class="eyebrow">تالار افتخارات رقابت آنلاین</span><h3>رتبه‌بندی بازیکنان</h3></div>
+    <span class="online-ranking-emblem" aria-hidden="true">🏆</span>
+  </div>
+  <div class="online-ranking-personal">
+    <div><small>امتیاز آنلاین شما</small><strong id="onlineRankingPoints">—</strong></div>
+    <div><small>جایگاه شما</small><strong id="onlineRankingRank">—</strong></div>
+  </div>
+  <div class="online-ranking-list-head"><strong>برترین بازیکنان</strong><small id="onlineRankingPopulation"></small></div>
+  <ol id="onlineLeaderboardList" class="online-leaderboard-list"><li class="online-ranking-placeholder">پس از ورود به ایران‌من، رتبه‌بندی نمایش داده می‌شود.</li></ol>
+  <p id="onlineRankingStatus" class="online-ranking-status">امتیازها بر اساس نتایج قطعی مسابقات آنلاین محاسبه می‌شوند.</p>
+</section>
 <section class="progress-card card"><div class="progress-row"><span>پیشرفت تا سطح بعد</span><b id="progressText">۰ / ۱۰۰</b></div><div class="progress-track"><div id="progressBar"></div></div><p id="rankText">تازه‌وارد سرزمین دانایی</p></section>
 <section class="daily card" id="dailyCard"><div class="daily-icon">🎯</div><div><span class="eyebrow">چالش روزانه</span><h3>۵ پرسش مشترک امروز</h3><p id="dailyNote">با تکمیل آن امروز ۳۰ امتیاز پاداش بگیر.</p></div><button id="dailyBtn">←</button></section>
 <section class="daily card hidden" id="continueCard"><div class="daily-icon">📖</div><div><span class="eyebrow">ادامه مطالعه</span><h3 id="continueTitle"></h3></div><button id="continueBtn">←</button></section>
@@ -239,4 +253,5 @@
  <script type="module" src="modules/competition-auth.js"></script>
 <script type="module" src="modules/competition-match.js"></script>
 <script type="module" src="modules/competition-game.js"></script>
+<script type="module" src="modules/competition-ranking.js"></script>
 </body></html>
