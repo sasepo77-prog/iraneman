@@ -2786,3 +2786,124 @@ body.competition-live-lock{overflow:hidden!important}
 .online-leaderboard-points{white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
 .online-ranking-placeholder{justify-content:center!important;color:var(--muted);text-align:center}
 .online-ranking-status{margin:10px 0 0;line-height:1.8}
+
+
+/* =========================================================
+   IRANEMAN HOME REDESIGN — visual-only layer
+   Scope: home dashboard presentation. No IDs, handlers or
+   application logic are changed.
+   ========================================================= */
+.app-shell{max-width:760px;padding:12px 14px calc(105px + env(safe-area-inset-bottom))}
+.topbar{
+  min-height:178px;align-items:flex-start;justify-content:center;
+  margin:-12px -14px 14px;padding:25px 20px 24px;
+  overflow:hidden;border-radius:0 0 25px 25px;
+  background:
+    linear-gradient(90deg,rgba(4,22,47,.08),rgba(4,22,47,.72) 45%,rgba(4,22,47,.10)),
+    linear-gradient(0deg,rgba(4,22,47,.45),transparent 65%),
+    url("assets/images/iraneman-welcome.png") center 42%/cover no-repeat;
+  border-bottom:3px solid #e8b64e;
+  box-shadow:0 12px 28px rgba(0,0,0,.24);
+}
+.topbar>div{position:relative;z-index:1;text-align:center;margin:auto}
+.topbar .eyebrow{display:inline-block;padding:4px 12px;border:1px solid rgba(255,255,255,.3);border-radius:20px;background:rgba(5,25,55,.48);color:#ffe5a7}
+.topbar h1{margin:5px 0 0;font-size:clamp(34px,8vw,48px);font-weight:1000;color:#fff;text-shadow:0 3px 0 #9c5e19,0 6px 18px rgba(0,0,0,.55)}
+.topbar h1 span{color:#ffd15f}
+.avatar{
+ position:absolute;z-index:2;top:15px;left:16px;width:48px;height:48px;
+ border:1px solid rgba(255,255,255,.38);border-radius:50%;
+ background:linear-gradient(145deg,#123b70,#061b3b);color:#fff;
+ box-shadow:0 5px 16px rgba(0,0,0,.3);font-size:21px
+}
+#homeView{display:flex;flex-direction:column;gap:13px}
+#homeView>.hero{order:1}
+#homeView>.stats-grid{order:2}
+#homeView>.routes{order:3}
+#homeView>#goEdu{order:4}
+#homeView>.iran-history-entry{order:5}
+#homeView>#onlineRankingCard{order:6}
+#homeView>.progress-card{order:7}
+#homeView>#dailyCard{order:8}
+#homeView>#continueCard{order:9}
+#homeView>.section-head{order:10}
+#homeView>#tipCard{order:11}
+.hero{
+ min-height:0;padding:16px 18px;border:1px solid rgba(245,197,107,.48);
+ border-radius:20px;background:linear-gradient(115deg,#102d56,#071a38 65%,#174b67);
+ box-shadow:0 8px 20px rgba(0,0,0,.22)
+}
+.hero-copy{position:relative;z-index:2;max-width:100%}
+.hero .pill{background:rgba(245,197,107,.14);color:#ffdc91;border:1px solid rgba(245,197,107,.3)}
+.hero h2{margin:5px 0;font-size:clamp(18px,4.7vw,23px);line-height:1.55}
+.hero p{margin:3px 0 10px;color:#d4e4f7;font-size:11px;line-height:1.8}
+.hero-art{position:absolute;left:0;top:0;width:38%;height:100%;opacity:.22;pointer-events:none}
+.primary-btn{border-radius:13px;background:linear-gradient(135deg,#ffd978,#d99b35);color:#35230b;font-weight:950;box-shadow:0 5px 14px rgba(217,155,53,.25)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stat.card{
+ display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+ align-items:center;column-gap:7px;min-width:0;padding:10px 8px;
+ border:1px solid rgba(245,197,107,.42);border-radius:14px;
+ background:linear-gradient(145deg,#102d58,#071b3a);
+ box-shadow:0 5px 14px rgba(0,0,0,.18)
+}
+.stat>span{grid-row:1/3;font-size:22px}
+.stat strong{font-size:17px;color:#ffda83;line-height:1.4}
+.stat small{font-size:9px;color:#d5e3f5;white-space:nowrap}
+.section-head{margin:2px 2px 0}
+.section-head h2{font-size:16px}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.route-card{
+ position:relative;display:flex;min-width:0;min-height:112px;flex-direction:column;
+ align-items:flex-start;justify-content:center;gap:2px;padding:13px 14px;
+ overflow:hidden;border:2px solid rgba(255,255,255,.38);border-radius:20px;
+ color:#071629;text-align:right;box-shadow:0 7px 15px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.45);
+ transition:transform .18s ease,filter .18s ease
+}
+.route-card:active{transform:scale(.975);filter:brightness(.96)}
+.route-card.history{background:linear-gradient(135deg,#ffe68b,#f5a928)}
+.route-card.nature{background:linear-gradient(135deg,#b8f57b,#28b84b)}
+.route-card.culture{background:linear-gradient(135deg,#e1b5ff,#8a42d5);color:#160b2c}
+.route-icon{position:absolute;left:12px;top:12px;font-size:34px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.route-title{max-width:78%;font-size:15px;font-weight:1000;line-height:1.55}
+.route-card small{max-width:80%;font-size:9px;font-weight:800;opacity:.82}
+.route-card b{margin-top:5px;padding:2px 9px;border-radius:20px;background:rgba(0,0,0,.13);font-size:9px}
+.feature-card{
+ min-height:82px;padding:13px 15px;border:2px solid rgba(255,255,255,.36);
+ border-radius:18px;background:linear-gradient(120deg,#13b9d1,#087a9b);
+ box-shadow:0 6px 15px rgba(0,0,0,.18)
+}
+.feature-card .feature-icon{font-size:28px}
+.feature-card h3{margin:0;font-size:14px;color:#fff}
+.feature-card p{margin:2px 0 0;font-size:10px;color:rgba(255,255,255,.86)}
+#goEdu{background:linear-gradient(120deg,#62dc67,#149a4b);color:#052d18}
+#goEdu h3,#goEdu p{color:#062d18}
+.iran-history-entry{background:linear-gradient(120deg,#ffd36a,#e88d18);color:#382006}
+.iran-history-entry h3,.iran-history-entry p{color:#382006}
+.online-ranking-card{
+ padding:15px;border:2px solid #e8b64e;border-radius:21px;
+ background:linear-gradient(145deg,#0d3975,#061b43);
+ box-shadow:0 9px 22px rgba(0,0,0,.25)
+}
+.online-ranking-heading{margin-bottom:10px}
+.online-ranking-heading h3{font-size:16px;color:#fff}
+.online-ranking-emblem{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#ffe58b,#c78a25);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.online-ranking-personal{gap:7px;margin-bottom:10px}
+.online-ranking-personal>div{border:1px solid rgba(255,215,130,.23);background:rgba(2,16,42,.58);text-align:center}
+.online-ranking-personal strong{color:#ffdc83}
+.online-leaderboard-list{grid-template-columns:1fr;gap:6px}
+.online-leaderboard-list li{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.1);border-radius:11px}
+.online-ranking-status{color:#c6d6ec}
+.progress-card,.daily.card{border-radius:17px}
+@media(min-width:600px){
+ .app-shell{padding-left:22px;padding-right:22px}
+ .topbar{margin-left:-22px;margin-right:-22px}
+ .routes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .route-card{min-height:135px}
+}
+@media(max-width:360px){
+ .app-shell{padding-left:10px;padding-right:10px}
+ .topbar{margin-left:-10px;margin-right:-10px;min-height:155px}
+ .route-card{min-height:105px;padding:10px}
+ .route-title{font-size:13px}
+ .route-icon{font-size:28px}
+}
