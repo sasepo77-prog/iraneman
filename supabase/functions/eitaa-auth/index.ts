@@ -138,7 +138,7 @@ Deno.serve(async (req: Request) => {
     });
 
     const email = "eitaa-" + identity.id + "@users.iraneman.app";
-    const password = "IrnEitaa_" + hex(await hmac(encoder.encode(botToken), "iraneman-supabase-password-v1:" + identity.id));
+    const password = "IrnEitaa_" + hex(await hmac(encoder.encode(botToken), "iraneman-supabase-password-v1:" + identity.id)).slice(0, 60);
 
     // در نخستین ورود، نشست ناشناس معتبر قبلی همین دستگاه را به هویت ایتا ارتقا می‌دهیم
     // تا شناسه پروفایل و سوابق رقابت قبلی کاربر از بین نرود.
