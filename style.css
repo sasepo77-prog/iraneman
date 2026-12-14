@@ -3005,3 +3005,237 @@ body.competition-live-lock{overflow:hidden!important}
  .battle-filter-row{flex-wrap:wrap}
  .battle-filter-row .filter{flex:1 1 38%}
 }
+
+
+/* Battle arena card refinement — distinct surfaces for every choice and action */
+/* صفحه نبرد: هر انتخاب و هر اقدام، سطح بصری مستقل و مشخص دارد */
+#battleView{gap:0}
+#battleView .battle-hero{
+  margin:0 0 16px;
+  padding:22px 18px 17px;
+  border:1px solid rgba(245,198,103,.42);
+  border-radius:25px;
+  box-shadow:0 12px 26px rgba(4,20,48,.18),inset 0 1px 0 rgba(255,255,255,.12);
+}
+#battleView .battle-mode-card{
+  padding:17px;
+  border:1px solid var(--border);
+  border-radius:23px;
+  background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,#dce8f7));
+  box-shadow:0 8px 22px rgba(20,40,70,.08);
+}
+#battleView .battle-section-heading{
+  padding:12px 13px;
+  border:1px solid rgba(217,155,53,.24);
+  border-radius:17px;
+  background:linear-gradient(110deg,rgba(232,182,78,.13),rgba(232,182,78,.035));
+}
+#battleView .battle-section-heading h3{font-size:16px}
+#battleView .battle-section-desc{
+  margin:11px 2px 14px;
+  padding:10px 12px;
+  border-right:3px solid #dca344;
+  border-radius:0 12px 12px 0;
+  background:rgba(125,145,170,.07);
+}
+#battleView .battle-choice-group{
+  margin:12px 0 0;
+  padding:13px 12px 12px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:var(--card);
+  box-shadow:0 3px 10px rgba(15,35,65,.035);
+}
+#battleView .battle-choice-group h4{
+  display:flex;align-items:center;gap:8px;
+  margin:0 0 11px;font-size:12px;font-weight:900;
+}
+#battleView .battle-choice-group h4:before{
+  content:"";width:5px;height:15px;border-radius:8px;background:#dca344;display:inline-block
+}
+#battleView .battle-filter-row{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  padding:5px;
+  border:1px solid rgba(125,145,170,.17);
+  border-radius:14px;
+  background:rgba(125,145,170,.075);
+}
+#battleView .battle-filter-row .filter{
+  min-width:0;margin:0;padding:10px 4px;
+  border:1px solid transparent;border-radius:10px;
+  background:transparent;font-size:11px;font-weight:800;
+  box-shadow:none;white-space:nowrap;
+}
+#battleView .battle-filter-row .filter.active{
+  border-color:rgba(217,155,53,.34);
+  background:var(--card);
+  color:var(--text);
+  box-shadow:0 3px 9px rgba(25,45,75,.1);
+}
+#battleView .battle-timed-toggle{
+  gap:10px;align-items:center;
+  margin:13px 0;
+  padding:13px 14px;
+  border:1px solid rgba(70,130,190,.2);
+  border-radius:15px;
+  background:linear-gradient(110deg,rgba(59,130,246,.08),rgba(59,130,246,.025));
+  font-weight:750;
+}
+#battleView .battle-timed-toggle input{width:18px;height:18px;accent-color:#d99b35}
+#battleView .battle-main-action{
+  min-height:53px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-size:14px;letter-spacing:.1px;
+  box-shadow:0 7px 16px rgba(20,65,125,.18),inset 0 1px 0 rgba(255,255,255,.3)
+}
+#battleView .battle-daily-card{
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 40px;
+  gap:11px;
+  margin:15px 0 17px;
+  padding:14px;
+  border:1px solid rgba(217,155,53,.34);
+  border-radius:21px;
+  background:linear-gradient(125deg,#fff8e9,#fff 72%);
+  box-shadow:0 8px 20px rgba(100,75,30,.07);
+}
+#battleView .battle-daily-copy{
+  padding:2px 0;
+}
+#battleView .battle-daily-copy h3{font-size:13px;line-height:1.8}
+#battleView .battle-daily-copy p{
+  margin-top:5px;padding:7px 9px;
+  border-radius:10px;background:rgba(166,119,35,.075);
+  color:#75613e;font-size:10px;line-height:1.8
+}
+#battleView .battle-daily-action{
+  width:40px;height:40px;align-self:center;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 4px 10px rgba(23,60,112,.2);
+}
+#battleView .battle-online-section{
+  padding:15px;
+  border:1px solid rgba(120,165,220,.25);
+  border-radius:25px;
+  background:linear-gradient(155deg,#102f59,#081a35 78%);
+  box-shadow:0 13px 28px rgba(3,18,42,.2);
+}
+#battleView .battle-online-heading{
+  padding:12px 13px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:17px;
+  background:rgba(255,255,255,.055);
+}
+#battleView .battle-online-heading h3{font-size:16px}
+#battleView .battle-online-heading p{line-height:1.9}
+#battleView .competition-status-section{
+  margin-top:12px;padding:12px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:17px;
+  background:rgba(255,255,255,.045);
+}
+#battleView .competition-status-section .competition-connection-card{
+  min-height:68px;padding:12px 13px;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:13px;
+  background:rgba(255,255,255,.075);
+}
+#battleView .competition-status-footnote{
+  margin:8px 3px 0;font-size:10px;line-height:1.8
+}
+#battleView .battle-matchmaking-card{
+  margin-top:12px;padding:15px;
+  border:1px solid rgba(244,205,130,.34);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+#battleView .battle-matchmaking-top{
+  padding:8px 10px;border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;background:rgba(255,255,255,.055)
+}
+#battleView .battle-matchmaking-card h4{
+  margin:13px 0 7px;padding:0 2px;font-size:15px;line-height:1.8
+}
+#battleView .battle-matchmaking-card p{
+  margin:0 0 14px;padding:10px 11px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:12px;background:rgba(0,0,0,.12);
+  color:#d0dbea;line-height:2
+}
+#battleView .battle-find-action{
+  min-height:51px;border-radius:15px;
+  border:1px solid rgba(255,235,190,.55);
+  font-size:13px;letter-spacing:.1px;
+  box-shadow:0 7px 18px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.45)
+}
+#battleView .battle-cancel-action{
+  min-height:44px;margin-top:9px;border-radius:13px;
+  border:1px solid rgba(255,255,255,.2)
+}
+#battleView .competition-match-status{
+  margin:12px 0 0;padding:12px 13px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;background:rgba(255,255,255,.065);
+  line-height:1.9;font-size:11px
+}
+#battleView .battle-live-stage{
+  margin-top:12px;padding:13px;
+  border:1px solid rgba(232,199,126,.3);
+  border-radius:19px;background:rgba(0,0,0,.2)
+}
+#battleView .battle-live-stage-label{
+  padding:8px 10px;margin-bottom:10px;
+  border:1px solid rgba(232,199,126,.18);
+  border-radius:11px;background:rgba(232,199,126,.08)
+}
+#battleView .competition-game-panel{
+  margin-top:0;padding:14px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;background:rgba(255,255,255,.065)
+}
+#battleView .competition-game-intro,
+#battleView #competitionQuestionArea,
+#battleView #competitionResultArea{
+  padding:13px;border:1px solid rgba(255,255,255,.13);
+  border-radius:14px;background:rgba(255,255,255,.055)
+}
+#battleView #competitionQuestionPrompt{
+  margin:12px 0;padding:13px;
+  border:1px solid rgba(232,199,126,.25);
+  border-radius:13px;background:rgba(232,199,126,.08);
+  color:#fff;line-height:2
+}
+#battleView .competition-question-options{gap:9px;margin-top:12px}
+#battleView .competition-question-option{
+  min-height:51px;padding:12px 14px;
+  border:1px solid #d9e3f0;border-radius:13px;
+  background:#fff;color:#172554!important;
+  box-shadow:0 3px 9px rgba(0,0,0,.1);
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease
+}
+#battleView .competition-question-option:active{transform:scale(.985)}
+#battleView .competition-question-status{
+  margin:11px 0 0;padding:9px 10px;
+  border-radius:11px;background:rgba(255,255,255,.07);
+  line-height:1.9
+}
+#battleView .competition-scoreboard{
+  display:grid;gap:9px;margin-top:12px
+}
+#battleView .competition-score-row{
+  padding:12px;border:1px solid rgba(255,255,255,.13);
+  border-radius:13px;background:rgba(255,255,255,.07)
+}
+@media(max-width:370px){
+ #battleView .battle-mode-card{padding:12px}
+ #battleView .battle-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #battleView .battle-online-section{padding:11px}
+ #battleView .battle-daily-card{grid-template-columns:42px minmax(0,1fr) 36px;padding:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #battleView .battle-choice-group,#battleView .battle-daily-card,#battleView .battle-matchmaking-card{transition:box-shadow .2s ease,transform .2s ease}
+ #battleView .battle-choice-group:focus-within{box-shadow:0 7px 17px rgba(30,60,100,.1)}
+}
