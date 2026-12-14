@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Careful editorial pass for the first 500 Iraneman questions.
+# workflow trigger revision 2
 
 Only question wording (the q field) is changed. IDs, options, correct indices,
 explanations, references, categories, and all rows after the first 500 remain intact.
