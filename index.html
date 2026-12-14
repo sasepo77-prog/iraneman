@@ -81,65 +81,91 @@
 </section>
 
 <section id="battleView" data-v="battle" class="hidden">
-<div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">نبرد دانایی</span><h2>مسابقه</h2></div></div>
-<div class="detail-section"><h3>سطح دشواری</h3><div class="filter-row" id="lvlRow"><button class="filter active" data-lvl="0">ترکیبی</button><button class="filter" data-lvl="1">مبتدی</button><button class="filter" data-lvl="2">متوسط</button><button class="filter" data-lvl="3">حرفه‌ای</button></div>
-<h3>موضوع</h3><div class="filter-row" id="catRow"><button class="filter active" data-cat="">همه</button><button class="filter" data-cat="history">تاریخ</button><button class="filter" data-cat="nature">طبیعت</button><button class="filter" data-cat="culture">فرهنگ</button></div>
-<label class="toggle"><input type="checkbox" id="timedChk"> حالت زمان‌دار (۲۰ ثانیه برای هر پرسش)</label>
-<button class="primary-btn wide" id="battleStart">شروع نبرد ←</button></div>
-<div class="detail-section"><h3>⏱️ چالش روزانه</h3><p class="muted" id="battleDaily"></p><button class="primary-btn wide" id="battleDailyBtn">چالش امروز ←</button></div>
-<div class="detail-section competition-status-section">
-<h3>🌐 رقابت آنلاین</h3>
-<div id="competitionConnectionCard" class="competition-connection-card is-pending" role="status" aria-live="polite">
-  <span id="competitionConnectionIcon" class="competition-connection-icon" aria-hidden="true">◷</span>
-  <div class="competition-connection-copy">
-    <strong id="competitionConnectionTitle">وضعیت اتصال بررسی نشده</strong>
-    <p id="competitionConnectionText">برای فعال‌سازی هویت آنلاین، ابتدا از صفحه خوش‌آمدگویی وارد ایران‌من شوید.</p>
+  <div class="page-heading battle-page-heading">
+    <button class="back-btn" data-go="home">→</button>
+    <div><span class="eyebrow">میدان رقابت ایران‌من</span><h2>نبرد دانایی</h2></div>
   </div>
-</div>
-<p class="muted competition-status-footnote">وضعیت اتصال پس از ورود در همین بخش باقی می‌ماند و با بسته‌شدن اعلان محو نمی‌شود.</p>
-</div>
 
-<div class="detail-section competition-room-section">
-  <h3>⚔️ اتاق رقابت آنلاین</h3>
-  <p class="muted">یک اتاق دونفره بسازید و کد ۸ نویسه‌ای آن را برای دوستتان بفرستید؛ یا با کد دریافتی وارد اتاق شوید.</p>
-  <div class="competition-matchmaking-box">
-    <strong>⚡ رقابت سریع دونفره</strong>
-    <p>بدون کد دعوت؛ سامانه نزدیک‌ترین بازیکن منتظر را پیدا می‌کند و مسابقه را خودکار آغاز می‌کند.</p>
-    <button class="primary-btn wide" id="competitionFindOpponentBtn" type="button">🎯 پیدا کردن حریف آنلاین</button>
-    <button class="filter wide" id="competitionCancelSearchBtn" type="button" hidden>لغو جست‌وجو</button>
-  </div>
-  <button class="primary-btn wide" id="competitionCreateBtn" type="button">ایجاد اتاق رقابت دونفره ←</button>
-  <div class="competition-join-row">
-    <input id="competitionJoinCode" type="text" inputmode="text" maxlength="8" autocomplete="off" placeholder="کد ۸ نویسه‌ای اتاق" aria-label="کد اتاق رقابت">
-    <button class="filter" id="competitionJoinBtn" type="button">پیوستن</button>
-  </div>
-  <button class="filter wide hidden" id="competitionRestoreBtn" type="button">بازیابی اتاق قبلی</button>
-  <p id="competitionMatchStatus" class="competition-match-status" role="status" aria-live="polite">برای شروع، اتاق جدید بسازید یا کد یک اتاق را وارد کنید.</p>
-  <div id="competitionRoomCard" class="competition-room-card" hidden>
-    <div class="competition-room-card-head"><div><span>کد ورود اتاق</span><strong id="competitionRoomCode">—</strong></div><button class="filter" id="competitionCopyCodeBtn" type="button">کپی کد</button></div>
-    <p id="competitionRoomState"></p>
-    <small id="competitionRoomPlayers"></small>
-    <small id="competitionRoomMeta"></small>
-    <button class="filter wide" id="competitionRefreshBtn" type="button">به‌روزرسانی وضعیت اتاق</button>
-    <section id="competitionGamePanel" class="competition-game-panel" hidden aria-live="polite">
-      <div id="competitionGameIntro" class="competition-game-intro">با فعال شدن اتاق، مسابقه به‌صورت خودکار آغاز می‌شود. هر پرسش ۱۰ ثانیه فرصت پاسخ‌گویی دارد؛ پایان زمان، مستقل از پاسخ بازیکنان، پرسش بعدی را آغاز می‌کند.</div>
-      <div id="competitionQuestionArea" hidden>
-        <div class="competition-game-top"><span id="competitionQuestionCounter">پرسش ۱ از ۱۰</span><strong><span id="competitionQuestionTimer">۱۰</span> ثانیه</strong></div>
-        <div class="competition-game-progress"><div id="competitionGameProgressBar"></div></div>
-        <small id="competitionQuestionCategory" class="competition-question-category"></small>
-        <h4 id="competitionQuestionPrompt"></h4>
-        <div id="competitionQuestionOptions" class="competition-question-options"></div>
-        <p id="competitionQuestionStatus" class="competition-question-status" role="status" aria-live="polite">در حال دریافت پرسش…</p>
-      </div>
-      <div id="competitionResultArea" hidden>
-        <h4>🏆 نتیجه مسابقه</h4>
-        <p id="competitionResultHeadline"></p>
-        <div id="competitionScoreboard" class="competition-scoreboard"></div>
-      </div>
-    </section>
-  </div>
-</div>
+  <section class="battle-hero">
+    <div class="battle-hero-copy">
+      <span class="battle-kicker">ARENA · میدان قهرمانان</span>
+      <h2>دانایی‌ات را به میدان بیاور</h2>
+      <p>در نبردهای انفرادی بدرخش، چالش روز را فتح کن یا با یک حریف واقعی رقابت کن.</p>
+    </div>
+    <div class="battle-hero-mark" aria-hidden="true"><span>⚔</span><small>IRANEMAN</small></div>
+    <div class="battle-hero-tags"><span>🏅 امتیاز و پیشرفت</span><span>🧠 پرسش‌های ایران</span><span>🌐 رقابت زنده</span></div>
+  </section>
 
+  <section class="battle-mode-card battle-solo-card">
+    <div class="battle-section-heading">
+      <div><span class="battle-index">۰۱ / نبرد انفرادی</span><h3>میدان تمرین و مهارت</h3></div>
+      <span class="battle-section-icon">🎯</span>
+    </div>
+    <p class="battle-section-desc">سطح و موضوع دلخواهت را انتخاب کن و برای ثبت رکورد بهتر بجنگ.</p>
+    <div class="battle-choice-group">
+      <h4>سطح دشواری</h4>
+      <div class="filter-row battle-filter-row" id="lvlRow"><button class="filter active" data-lvl="0">ترکیبی</button><button class="filter" data-lvl="1">مبتدی</button><button class="filter" data-lvl="2">متوسط</button><button class="filter" data-lvl="3">حرفه‌ای</button></div>
+    </div>
+    <div class="battle-choice-group">
+      <h4>موضوع پرسش‌ها</h4>
+      <div class="filter-row battle-filter-row" id="catRow"><button class="filter active" data-cat="">همه موضوعات</button><button class="filter" data-cat="history">تاریخ</button><button class="filter" data-cat="nature">طبیعت</button><button class="filter" data-cat="culture">فرهنگ</button></div>
+    </div>
+    <label class="toggle battle-timed-toggle"><input type="checkbox" id="timedChk"> حالت زمان‌دار؛ ۲۰ ثانیه برای هر پرسش</label>
+    <button class="primary-btn wide battle-main-action" id="battleStart">ورود به نبرد انفرادی <span>←</span></button>
+  </section>
+
+  <section class="battle-daily-card">
+    <div class="battle-daily-emblem" aria-hidden="true">⌛</div>
+    <div class="battle-daily-copy"><span>چالش ویژه هر روز</span><h3>امروزت را با یک پیروزی بساز</h3><p class="muted" id="battleDaily"></p></div>
+    <button class="battle-daily-action" id="battleDailyBtn" aria-label="شروع چالش امروز">←</button>
+  </section>
+
+  <section class="battle-online-section">
+    <div class="battle-online-heading">
+      <div><span class="battle-index">۰۲ / رقابت زنده</span><h3>حریف واقعی، رقابت واقعی</h3><p>سامانه به‌صورت خودکار یک بازیکن آماده را برای مسابقه پیدا می‌کند.</p></div>
+      <span class="battle-online-emblem" aria-hidden="true">🌐</span>
+    </div>
+
+    <div class="competition-status-section">
+      <div id="competitionConnectionCard" class="competition-connection-card is-pending" role="status" aria-live="polite">
+        <span id="competitionConnectionIcon" class="competition-connection-icon" aria-hidden="true">◷</span>
+        <div class="competition-connection-copy">
+          <strong id="competitionConnectionTitle">وضعیت اتصال بررسی نشده</strong>
+          <p id="competitionConnectionText">برای فعال‌سازی هویت آنلاین، ابتدا از صفحه خوش‌آمدگویی وارد ایران‌من شوید.</p>
+        </div>
+      </div>
+      <p class="muted competition-status-footnote">وضعیت اتصال امن همواره در همین قسمت قابل مشاهده است.</p>
+    </div>
+
+    <div class="battle-matchmaking-card">
+      <div class="battle-matchmaking-top"><span class="battle-live-dot"></span><span>سامانه جفت‌سازی هوشمند</span><strong>۱ در برابر ۱</strong></div>
+      <h4>آماده‌ای با یک کاوشگر دیگر روبه‌رو شوی؟</h4>
+      <p>بدون ساخت اتاق و بدون کد دعوت؛ فقط جست‌وجو را آغاز کن تا سامانه حریف را پیدا کند و مسابقه خودکار شروع شود.</p>
+      <button class="primary-btn wide battle-find-action" id="competitionFindOpponentBtn" type="button">🎯 پیدا کردن حریف آنلاین</button>
+      <button class="filter wide battle-cancel-action" id="competitionCancelSearchBtn" type="button" hidden>لغو جست‌وجو</button>
+    </div>
+
+    <p id="competitionMatchStatus" class="competition-match-status" role="status" aria-live="polite">برای آغاز رقابت زنده، جست‌وجوی حریف را شروع کن.</p>
+    <div id="competitionRoomCard" class="battle-live-stage" hidden>
+      <div class="battle-live-stage-label"><span class="battle-live-dot"></span>میدان مسابقه</div>
+      <section id="competitionGamePanel" class="competition-game-panel" hidden aria-live="polite">
+        <div id="competitionGameIntro" class="competition-game-intro">حریف پیدا شد؛ مسابقه در حال آماده‌سازی است. هر پرسش ۱۰ ثانیه فرصت پاسخ‌گویی دارد.</div>
+        <div id="competitionQuestionArea" hidden>
+          <div class="competition-game-top"><span id="competitionQuestionCounter">پرسش ۱ از ۱۰</span><strong><span id="competitionQuestionTimer">۱۰</span> ثانیه</strong></div>
+          <div class="competition-game-progress"><div id="competitionGameProgressBar"></div></div>
+          <small id="competitionQuestionCategory" class="competition-question-category"></small>
+          <h4 id="competitionQuestionPrompt"></h4>
+          <div id="competitionQuestionOptions" class="competition-question-options"></div>
+          <p id="competitionQuestionStatus" class="competition-question-status" role="status" aria-live="polite">در حال دریافت پرسش…</p>
+        </div>
+        <div id="competitionResultArea" hidden>
+          <h4>🏆 نتیجه مسابقه</h4>
+          <p id="competitionResultHeadline"></p>
+          <div id="competitionScoreboard" class="competition-scoreboard"></div>
+        </div>
+      </section>
+    </div>
+  </section>
 </section>
 
 <section id="profileView" data-v="profile" class="hidden">

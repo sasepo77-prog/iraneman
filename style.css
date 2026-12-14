@@ -2921,3 +2921,87 @@ body.competition-live-lock{overflow:hidden!important}
     linear-gradient(0deg,rgba(4,22,47,.32),transparent 65%),
     url("assets/images/iraneman-header-unity.png") center / 100% 100% no-repeat;
 }
+
+
+/* Premium battle arena redesign — no manual room creation or invitation-code flow */
+#battleView{padding-bottom:18px}
+.battle-page-heading{margin-bottom:16px}
+.battle-hero{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;
+ overflow:hidden;padding:22px 19px 16px;border:1px solid rgba(245,198,103,.35);
+ border-radius:24px;color:#fff;
+ background:radial-gradient(circle at 88% 18%,rgba(244,190,83,.24),transparent 30%),linear-gradient(135deg,#102f62 0%,#071a3a 58%,#123e69 100%);
+ box-shadow:0 14px 30px rgba(4,20,48,.2);margin-bottom:15px
+}
+.battle-hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-80px;bottom:-135px;pointer-events:none}
+.battle-hero-copy{position:relative;z-index:1}
+.battle-kicker,.battle-index{display:block;font-size:10px;font-weight:900;letter-spacing:.8px;color:#e8bd69}
+.battle-hero-copy h2{margin:9px 0 7px;font-size:clamp(20px,5vw,27px);line-height:1.55;color:#fff}
+.battle-hero-copy p{margin:0;color:#d4dfef;font-size:12px;line-height:2}
+.battle-hero-mark{align-self:center;justify-self:center;width:78px;height:78px;display:grid;place-items:center;border:1px solid rgba(255,220,150,.48);border-radius:23px;background:linear-gradient(145deg,rgba(255,226,161,.2),rgba(255,255,255,.04));box-shadow:inset 0 0 22px rgba(255,211,119,.08);transform:rotate(3deg)}
+.battle-hero-mark span{font-size:38px;color:#ffdc91;line-height:1}
+.battle-hero-mark small{font-size:7px;letter-spacing:1.5px;color:#e9d4a9}
+.battle-hero-tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.battle-hero-tags span{padding:6px 9px;border:1px solid rgba(255,255,255,.13);border-radius:30px;background:rgba(255,255,255,.07);font-size:10px;color:#e8eff9}
+.battle-mode-card{padding:18px 15px;border:1px solid var(--border);border-radius:22px;background:var(--card);box-shadow:0 8px 24px rgba(15,35,65,.07);margin-bottom:14px}
+.battle-section-heading,.battle-online-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.battle-section-heading h3,.battle-online-heading h3{margin:4px 0 0;font-size:17px}
+.battle-section-icon,.battle-online-emblem{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:rgba(232,182,78,.15);font-size:23px;flex:none}
+.battle-section-desc{margin:9px 0 15px;color:var(--muted);font-size:12px;line-height:1.9}
+.battle-choice-group{margin-top:15px}
+.battle-choice-group h4{margin:0 0 9px;font-size:12px;color:var(--text)}
+.battle-filter-row{gap:7px}
+.battle-filter-row .filter{flex:1;min-width:0;padding:9px 7px;font-size:11px;border-radius:12px}
+.battle-timed-toggle{display:flex;margin:16px 0 13px;padding:11px 12px;border-radius:13px;background:rgba(100,116,139,.08);font-size:11px}
+.battle-main-action{min-height:50px;border-radius:15px;font-weight:900;box-shadow:0 7px 16px rgba(20,65,125,.18)}
+.battle-main-action span{margin-right:7px}
+.battle-daily-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid rgba(227,173,73,.36);border-radius:20px;margin-bottom:17px;background:linear-gradient(115deg,rgba(242,191,91,.15),rgba(255,255,255,.94));box-shadow:0 7px 20px rgba(80,57,20,.06)}
+.battle-daily-emblem{width:45px;height:45px;display:grid;place-items:center;flex:none;border-radius:15px;background:linear-gradient(145deg,#ffe4a0,#d99a32);color:#55370b;font-size:24px}
+.battle-daily-copy{min-width:0;flex:1}
+.battle-daily-copy>span{font-size:10px;font-weight:900;color:#9b6b18}
+.battle-daily-copy h3{margin:3px 0;font-size:13px;color:#302713}
+.battle-daily-copy p{margin:0;font-size:10px;line-height:1.8;color:#76664b}
+.battle-daily-action{width:38px;height:38px;flex:none;border:0;border-radius:13px;background:#173c70;color:#fff;font-size:20px}
+.battle-online-section{padding:17px 14px;border-radius:23px;background:linear-gradient(155deg,#0b2851,#07172f 75%);box-shadow:0 14px 28px rgba(3,18,42,.2);color:#fff}
+.battle-online-heading{margin-bottom:14px}
+.battle-online-heading h3{color:#fff}
+.battle-online-heading p{margin:5px 0 0;color:#b9c9de;font-size:11px;line-height:1.9}
+.battle-online-emblem{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+.battle-online-section .competition-connection-card{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff}
+.battle-online-section .competition-connection-copy p,.battle-online-section .competition-status-footnote{color:#bdcce0}
+.battle-online-section .competition-status-footnote{font-size:10px}
+.battle-matchmaking-card{margin-top:13px;padding:16px;border:1px solid rgba(243,199,112,.3);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}
+.battle-matchmaking-top{display:flex;align-items:center;gap:7px;color:#e8c77e;font-size:10px;font-weight:900}
+.battle-matchmaking-top strong{margin-right:auto;padding:5px 8px;border-radius:20px;background:rgba(232,199,126,.13);color:#ffdfa0;font-size:9px}
+.battle-live-dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#56d69b;box-shadow:0 0 0 4px rgba(86,214,155,.13);flex:none}
+.battle-matchmaking-card h4{margin:13px 0 5px;color:#fff;font-size:15px}
+.battle-matchmaking-card p{margin:0 0 13px;color:#c1cee0;font-size:11px;line-height:2}
+.battle-find-action{min-height:48px;border:0;border-radius:14px;background:linear-gradient(110deg,#f4d18a,#dca344);color:#30200b;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.2)}
+.battle-cancel-action{margin-top:8px;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff}
+.battle-online-section .competition-match-status{margin:12px 1px 0;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.055);color:#d7e2f1;font-size:11px;line-height:1.9}
+.battle-online-section .competition-match-status.is-success{color:#9df0c6;border-color:rgba(86,214,155,.25)}
+.battle-online-section .competition-match-status.is-error{color:#ffb5b5;border-color:rgba(255,120,120,.25)}
+.battle-live-stage{margin-top:13px;padding:12px;border:1px solid rgba(232,199,126,.25);border-radius:17px;background:rgba(0,0,0,.17)}
+.battle-live-stage-label{display:flex;align-items:center;gap:9px;color:#f4d99e;font-size:11px;font-weight:900;margin-bottom:8px}
+.battle-online-section .competition-game-panel{border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#fff}
+.battle-online-section .competition-game-intro,.battle-online-section .competition-question-status,.battle-online-section .competition-question-category{color:#c3d0e1}
+.battle-online-section .competition-game-top{color:#fff}
+.battle-online-section .competition-game-top strong{color:#ffdc91}
+.battle-online-section .competition-question-option{background:#fff;color:#172554!important}
+.battle-online-section .competition-score-row{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#fff}
+.battle-online-section .competition-score-row small{color:#c3d0e1}
+@media(min-width:600px){
+ .battle-hero{padding:25px 24px 18px;grid-template-columns:minmax(0,1fr) 112px}
+ .battle-hero-mark{width:92px;height:92px}
+ .battle-mode-card{padding:22px}
+ .battle-online-section{padding:22px}
+ .battle-filter-row .filter{font-size:12px}
+}
+@media(max-width:360px){
+ .battle-hero{grid-template-columns:minmax(0,1fr) 68px;padding:17px 13px 13px}
+ .battle-hero-mark{width:62px;height:62px;border-radius:18px}
+ .battle-hero-mark span{font-size:30px}
+ .battle-hero-copy h2{font-size:19px}
+ .battle-filter-row{flex-wrap:wrap}
+ .battle-filter-row .filter{flex:1 1 38%}
+}
