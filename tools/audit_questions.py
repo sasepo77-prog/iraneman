@@ -8,7 +8,7 @@ from typing import Any
 REQUIRED = ("id", "level", "cat", "name", "q", "a", "correct", "why", "ref")
 ALLOWED = set(REQUIRED)
 PERSIAN_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
-PUNCT_RE = re.compile(r"""[\s\u200c\u200f\u200eـ\-‐‑‒–—،؛:!؟?.()\[\]{}«»"'\\x60_/\\\\]+""")
+PUNCT_RE = re.compile(r"""[\s\u200c\u200f\u200eـ\-‐‑‒–—،؛:!؟?.()\[\]{}«»"'\u0060_/\\\\]+""")
 WORD_RE = re.compile(r"[a-z0-9\u0600-\u06ff]+")
 
 def normalize(value: Any) -> str:
@@ -92,19 +92,30 @@ def audit(data, threshold=0.88):
         add_issue(issues,"warning","exact_duplicate_record",g[0],"کل رکورد با رکورد دیگری کاملاً یکسان است.",ids=g)
         counters["exact_duplicate_record_groups"]+=1
     # Character-trigram index avoids comparing every pair of 10,000 questions.
+    gram_sets={s:{s[j:j+3] for j in range(len(s)-2)} for s in stem_info if len(s)>=12}
+    gram_frequency=collections.Counter(g for grams in gram_sets.values() for g in grams)
+    # Ignore very common trigrams (often generic wording) to keep candidate generation fast.
+    common_limit=max(80, int(len(gram_sets)*0.02))
     postings=collections.defaultdict(set)
-    for s in stem_info:
-        if len(s)>=12:
-            for j in range(len(s)-2): postings[s[j:j+3]].add(s)
+    for s,grams in gram_sets.items():
+        for gram in grams:
+            if gram_frequency[gram] <= common_limit:
+                postings[gram].add(s)
     pairs=set()
-    for s in stem_info:
-        if len(s)<12: continue
+    for s,grams in gram_sets.items():
         candidates=set()
-        for j in range(len(s)-2): candidates.update(postings[s[j:j+3]])
+        for gram in grams:
+            if gram_frequency[gram] <= common_limit:
+                candidates.update(postings[gram])
         for other in candidates:
-            if other>s: pairs.add((s,other))
+            if other>s:
+                pairs.add((s,other))
     near=[]
     for left,right in pairs:
+        union=gram_sets[left] | gram_sets[right]
+        jaccard=len(gram_sets[left] & gram_sets[right])/len(union) if union else 0
+        if jaccard < 0.55:
+            continue
         ratio=difflib.SequenceMatcher(None,left,right,autojunk=False).ratio()
         if ratio>=threshold: near.append({"similarity":round(ratio,4),"left":stem_info[left],"right":stem_info[right]})
     near.sort(key=lambda x:(-x["similarity"],x["left"]["index"],x["right"]["index"]))

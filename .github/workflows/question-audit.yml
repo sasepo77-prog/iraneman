@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - name: Check Python syntax
         run: python -m py_compile tools/audit_questions.py
+      - name: Run auditor unit tests
+        run: python -m unittest discover -s tests -v
       - name: Run read-only audit
         run: python tools/audit_questions.py --input data/questions.json --out-dir audit-output
       - name: Upload reports
