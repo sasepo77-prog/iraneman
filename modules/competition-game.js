@@ -43,7 +43,13 @@ import "./competition-auth.js";
     if(state.clock) clearInterval(state.clock);
     state.poll=null; state.clock=null;
   }
+  function setPlayingMode(active){
+    const panel=$("competitionGamePanel");
+    if(panel) panel.classList.toggle("is-playing",!!active);
+    document.body.classList.toggle("competition-live-lock",!!active);
+  }
   function showPanel(){
+    setPlayingMode(false);
     $("competitionGamePanel").hidden=false;
     $("competitionGameIntro").hidden=false;
     $("competitionQuestionArea").hidden=true;
@@ -53,6 +59,7 @@ import "./competition-auth.js";
     const changed=q.position!==state.position;
     state.question=q;
     state.localAnswered=!!q.answered_by_me;
+    setPlayingMode(true);
     $("competitionGameIntro").hidden=true;
     $("competitionQuestionArea").hidden=false;
     $("competitionResultArea").hidden=true;
@@ -77,8 +84,8 @@ import "./competition-auth.js";
       $("competitionQuestionOptions").querySelectorAll("button").forEach(button=>button.disabled=true);
     }
     showStatus(state.localAnswered
-      ? "پاسخ شما ثبت شد. منتظر پاسخ حریف یا پایان زمان این پرسش بمانید."
-      : "پاسخ خود را انتخاب کنید. نتیجه پس از پایان مسابقه نمایش داده می‌شود. ("+q.players_answered+" از "+q.players_total+" پاسخ ثبت شده)");
+      ? "پاسخ شما ثبت شد؛ با پایان شمارش معکوس، پرسش بعدی برای هر دو بازیکن نمایش داده می‌شود."
+      : "۱۰ ثانیه فرصت دارید پاسخ دهید؛ با پایان زمان، مسابقه خودکار به پرسش بعدی می‌رود.");
     updateClock();
   }
   function updateClock(){
@@ -86,8 +93,8 @@ import "./competition-auth.js";
     const deadline=Date.parse(state.question.deadline_at);
     const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
     $("competitionQuestionTimer").textContent=String(remaining);
-    $("competitionGameProgressBar").style.width=(Math.max(0,Math.min(100,remaining/20*100)))+"%";
-    if(remaining===0 && !state.localAnswered) showStatus("زمان این پرسش به پایان رسیده؛ در حال دریافت پرسش بعدی…");
+    $("competitionGameProgressBar").style.width=(Math.max(0,Math.min(100,remaining/10*100)))+"%";
+    if(remaining===0) showStatus("زمان پاسخ‌گویی تمام شد؛ در حال نمایش پرسش بعدی برای هر دو بازیکن…");
   }
   async function submit(index,button){
     if(state.busy || state.localAnswered || !state.question) return;
@@ -102,17 +109,19 @@ import "./competition-auth.js";
         selected_option:index
       });
       state.localAnswered=true;
-      showStatus("پاسخ ثبت شد. منتظر حریف هستید…");
-      await loadQuestion();
+      showStatus("پاسخ شما ثبت شد؛ شمارش معکوس ادامه دارد و پرسش بعدی سرِ زمان مشخص‌شده نمایش داده می‌شود.");
     }catch(error){
       console.warn("[Iraneman answer]",error);
       if(error.code==="answer_already_submitted"){
         state.localAnswered=true;
         showStatus(messages[error.code]);
       }else if(error.code==="answer_window_closed" || error.code==="question_not_open"){
-        showStatus("مهلت این پرسش پایان یافت؛ پرسش بعدی به‌زودی نمایش داده می‌شود.");
+        state.localAnswered=true;
+        $("competitionQuestionOptions").querySelectorAll("button").forEach(b=>b.disabled=true);
+        showStatus("مهلت این پرسش پایان یافت؛ در حال دریافت پرسش بعدی…");
       }else{
-        $("competitionQuestionOptions").querySelectorAll("button").forEach(b=>b.disabled=false);
+        const deadline=state.question ? Date.parse(state.question.deadline_at) : 0;
+        if(Date.now()<deadline) $("competitionQuestionOptions").querySelectorAll("button").forEach(b=>b.disabled=false);
         showStatus(error.message);
       }
     }finally{state.busy=false;}
@@ -125,6 +134,7 @@ import "./competition-auth.js";
     const result=data.result;
     state.lastResult=true;
     stop();
+    setPlayingMode(false);
     $("competitionQuestionArea").hidden=true;
     $("competitionGameIntro").hidden=true;
     $("competitionResultArea").hidden=false;
@@ -179,8 +189,8 @@ import "./competition-auth.js";
     state.poll=setInterval(()=>loadQuestion().catch(error=>{
       console.warn("[Iraneman question poll]",error);
       showStatus(error.message || "دریافت وضعیت مسابقه ناموفق بود.");
-    }),1600);
-    state.clock=setInterval(updateClock,250);
+    }),500);
+    state.clock=setInterval(updateClock,100);
   }
   window.addEventListener("iraneman:match-active",event=>start(event.detail?.matchId));
   window.addEventListener("iraneman:match-restored",event=>start(event.detail?.matchId));
