@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Careful editorial pass for the first 500 Iraneman questions.
+"""Careful editorial pass for the first 1000 Iraneman questions.
 # workflow trigger revision 2
 
 Only question wording (the q field) is changed. IDs, options, correct indices,
@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 PATH = Path("data/questions.json")
-LIMIT = 500
+LIMIT = 1000
 
 def rewrite(q, qid):
     m = re.fullmatch(r"در این بانک اطلاعاتی، شهر (.*?) به‌عنوان مرکز کدام استان آمده است؟", q)
@@ -173,11 +173,11 @@ def main():
     PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "total_questions": len(data),
-        "batch": "q01–q00500",
+        "batch": "q01–q01000",
         "changed_question_texts": len(changed),
         "changed_ids": changed,
         "other_fields_changed": False,
-        "rows_after_500_changed": False
+        "rows_after_1000_changed": False
     }, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
