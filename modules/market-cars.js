@@ -32,6 +32,33 @@ function card(data,v){
 async function loadBrands(){if(busy)return;busy=true;state('در حال دریافت برندهای خودرو…');try{const p=await get('/car'),list=options(p,['brands','items','vehicles','children','results']);if(!list.length)throw Error('فهرست برندها قابل تشخیص نیست');setSelect($('marketCarBrand'),list,'انتخاب برند خودرو');$('marketCarStatus').textContent='فهرست برندها دریافت شد · منبع: نمودا';}catch(e){state('دریافت فهرست خودروها ناموفق بود.');$('marketCarStatus').textContent='خطا در دریافت داده؛ '+e.message;console.warn(e);}finally{busy=false;}}
 async function loadModels(){brandSlug=$('marketCarBrand').value;modelSlug='';setSelect($('marketCarModel'),[],'در حال دریافت مدل‌ها…');if(!brandSlug){state('ابتدا برند خودرو را انتخاب کنید.');return;}state('در حال دریافت مدل‌های این برند…');try{const p=await get('/car/'+encodeURIComponent(brandSlug)),list=options(p,['models','items','vehicles','children','results']);if(!list.length)throw Error('فهرست مدل‌ها قابل تشخیص نیست');setSelect($('marketCarModel'),list,'انتخاب مدل خودرو');state('مدل موردنظر را انتخاب کنید.');}catch(e){setSelect($('marketCarModel'),[],'دریافت مدل ناموفق بود');state('دریافت مدل‌های خودرو ناموفق بود.');console.warn(e);}}
 async function loadModelOptions(){modelSlug=$('marketCarModel').value;if(!modelSlug){state('ابتدا مدل خودرو را انتخاب کنید.');return;}state('در حال دریافت تمام گزینه‌های این مدل…');try{const p=await get('/car/'+encodeURIComponent(brandSlug)+'/'+encodeURIComponent(modelSlug)),list=options(p,['years','modelYears','model_years','variants','versions','trims','items','vehicles','children','results']);if(!list.length)throw Error('فهرست گزینه‌های مدل در پاسخ منبع پیدا نشد');$('marketCarStatus').textContent='در حال دریافت قیمت '+fmt.format(list.length)+' گزینه…';const results=new Array(list.length);let cursor=0;async function worker(){while(cursor<list.length){const i=cursor++;try{results[i]=await get('/car/'+encodeURIComponent(brandSlug)+'/'+encodeURIComponent(modelSlug)+'/'+encodeURIComponent(list[i].slug));}catch(e){results[i]=null;console.warn('Nemuda option unavailable',list[i].slug,e);}}}await Promise.all(Array.from({length:Math.min(4,list.length)},worker));$('marketCarResults').innerHTML=list.map((v,i)=>results[i]?card(results[i],v):'<article class="market-car-card"><h4>'+esc(v.name)+'</h4><div class="market-car-price">قیمت منتشر نشده</div><div class="market-car-meta">قیمت این گزینه از منبع دریافت نشد.</div><a class="market-car-link" href="'+esc(SITE+'/car/'+[brandSlug,modelSlug,v.slug].join('/'))+'" target="_blank" rel="noopener noreferrer">بررسی در نمودا ↗</a></article>').join('');$('marketCarStatus').textContent='نمایش '+fmt.format(list.length)+' گزینه مدل · قیمت دریافت‌شده: '+fmt.format(results.filter(Boolean).length)+' · منبع: نمودا';}catch(e){state('نمایش گزینه‌های این مدل ناموفق بود.');$('marketCarStatus').textContent='خطا در دریافت گزینه‌ها؛ '+e.message;console.warn(e);}}
-function init(){const b=$('marketCarBrand'),m=$('marketCarModel'),r=$('marketCarRefresh');if(!b||b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('change',loadModels);m.addEventListener('change',loadModelOptions);r.addEventListener('click',()=>m.value?loadModelOptions():b.value?loadModels():loadBrands());loadBrands();}
+async function loadSabaPrices(){
+ const box=$('marketSabaPrices'),status=$('marketSabaStatus');if(!box||box.dataset.loading==='1')return;
+ box.dataset.loading='1';status.textContent='در حال دریافت مستقیم داده‌های سال ساخت از API نمودا…';
+ const years=Array.from({length:25},(_,i)=>1374+i),results=new Array(years.length);let cursor=0,failed=0;
+ const num=x=>{if(x&&typeof x==='object')x=x.value??x.amount??x.price??x.count;if(x===null||x===undefined||x==='')return NaN;const n=Number(x);return Number.isFinite(n)?n:NaN;};
+ async function worker(){while(cursor<years.length){const i=cursor++;try{const p=await get('/car/pride/saba-glxi/'+years[i]);const d=rootData(p)||{};results[i]={year:years[i],data:d};}catch(e){failed++;results[i]={year:years[i],error:e};}}}
+ try{
+  await Promise.all(Array.from({length:4},worker));
+  const cards=results.filter(x=>x&&!x.error&&x.data);
+  const valid=cards.filter(x=>num(x.data.price)>0);
+  if(valid.length){
+   box.innerHTML=valid.sort((a,b)=>a.year-b.year).map(x=>{
+    const d=x.data,price=num(d.price),count=num(d.dataPoints??d.totalCount),days=num(d.windowDays),low=num(d.priceRange?.low),high=num(d.priceRange?.high);
+    const countText=Number.isFinite(count)?'بر پایه '+fmt.format(count)+' داده':'تعداد داده اعلام نشده';
+    const daysText=Number.isFinite(days)?' · بازه '+fmt.format(days)+' روز':'';
+    const range=Number.isFinite(low)&&Number.isFinite(high)&&low>0&&high>=low?'<div class="market-saba-meta">بازه میانی: '+fmt.format(low)+' تا '+fmt.format(high)+' تومان</div>':'';
+    const date=d.computedAt?new Date(d.computedAt).toLocaleString('fa-IR'):'زمان محاسبه اعلام نشده';
+    return '<article class="market-saba-card"><strong>مدل ساخت '+fmt.format(x.year)+'</strong><div class="market-saba-price">'+fmt.format(price)+' تومان</div><div class="market-saba-meta">'+esc(countText+daysText)+'<br>'+esc(date)+'</div>'+range+'</article>';
+   }).join('');
+   status.textContent='قیمت معتبر برای '+fmt.format(valid.length)+' سال ساخت دریافت شد. '+(failed?'برخی سال‌ها از منبع پاسخ ندادند.':'')+' آخرین دریافت: '+new Date().toLocaleTimeString('fa-IR');
+  }else{
+   box.innerHTML='<div class="market-empty">در حال حاضر قیمت قابل انتشار برای سال‌های بررسی‌شده دریافت نشد.</div>';
+   status.textContent=failed===years.length?'ارتباط با API نمودا برقرار نشد؛ این وضعیت به معنی نبودن قیمت نیست.':'پاسخ API دریافت شد، اما فیلد قیمت برای سال‌های بررسی‌شده خالی بود. صفحه مستقیم منبع را بررسی کنید.';
+  }
+ }catch(e){box.innerHTML='<div class="market-empty">دریافت قیمت پراید صبا ناموفق بود.</div>';status.textContent='خطای دریافت داده: '+e.message;}
+ finally{delete box.dataset.loading;}
+}
+function init(){const b=$('marketCarBrand'),m=$('marketCarModel'),r=$('marketCarRefresh');if(!b||b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('change',loadModels);m.addEventListener('change',loadModelOptions);r.addEventListener('click',()=>{loadSabaPrices();m.value?loadModelOptions():b.value?loadModels():loadBrands();});loadBrands();loadSabaPrices();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
