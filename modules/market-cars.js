@@ -55,7 +55,7 @@ function setSelect(el,list,placeholder){
 function state(msg){$('marketCarResults').innerHTML='<div class="market-loading">'+esc(msg)+'</div>';}
 function pageUrl(yearSlug){return SITE+'/car/'+[brandSlug,modelSlug,yearSlug].map(encodeURIComponent).join('/');}
 function dateText(d){
- const raw=d.computedAt||d.computed_at||d.asOf||d.as_of||metaDate;
+ const raw=d.computedAt||d.computed_at||metaDate;
  if(!raw)return 'تاریخ محاسبه در پاسخ این گزینه اعلام نشده';
  const dt=new Date(raw);
  return Number.isNaN(dt.getTime())?String(raw):dt.toLocaleString('fa-IR');
@@ -66,7 +66,7 @@ function renderYear(payload,option){
  const low=num(d.priceRange?.low),high=num(d.priceRange?.high);
  const year=val(d.displayYear)||val(d.modelYear)||val(raw.displayYear)||val(raw.modelYear)||val(raw.year)||option.name||option.slug;
  const yearCalendar=d.yearCalendar||raw.yearCalendar;
- const yearLabel=yearCalendar==='gregorian'?'میلادی':'شمسی';
+ const yearLabel=yearCalendar==='gregorian'?'میلادی':yearCalendar==='jalali'?'شمسی':'تقویم اعلام‌نشده';
  const enough=Number.isFinite(points)&&points>=10;
  const priceLabel=Number.isFinite(price)&&price>0?money(price):(Number.isFinite(points)&&points<10?'داده کافی برای انتشار قیمت وجود ندارد':'قیمت منتشر نشده');
  const range=Number.isFinite(low)&&Number.isFinite(high)&&low>0&&high>=low?'بازه میانی قیمت: '+money(low)+' تا '+money(high):'';
@@ -102,7 +102,9 @@ function renderYear(payload,option){
 async function loadBrands(){
  if(busy)return;busy=true;state('در حال دریافت فهرست برندهای خودرو…');
  try{
-  const p=await get('/car');
+  const responses=await Promise.all([get('/car'),get('/meta').catch(()=>null)]);
+  const p=responses[0],meta=responses[1];
+  if(meta){const md=root(meta);metaDate=md.computedAt||md.computed_at||md.lastComputedAt||md.last_computed_at||'';}
   const list=options(p,['brands','items','vehicles','children','results']);
   if(!list.length)throw new Error('ساختار فهرست برندها قابل تشخیص نیست');
   setSelect($('marketCarBrand'),list,'انتخاب برند خودرو');
