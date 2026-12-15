@@ -3284,3 +3284,34 @@ html body #competitionGamePanel.is-playing #competitionQuestionArea[hidden]{
 html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
   color:#fff!important;
 }
+
+/* -------------------- نبض اقتصاد ایران -------------------- */
+.market-intro{display:flex;align-items:center;gap:13px;padding:17px;margin:10px 0 14px;border:1px solid rgba(245,197,107,.22);border-radius:18px;background:linear-gradient(125deg,rgba(42,76,88,.72),rgba(22,42,62,.9))}
+.market-intro-icon{width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;border-radius:15px;background:rgba(245,197,107,.13);font-size:25px}
+.market-intro strong{font-size:14px;color:var(--gold-light)}
+.market-intro p{margin:2px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+.market-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 18px;color:var(--muted);font-size:10px}
+.market-toolbar button{border:1px solid var(--line-gold);border-radius:11px;padding:7px 12px;background:rgba(245,197,107,.09);color:var(--gold);font-weight:700}
+.market-section-title{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.market-section-title>span{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--panel-2);font-size:18px}
+.market-section-title h3{margin:0;color:var(--text);font-size:14px}
+.market-section-title small{display:block;color:var(--muted);font-size:9px}
+.market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.market-card{min-width:0;padding:13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(22,45,68,.95),rgba(13,30,48,.95));box-shadow:var(--shadow-sm)}
+.market-card-name{font-size:11px;color:var(--muted);font-weight:700}
+.market-card-price{margin:5px 0 3px;color:var(--gold-light);font-size:15px;font-weight:900;direction:rtl;overflow-wrap:anywhere}
+.market-card-unit{font-size:9px;color:var(--muted-2)}
+.market-change{display:inline-block;margin-top:7px;padding:3px 7px;border-radius:8px;font-size:10px;font-weight:800;direction:rtl}
+.market-change.up{color:#7ee0b0;background:rgba(50,190,130,.12)}
+.market-change.down{color:#ff9da3;background:rgba(230,85,95,.12)}
+.market-change.flat,.market-change.na{color:#c3ceda;background:rgba(160,180,200,.1)}
+.market-card-foot{margin-top:7px;color:var(--muted-2);font-size:8px;line-height:1.6}
+.market-bubble-panel{margin:17px 0;padding:14px;border:1px solid rgba(94,214,160,.2);border-radius:17px;background:rgba(22,61,55,.23)}
+.market-bubble-result{padding:10px;border-radius:12px;background:rgba(5,20,30,.35);font-size:11px;line-height:2;color:var(--text)}
+.market-bubble-main{font-size:17px;font-weight:900}
+.market-bubble-main.positive{color:#ff9da3}.market-bubble-main.negative{color:#7ee0b0}.market-bubble-main.neutral{color:var(--gold)}
+.market-bubble-detail{color:var(--muted);font-size:10px}
+.market-loading,.market-empty{grid-column:1/-1;padding:20px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:11px}
+.market-disclaimer{margin:18px 0 5px;padding:11px;border-right:3px solid var(--gold-dark);border-radius:8px;background:rgba(245,197,107,.06);color:var(--muted);font-size:9px;line-height:1.9}
+.market-source{text-align:center;color:var(--muted-2);font-size:9px;margin:8px 0 20px}
+@media(max-width:360px){.market-grid{grid-template-columns:1fr}.market-card-price{font-size:16px}}

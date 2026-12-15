@@ -168,13 +168,35 @@
   </section>
 </section>
 
+
+<section id="marketView" data-v="market" class="hidden">
+  <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">رصد بازارهای مالی</span><h2>نبض اقتصاد ایران</h2></div></div>
+  <div class="market-intro">
+    <div class="market-intro-icon">📈</div>
+    <div><strong>نمای زنده بازار</strong><p>قیمت طلا، نقره، سکه و رمزارزها همراه با تغییرات روزانه و محاسبه خودکار حباب.</p></div>
+  </div>
+  <div class="market-toolbar"><span id="marketStatus" role="status">در انتظار دریافت داده‌های بازار…</span><button id="marketRefresh" type="button">↻ به‌روزرسانی</button></div>
+  <div class="market-section-title"><span>🥇</span><div><h3>طلا و فلزات گران‌بها</h3><small>قیمت هر گرم مگر آنکه واحد دیگری درج شده باشد</small></div></div>
+  <div id="marketMetalGrid" class="market-grid"><div class="market-loading">در حال دریافت قیمت‌ها…</div></div>
+  <div class="market-bubble-panel">
+    <div class="market-section-title"><span>🔍</span><div><h3>تحلیل خودکار حباب طلای ۱۸ عیار</h3><small>مقایسه با ارزش نظری بر پایه انس جهانی و دلار آزاد</small></div></div>
+    <div id="marketGoldBubble" class="market-bubble-result">در حال محاسبه…</div>
+  </div>
+  <div class="market-section-title"><span>🪙</span><div><h3>قیمت و حباب انواع سکه</h3><small>محاسبه خودکار برای تمام سکه‌های پشتیبانی‌شده</small></div></div>
+  <div id="marketCoinGrid" class="market-grid"><div class="market-loading">در حال دریافت قیمت سکه‌ها…</div></div>
+  <div class="market-section-title"><span>₿</span><div><h3>رمزارزها</h3><small>قیمت بازار داخلی</small></div></div>
+  <div id="marketCryptoGrid" class="market-grid"><div class="market-loading">در حال دریافت قیمت رمزارزها…</div></div>
+  <p class="market-disclaimer">اطلاعات صرفاً جهت اطلاع‌رسانی است و توصیه خرید یا فروش محسوب نمی‌شود. درصد تغییر از داده تغییر روزانه منبع محاسبه می‌شود و لزوماً بازده دقیقِ شناورِ ۲۴ ساعت اخیر نیست. زمان و تازگی هر داده جداگانه بررسی می‌شود.</p>
+  <div class="market-source">منبع داده: Iran Market Data · به‌روزرسانی منبع معمولاً هر ۳۰ دقیقه</div>
+</section>
+
 <section id="profileView" data-v="profile" class="hidden">
 <div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">تالار افتخارات</span><h2>پروفایل من</h2></div></div>
 <div id="profileBody"></div>
 </section>
 
 <div id="miniPlayer" class="mini-player hidden"><span id="mpText"></span><button id="mpClose">✕</button></div>
-<nav class="bottom-nav"><button class="active" data-view="home"><span>⌂</span>خانه</button><button data-view="map"><span>🗺️</span>کشف ایران</button><button data-view="wiki"><span>📚</span>دانشنامه</button><button data-view="battle"><span>⚔️</span>نبرد</button><button data-view="profile"><span>🏆</span>من</button></nav>
+<nav class="bottom-nav"><button class="active" data-view="home"><span>⌂</span>خانه</button><button data-view="market"><span>📈</span>اقتصاد</button><button data-view="map"><span>🗺️</span>کشف ایران</button><button data-view="wiki"><span>📚</span>دانشنامه</button><button data-view="battle"><span>⚔️</span>نبرد</button><button data-view="profile"><span>🏆</span>من</button></nav>
 </div>
 
 <div id="quizOverlay" class="overlay hidden"><div class="quiz-panel"><div class="quiz-top"><button id="closeQuiz">✕</button><span id="quizCounter">پرسش ۱</span><span id="quizScore">۰ امتیاز</span></div><div class="quiz-progress"><div id="quizProgress"></div></div><div class="quiz-progress timer hidden" id="timerWrap"><div id="timerBar"></div></div><div class="quiz-category" id="quizCategory">دانایی ایران</div><h2 id="questionText">پرسش</h2><div id="answers" class="answers"></div><div id="feedback" class="feedback"></div><div id="refBox"></div><button id="nextQuestion" class="primary-btn next-btn" disabled>پرسش بعدی ←</button></div></div>
@@ -199,6 +221,7 @@
 <script src="modules/quiz.js"></script>
 <script src="app.js"></script>
 <script src="modules/map.js"></script>
+<script src="modules/market-pulse.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -233,7 +256,7 @@
       document.getElementById('cfNo').click();
     } else if (window.App) {
       var view = currentView();
-      var previous = { wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home', iranHistory: 'home' };
+      var previous = { market: 'home', wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home', iranHistory: 'home' };
       if (previous[view]) window.App.show(previous[view]);
     }
     window.setTimeout(syncBackButton, 0);
