@@ -207,15 +207,15 @@
     </div>
     <p class="market-car-note">قیمت‌های میانه و بازه بازار بر پایه داده‌های اعلام‌شده؛ بدون نمایش آگهی یا اطلاعات شخصی فروشندگان.</p>
     <div class="market-re-controls">
-      <label>نوع معامله<select id="marketREDeal"><option value="sell">خرید و فروش</option><option value="rent">رهن و اجاره</option><option value="stay">اجاره روزانه</option></select></label>
-      <label>نوع ملک<select id="marketREKind"><option value="apartment">آپارتمان</option><option value="house">خانه و ویلا</option><option value="land">زمین</option><option value="shop">مغازه</option><option value="office">دفتر کار</option></select></label>
-      <label>استان<select id="marketREProvince"><option value="">کل ایران</option></select></label>
+      <label>نوع معامله<select id="marketREDeal"><option value="">انتخاب نوع معامله</option><option value="sell">خرید و فروش</option><option value="rent">رهن و اجاره</option><option value="stay">اجاره روزانه</option></select></label>
+      <label>نوع ملک<select id="marketREKind"><option value="">انتخاب نوع ملک</option><option value="apartment">آپارتمان</option><option value="house">خانه و ویلا</option><option value="land">زمین</option><option value="shop">مغازه</option><option value="office">دفتر کار</option></select></label>
+      <label>استان<select id="marketREProvince"><option value="">انتخاب استان</option></select></label>
       <label>شهر<select id="marketRECity" disabled><option value="">ابتدا استان را انتخاب کنید</option></select></label>
       <label>محله<select id="marketREDistrict" disabled><option value="">ابتدا شهر را انتخاب کنید</option></select></label>
     </div>
     <div id="marketREFacets" class="market-re-facets"></div>
     <div class="market-re-breadcrumb" id="marketRECrumb">کل ایران</div>
-    <div id="marketREResults" class="market-re-results" aria-live="polite"><div class="market-loading">در حال دریافت اطلاعات بازار املاک…</div></div>
+    <div id="marketREResults" class="market-re-results" aria-live="polite"><div class="market-empty">برای مشاهده قیمت‌ها، ابتدا نوع معامله، نوع ملک و استان را انتخاب کنید.</div></div>
     <div class="market-car-fallback"><span id="marketREStatus" role="status">منبع داده: نمودا</span><a href="https://nemuda.com/data" target="_blank" rel="noopener noreferrer">روش محاسبه و مجوز داده‌ها ↗</a></div>
   </section>
   <p class="market-disclaimer">اطلاعات صرفاً جهت اطلاع‌رسانی است و توصیه خرید یا فروش محسوب نمی‌شود. درصد تغییر از داده تغییر روزانه منبع محاسبه می‌شود و لزوماً بازده دقیقِ شناورِ ۲۴ ساعت اخیر نیست. زمان و تازگی هر داده جداگانه بررسی می‌شود.</p>
@@ -255,7 +255,7 @@
 <script src="modules/map.js"></script>
 <script src="modules/market-pulse.js?v=2"></script>
 <script src="modules/market-cars.js?v=10"></script>
-<script src="modules/market-real-estate.js?v=4"></script>
+<script src="modules/market-real-estate.js?v=5"></script>
 <script>
 (function () {
   'use strict';

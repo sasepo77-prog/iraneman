@@ -111,6 +111,12 @@ function cardHtml(p,chain,options={}){
   '<div class="market-re-card-body"><h4>'+esc(title)+'</h4>'+metrics+meta+source+action+'</div></article>';
 }
 function showStatus(msg){$('marketREStatus').textContent=msg;}
+function canSearch(){return !!$('marketREDeal').value&&!!$('marketREKind').value&&!!$('marketREProvince').value;}
+function showSelectionPrompt(){
+ $('marketREResults').innerHTML='<div class="market-empty">برای مشاهده قیمت‌ها، ابتدا نوع معامله، نوع ملک و استان را انتخاب کنید. سپس در صورت نیاز شهر و محله و فیلترهای موردنظر را مشخص کنید.</div>';
+ $('marketRECrumb').textContent='پس از انتخاب استان، مسیر جغرافیایی نمایش داده می‌شود';
+ showStatus('منتظر انتخاب نوع معامله، نوع ملک و استان');
+}
 function showLoading(msg){$('marketREResults').innerHTML='<div class="market-loading">'+esc(msg)+'</div>';}
 function setSelect(el,items,placeholder,selected){
  el.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(x=>'<option value="'+idOf(x)+'" '+(idOf(x)===Number(selected)?'selected':'')+'>'+esc(nameOf(x))+'</option>').join('');
@@ -189,20 +195,11 @@ async function loadMeta(){
  buildFacets();
 }
 async function loadSummary(){
- const p=queryParams();
- const data=unwrap(await get('/real-estate/summary',p));
- const country=data.country||data.nation||null;
+ const data=unwrap(await get('/real-estate/summary'));
  state.provinces=Array.isArray(data.provinces)?data.provinces:[];
  setSelect($('marketREProvince'),state.provinces,'انتخاب استان');
  setSelect($('marketRECity'),[],'ابتدا استان را انتخاب کنید');
  setSelect($('marketREDistrict'),[],'ابتدا شهر را انتخاب کنید');
- const cards=[];
- if(country)cards.push(cardHtml(country,[],{kind:'country'}));
- cards.push(...state.provinces.map(x=>cardHtml(x,[x],{kind:'province',selectable:true})));
- $('marketREResults').innerHTML=cards.join('')||'<div class="market-empty">داده‌ای برای این ترکیب بازار منتشر نشده است.</div>';
- bindImageFallbacks();
- updateBreadcrumb();
- showStatus('نمای کلی ایران و '+fmt.format(state.provinces.length)+' استان · داده‌ها از نمودا');
 }
 async function loadChildren(place,kind){
  const p=queryParams();
@@ -214,6 +211,7 @@ async function loadPlace(place){
  return findObject(data,['place','location','result']);
 }
 async function loadLevel(){
+ if(!canSearch()){showSelectionPrompt();return;}
  if(state.busy)return;
  state.busy=true;showLoading('در حال دریافت داده‌های بازار املاک…');
  try{
@@ -264,7 +262,7 @@ function resetUnsupported(){
 function refreshCurrent(){
  state.filters={};
  buildFacets();
- if(!state.province){loadLevel();return;}
+ if(!canSearch()){showSelectionPrompt();return;}
  loadLevel();
 }
 function init(){
@@ -274,7 +272,7 @@ function init(){
  $('marketREProvince').addEventListener('change',()=>{
   const id=Number($('marketREProvince').value);
   state.province=state.provinces.find(x=>idOf(x)===id)||null;state.city=state.district=null;state.cities=[];state.districts=[];
-  setSelect($('marketRECity'),[],'ابتدا استان را انتخاب کنید');setSelect($('marketREDistrict'),[],'ابتدا شهر را انتخاب کنید');loadLevel();
+  setSelect($('marketRECity'),[],'ابتدا استان را انتخاب کنید');setSelect($('marketREDistrict'),[],'ابتدا شهر را انتخاب کنید');if(canSearch())loadLevel();else showSelectionPrompt();
  });
  $('marketRECity').addEventListener('change',()=>{
   const id=Number($('marketRECity').value);
@@ -285,15 +283,15 @@ function init(){
   const id=Number($('marketREDistrict').value);
   state.district=state.districts.find(x=>idOf(x)===id)||null;loadLevel();
  });
- $('marketREDeal').addEventListener('change',()=>{resetUnsupported();loadLevel();});
- $('marketREKind').addEventListener('change',()=>{resetUnsupported();loadLevel();});
+ $('marketREDeal').addEventListener('change',()=>{resetUnsupported();buildFacets();if(canSearch())loadLevel();else showSelectionPrompt();});
+ $('marketREKind').addEventListener('change',()=>{resetUnsupported();buildFacets();if(canSearch())loadLevel();else showSelectionPrompt();});
  $('marketREFacets').addEventListener('change',e=>{
   const s=e.target.closest('[data-re-facet]');if(!s)return;
   if(s.value)state.filters[s.dataset.reFacet]=s.value;else delete state.filters[s.dataset.reFacet];
   loadLevel();
  });
  $('marketRERefresh').addEventListener('click',refreshCurrent);
- (async()=>{try{await loadMeta();await loadLevel();}catch(e){showLoading('آغاز بازار املاک ناموفق بود.');showStatus('خطا در دریافت تنظیمات بازار املاک.');console.warn(e);}})();
+ (async()=>{try{await loadMeta();await loadSummary();buildFacets();showSelectionPrompt();}catch(e){showLoading('آغاز بازار املاک ناموفق بود.');showStatus('خطا در دریافت تنظیمات بازار املاک.');console.warn(e);}})();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
