@@ -188,14 +188,17 @@
   <div id="marketCryptoGrid" class="market-grid"><div class="market-loading">در حال دریافت قیمت رمزارزها…</div></div>
   <section class="market-car-panel" aria-labelledby="marketCarsTitle">
     <div class="market-car-heading">
-      <div class="market-section-title"><span>🚗</span><div><h3 id="marketCarsTitle">بازار خودرو؛ قیمت کارخانه و بازار</h3><small>فهرست زنده خودروهای داخلی، مونتاژی و وارداتی</small></div></div>
+      <div class="market-section-title"><span>🚗</span><div><h3 id="marketCarsTitle">قیمت بازار خودرو</h3><small>خودروهای داخلی، مونتاژی و وارداتی · قیمت بازار کارکرده</small></div></div>
       <button id="marketCarRefresh" type="button" class="market-car-refresh">↻ تازه‌سازی</button>
     </div>
-    <p class="market-car-note">قیمت‌ها مستقیماً از صفحهٔ بازار خودرو در رونما نمایش داده می‌شوند؛ منبع قیمت‌ها در آن صفحه car.ir درج شده است. مقدارهای منتشرنشده عمداً خالی می‌مانند.</p>
-    <div class="market-car-frame-wrap">
-      <iframe id="marketCarFrame" class="market-car-frame" src="https://bazar.runama.com/car/" title="قیمت روز خودرو؛ قیمت کارخانه و بازار" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
+    <p class="market-car-note">قیمت‌ها بر پایه میانه قیمت‌های اعلام‌شده فروشندگان برای خودروهای کارکرده با بدنه سالم است؛ قیمت معامله قطعی نیست. قیمت کارخانه و قیمت صفرکیلومتر خودرو در این بخش نمایش داده نمی‌شود.</p>
+    <div class="market-car-filters">
+      <label>برند<select id="marketCarBrand"><option value="">در حال دریافت فهرست…</option></select></label>
+      <label>مدل<select id="marketCarModel" disabled><option value="">ابتدا برند را انتخاب کنید</option></select></label>
+      <label>سال ساخت<select id="marketCarYear" disabled><option value="">ابتدا مدل را انتخاب کنید</option></select></label>
     </div>
-    <div class="market-car-fallback"><span id="marketCarStatus" role="status">در حال بارگذاری فهرست بازار خودرو…</span><a href="https://bazar.runama.com/car/" target="_blank" rel="noopener noreferrer">باز کردن مستقیم فهرست کامل خودروها ↗</a></div>
+    <div id="marketCarResults" class="market-car-results" aria-live="polite"><div class="market-loading">در حال دریافت فهرست خودروها…</div></div>
+    <div class="market-car-fallback"><span id="marketCarStatus" role="status">منبع داده: نمودا</span><a href="https://nemuda.com/data" target="_blank" rel="noopener noreferrer">روش محاسبه و مستندات داده‌ها ↗</a></div>
   </section>
   <p class="market-disclaimer">اطلاعات صرفاً جهت اطلاع‌رسانی است و توصیه خرید یا فروش محسوب نمی‌شود. درصد تغییر از داده تغییر روزانه منبع محاسبه می‌شود و لزوماً بازده دقیقِ شناورِ ۲۴ ساعت اخیر نیست. زمان و تازگی هر داده جداگانه بررسی می‌شود.</p>
   <div class="market-source">منبع داده: Iran Market Data · به‌روزرسانی منبع معمولاً هر ۳۰ دقیقه</div>
@@ -233,7 +236,7 @@
 <script src="app.js"></script>
 <script src="modules/map.js"></script>
 <script src="modules/market-pulse.js?v=2"></script>
-<script src="modules/market-cars.js?v=1"></script>
+<script src="modules/market-cars.js?v=2"></script>
 <script>
 (function () {
   'use strict';
