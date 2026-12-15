@@ -3343,3 +3343,14 @@ html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
 .market-car-live-image{display:block;width:100%;height:auto;min-height:90px;object-fit:contain;border-radius:8px}
 .market-car-image-fallback{display:block;padding:12px 5px;color:var(--muted);font-size:9px;line-height:1.8}
 .market-car-image-fallback[hidden]{display:none}
+
+
+/* کارت‌های تصویری بزرگ بازار خودرو */
+.market-car-results{grid-template-columns:minmax(0,1fr);gap:14px}
+.market-car-live-card{width:100%;padding:15px 16px}
+.market-car-live-card h4{font-size:14px;margin-bottom:12px}
+.market-car-image-frame{width:100%;min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(245,197,107,.16);border-radius:13px;background:rgba(5,15,27,.45)}
+.market-car-live-image{display:block;width:100%;height:auto;min-height:150px;max-height:none;object-fit:contain;border-radius:10px}
+.market-car-image-fallback{display:block;padding:22px 10px;color:var(--muted);font-size:12px;line-height:1.9;text-align:center}
+.market-car-image-fallback[hidden]{display:none}
+@media(max-width:380px){.market-car-live-card{padding:12px}.market-car-image-frame{min-height:135px}.market-car-live-image{min-height:135px}}
