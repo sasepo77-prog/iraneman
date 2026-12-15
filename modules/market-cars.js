@@ -36,88 +36,51 @@ async function loadSabaPrices(){
  const box=$('marketSabaPrices'),status=$('marketSabaStatus');
  if(!box||box.dataset.loading==='1')return;
  box.dataset.loading='1';
- status.textContent='در حال دریافت قیمت سال‌های ساخت از API رسمی داده‌های نمودا…';
- const years=Array.from({length:40},(_,i)=>1366+i);
- const results=new Array(years.length);
- let cursor=0,failed=0,responded=0;
+ const page=SITE+'/car/pride/saba-glxi';
+ const fallbackYears=[1398,1395,1393,1392,1391,1390,1389,1388,1387,1386,1385,1384,1383,1382,1381,1380,1379,1378,1377,1376,1375,1374];
  const digitMap={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
- const normalize=s=>String(s??'').replace(/[۰-۹٠-٩]/g,c=>digitMap[c]||c).replace(/[٬،,]/g,'').trim();
- const num=x=>{
-  if(x&&typeof x==='object')x=x.value??x.amount??x.price??x.count??x.median;
-  if(x===null||x===undefined||x==='')return NaN;
-  if(typeof x==='string'){
-   const raw=normalize(x),million=/میلیون|million/i.test(raw),billion=/میلیارد|billion/i.test(raw);
-   const cleaned=raw.replace(/[^0-9.\-]/g,'');
-   if(!cleaned)return NaN;
-   const n=Number(cleaned);
-   return Number.isFinite(n)?n*(billion?1e9:million?1e6:1):NaN;
-  }
-  const n=Number(x);return Number.isFinite(n)?n:NaN;
+ const normalize=s=>String(s??'').replace(/[۰-۹٠-٩]/g,c=>digitMap[c]||c).replace(/[٬،,]/g,' ').replace(/\s+/g,' ').trim();
+ const parsePage=doc=>{
+  const found=new Map();
+  doc.querySelectorAll('a[href]').forEach(a=>{
+   let url;
+   try{url=new URL(a.getAttribute('href'),page);}catch(_){return;}
+   const match=url.pathname.match(/^\/car\/pride\/saba-glxi\/(\d{4})\/?$/);
+   if(!match)return;
+   const year=Number(match[1]),label=normalize(a.textContent);
+   const priceMatch=label.match(/مدل\s*\d{4}\s+([\d.]+)/);
+   if(!priceMatch)return;
+   const million=Number(priceMatch[1].replace(/\s/g,''));
+   if(!Number.isFinite(million)||million<=0)return;
+   found.set(year,{year,price:million*1000000,url:url.href});
+  });
+  const body=normalize(doc.body?.innerText||'');
+  const dateMatch=body.match(/به.?روز\s*[:：]?\s*([^·\n]{3,24})/);
+  return {items:[...found.values()].sort((a,b)=>b.year-a.year),date:dateMatch?.[1]?.trim()||''};
  };
- const nodesOf=obj=>{
-  const out=[],stack=[obj],seen=new Set();
-  while(stack.length){
-   const cur=stack.pop();
-   if(!cur||typeof cur!=='object'||seen.has(cur))continue;
-   seen.add(cur);out.push(cur);
-   if(out.length>500)break;
-   if(Array.isArray(cur)){for(const v of cur)stack.push(v);}
-   else for(const v of Object.values(cur))if(v&&typeof v==='object')stack.push(v);
-  }
-  return out;
+ const renderText=(items,date)=>{
+  box.innerHTML=items.map(x=>'<article class="market-saba-card"><strong>مدل ساخت '+fmt.format(x.year)+'</strong><div class="market-saba-price">'+fmt.format(x.price)+' تومان</div><div class="market-saba-meta">قیمت میانهٔ پیشنهادی فروشندگان · بدنهٔ سالم'+(date?'<br>به‌روزرسانی منبع: '+esc(date):'')+'</div><a class="market-car-link" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">جزئیات، تعداد داده‌ها و روش محاسبه در نمودا ↗</a></article>').join('');
  };
- const pick=(obj,keys)=>{
-  const nodes=nodesOf(obj);
-  for(const node of nodes){
-   if(Array.isArray(node))continue;
-   for(const key of keys)if(Object.prototype.hasOwnProperty.call(node,key)&&node[key]!==null&&node[key]!==undefined&&node[key]!=='')return node[key];
-  }
-  return undefined;
+ const renderLiveCards=()=>{
+  box.innerHTML=fallbackYears.map(year=>{
+   const url=page+'/'+year,svg=SITE+'/embed/car/pride/saba-glxi/'+year+'.svg';
+   return '<article class="market-saba-card market-saba-live-card"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="قیمت پراید صبا مدل '+year+' در نمودا"><img src="'+esc(svg)+'" alt="قیمت به‌روز پراید Saba GLXI مدل '+year+'، همراه با نام نمودا، تعداد داده‌ها و تاریخ" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:auto;min-height:90px;object-fit:contain"></a><a class="market-car-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">صفحهٔ زندهٔ این مدل در نمودا ↗</a></article>';
+  }).join('');
  };
- const readRecord=payload=>{
-  const price=num(pick(payload,['price','medianPrice','median_price','priceToman','price_toman','valueToman']));
-  const points=num(pick(payload,['dataPoints','data_points','totalCount','total_count','count']));
-  const days=num(pick(payload,['windowDays','window_days']));
-  const low=num(pick(payload,['low']));
-  const high=num(pick(payload,['high']));
-  const computed=pick(payload,['computedAt','computed_at','updatedAt','updated_at','lastUpdated','last_updated','timestamp']);
-  const date=computed?new Date(computed):null;
-  return {price,points,days,low,high,computed:date&&Number.isFinite(date.getTime())?date.toLocaleString('fa-IR'):''};
- };
- async function worker(){
-  while(cursor<years.length){
-   const i=cursor++,year=years[i];
-   try{
-    const payload=await get('/car/pride/saba-glxi/'+year);
-    responded++;
-    results[i]={year,...readRecord(payload)};
-   }catch(e){failed++;results[i]={year,error:e};}
-  }
- }
+ status.textContent='در حال خواندن جدول قیمت هر مدل از صفحهٔ اصلی نمودا…';
  try{
-  await Promise.all(Array.from({length:4},worker));
-  const valid=results.filter(x=>x&&!x.error&&Number.isFinite(x.price)&&x.price>0&&(!Number.isFinite(x.points)||x.points>=10));
-  valid.sort((a,b)=>a.year-b.year);
-  if(valid.length){
-   box.innerHTML=valid.map(x=>{
-    const countText=Number.isFinite(x.points)?'بر پایه '+fmt.format(x.points)+' داده':'تعداد داده مبنا اعلام نشده';
-    const daysText=Number.isFinite(x.days)?' · بازه '+fmt.format(x.days)+' روز':'';
-    const range=Number.isFinite(x.low)&&Number.isFinite(x.high)&&x.low>0&&x.high>=x.low
-      ?'<div class="market-saba-meta">نیمه میانی قیمت‌ها: '+fmt.format(x.low)+' تا '+fmt.format(x.high)+' تومان</div>':'';
-    const date=x.computed||'زمان محاسبه از API اعلام نشده';
-    const href=SITE+'/car/pride/saba-glxi/'+x.year;
-    return '<article class="market-saba-card"><strong>مدل ساخت '+fmt.format(x.year)+'</strong><div class="market-saba-price">'+fmt.format(x.price)+' تومان</div><div class="market-saba-meta">'+esc(countText+daysText)+'<br>'+esc(date)+'</div>'+range+'<a class="market-car-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">جزئیات و روش محاسبه ↗</a></article>';
-   }).join('');
-   status.textContent='قیمت معتبر برای '+fmt.format(valid.length)+' سال ساخت دریافت شد؛ '+fmt.format(failed)+' درخواست ناموفق. قیمت‌ها بر پایه داده‌های فروشندگان و بدنه سالم هستند. آخرین دریافت: '+new Date().toLocaleTimeString('fa-IR');
-  }else{
-   box.innerHTML='<div class="market-empty">در این نوبت قیمت قابل انتشار با حداقل داده معتبر دریافت نشد.</div>';
-   status.textContent=responded===0
-    ?'ارتباط با API نمودا برقرار نشد؛ این وضعیت به معنی نبودن قیمت نیست. صفحه منبع را بررسی کنید.'
-    :'API پاسخ داد، اما فیلد قیمت معتبر در پاسخ سال‌های بررسی‌شده پیدا نشد. لطفاً صفحه مستقیم منبع را بررسی کنید.';
-  }
+  const response=await fetch(page,{cache:'no-store',headers:{Accept:'text/html'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const source=await response.text();
+  const doc=new DOMParser().parseFromString(source,'text/html');
+  const parsed=parsePage(doc);
+  if(!parsed.items.length)throw new Error('جدول قیمت در HTML قابل استخراج نبود');
+  renderText(parsed.items,parsed.date);
+  status.textContent='قیمت '+fmt.format(parsed.items.length)+' سال ساخت مستقیماً از جدول HTML نمودا استخراج شد.'+(parsed.date?' آخرین تاریخ اعلام‌شده: '+parsed.date+'.':'')+' · اعداد به تومان تبدیل شده‌اند؛ جزئیات و تعداد داده‌ها در صفحهٔ هر مدل.';
  }catch(e){
-  box.innerHTML='<div class="market-empty">دریافت قیمت پراید صبا ناموفق بود.</div>';
-  status.textContent='خطای دریافت داده: '+e.message;
+  console.warn('Nemuda HTML table fetch unavailable; using live SVG cards',e);
+  renderLiveCards();
+  status.textContent='دریافت مستقیم جدول HTML از این مرورگر ممکن نشد؛ کارت‌های زندهٔ SVG نمودا نمایش داده شده‌اند. خود تصویرها مستقیماً از منبع بارگیری می‌شوند و قیمت، تعداد داده و تاریخ به‌روزرسانی را نشان می‌دهند.';
  }finally{delete box.dataset.loading;}
 }
 function init(){const b=$('marketCarBrand'),m=$('marketCarModel'),r=$('marketCarRefresh');if(!b||b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('change',loadModels);m.addEventListener('change',loadModelOptions);r.addEventListener('click',()=>{loadSabaPrices();m.value?loadModelOptions():b.value?loadModels():loadBrands();});loadBrands();loadSabaPrices();}
