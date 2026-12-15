@@ -783,6 +783,7 @@ function bind(){
  });
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
  document.querySelectorAll('[data-market-section]').forEach(b=>b.addEventListener('click',()=>showMarketSection(b.dataset.marketSection)));
+ const cryptoRefresh=$('marketCryptoRefresh');if(cryptoRefresh)cryptoRefresh.addEventListener('click',()=>{if(window.MarketPulse)window.MarketPulse.refresh();});
  $('wikiSearch').oninput=()=>{wikiShown=40;renderWiki()};
   $('wikiList').onclick=e=>{if(e.target.closest('#wikiLoadMore')){wikiShown+=40;renderWiki()}};
  $('wikiCats').onclick=e=>{const b=e.target.closest('button');if(!b)return;wikiCat=b.dataset.wcat;wikiShown=40;buildWikiCats();renderWiki()};
@@ -802,6 +803,6 @@ function bind(){
  albumStage.addEventListener('touchend',e=>{if(provinceAlbumTouchX===null)return;const dx=e.changedTouches[0].clientX-provinceAlbumTouchX;provinceAlbumTouchX=null;if(Math.abs(dx)>48)moveProvinceAlbum(dx<0?1:-1)},{passive:true});
  document.addEventListener('keydown',handleProvinceAlbumKeydown);
 }
-window.App={render,checkBadges,toast,openProvince,show,showMarketSection,closeProvinceAlbum};
+window.App={render,checkBadges,toast,openProvince,show,showMarketSection,backMarket:function(){if(marketSection!=='home'){showMarketSection('home');return;}show('home');},closeProvinceAlbum};
 init();
 })();

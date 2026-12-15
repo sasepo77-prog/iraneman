@@ -73,12 +73,14 @@ function render(items,published){
  const cryptoIds=[['BTC_IRR','بیت‌کوین'],['ETH_IRR','اتریوم'],['USDT_IRR','تتر']];
  $('marketCryptoGrid').innerHTML=cryptoIds.map(d=>card(d[1],find(map,d[0]),'قیمت بازار داخلی')).join('');
  $('marketStatus').textContent='آخرین انتشار منبع: '+(published||'نامشخص')+' · دریافت موفق';
+ const cryptoStatus=$('marketCryptoStatus');if(cryptoStatus)cryptoStatus.textContent='آخرین انتشار منبع: '+(published||'نامشخص')+' · دریافت موفق';
 }
 async function load(force){
  if(busy)return;
  if(!force&&lastLoaded&&Date.now()-lastLoaded<5*60*1000)return;
  busy=true;
  $('marketStatus').textContent='در حال دریافت آخرین داده‌های بازار…';
+ const cryptoStatus=$('marketCryptoStatus');if(cryptoStatus)cryptoStatus.textContent='در حال دریافت آخرین داده‌های بازار…';
  try{
   const res=await fetch(DATA_URL+(DATA_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
   if(!res.ok)throw new Error('پاسخ سرور '+res.status);
@@ -87,6 +89,7 @@ async function load(force){
   render(items,meta);lastLoaded=Date.now();
  }catch(e){
   $('marketStatus').textContent='دریافت اطلاعات ناموفق بود؛ اتصال اینترنت را بررسی و دوباره تلاش کن.';
+  const cryptoStatus=$('marketCryptoStatus');if(cryptoStatus)cryptoStatus.textContent='دریافت اطلاعات ناموفق بود؛ اتصال اینترنت را بررسی و دوباره تلاش کن.';
   console.warn('Iraneman market data:',e);
  }finally{busy=false}
 }
