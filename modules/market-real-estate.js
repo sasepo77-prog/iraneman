@@ -218,8 +218,8 @@ async function loadLevel(){
  state.busy=true;showLoading('در حال دریافت داده‌های بازار املاک…');
  try{
   if(!state.province){await loadSummary();return;}
-  const provinceData=state.provinces.find(x=>idOf(x)===idOf(state.province))||state.province;
   if(!state.city){
+   const provinceData=await loadPlace(state.province);
    state.province=provinceData;
    const children=await loadChildren(state.province,'province');
    state.cities=children;
@@ -232,7 +232,7 @@ async function loadLevel(){
    return;
   }
   if(!state.district){
-   const cityData=state.cities.find(x=>idOf(x)===idOf(state.city))||await loadPlace(state.city);
+   const cityData=await loadPlace(state.city);
    state.city=cityData;
    const children=await loadChildren(state.city,'city');
    state.districts=children;
@@ -244,7 +244,7 @@ async function loadLevel(){
    showStatus('شهر '+nameOf(state.city)+' · '+fmt.format(children.length)+' محله/محدوده');
    return;
   }
-  const districtData=state.districts.find(x=>idOf(x)===idOf(state.district))||await loadPlace(state.district);
+  const districtData=await loadPlace(state.district);
   state.district=districtData;
   $('marketREResults').innerHTML=cardHtml(districtData,[state.province,state.city,state.district],{kind:'district'});
   bindImageFallbacks();updateBreadcrumb();
