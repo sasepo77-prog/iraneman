@@ -31,58 +31,34 @@ function card(data,v){
 }
 async function loadBrands(){if(busy)return;busy=true;state('در حال دریافت برندهای خودرو…');try{const p=await get('/car'),list=options(p,['brands','items','vehicles','children','results']);if(!list.length)throw Error('فهرست برندها قابل تشخیص نیست');setSelect($('marketCarBrand'),list,'انتخاب برند خودرو');$('marketCarStatus').textContent='فهرست برندها دریافت شد · منبع: نمودا';}catch(e){state('دریافت فهرست خودروها ناموفق بود.');$('marketCarStatus').textContent='خطا در دریافت داده؛ '+e.message;console.warn(e);}finally{busy=false;}}
 async function loadModels(){brandSlug=$('marketCarBrand').value;modelSlug='';setSelect($('marketCarModel'),[],'در حال دریافت مدل‌ها…');if(!brandSlug){state('ابتدا برند خودرو را انتخاب کنید.');return;}state('در حال دریافت مدل‌های این برند…');try{const p=await get('/car/'+encodeURIComponent(brandSlug)),list=options(p,['models','items','vehicles','children','results']);if(!list.length)throw Error('فهرست مدل‌ها قابل تشخیص نیست');setSelect($('marketCarModel'),list,'انتخاب مدل خودرو');state('مدل موردنظر را انتخاب کنید.');}catch(e){setSelect($('marketCarModel'),[],'دریافت مدل ناموفق بود');state('دریافت مدل‌های خودرو ناموفق بود.');console.warn(e);}}
-async function loadModelOptions(){modelSlug=$('marketCarModel').value;if(!modelSlug){state('ابتدا مدل خودرو را انتخاب کنید.');return;}state('در حال دریافت تمام گزینه‌های این مدل…');try{const p=await get('/car/'+encodeURIComponent(brandSlug)+'/'+encodeURIComponent(modelSlug)),list=options(p,['years','modelYears','model_years','variants','versions','trims','items','vehicles','children','results']);if(!list.length)throw Error('فهرست گزینه‌های مدل در پاسخ منبع پیدا نشد');$('marketCarStatus').textContent='در حال دریافت قیمت '+fmt.format(list.length)+' گزینه…';const results=new Array(list.length);let cursor=0;async function worker(){while(cursor<list.length){const i=cursor++;try{results[i]=await get('/car/'+encodeURIComponent(brandSlug)+'/'+encodeURIComponent(modelSlug)+'/'+encodeURIComponent(list[i].slug));}catch(e){results[i]=null;console.warn('Nemuda option unavailable',list[i].slug,e);}}}await Promise.all(Array.from({length:Math.min(4,list.length)},worker));$('marketCarResults').innerHTML=list.map((v,i)=>results[i]?card(results[i],v):'<article class="market-car-card"><h4>'+esc(v.name)+'</h4><div class="market-car-price">قیمت منتشر نشده</div><div class="market-car-meta">قیمت این گزینه از منبع دریافت نشد.</div><a class="market-car-link" href="'+esc(SITE+'/car/'+[brandSlug,modelSlug,v.slug].join('/'))+'" target="_blank" rel="noopener noreferrer">بررسی در نمودا ↗</a></article>').join('');$('marketCarStatus').textContent='نمایش '+fmt.format(list.length)+' گزینه مدل · قیمت دریافت‌شده: '+fmt.format(results.filter(Boolean).length)+' · منبع: نمودا';}catch(e){state('نمایش گزینه‌های این مدل ناموفق بود.');$('marketCarStatus').textContent='خطا در دریافت گزینه‌ها؛ '+e.message;console.warn(e);}}
-async function loadSabaPrices(){
- const box=$('marketSabaPrices'),status=$('marketSabaStatus');
- if(!box||box.dataset.loading==='1')return;
- box.dataset.loading='1';
- const page=SITE+'/car/pride/saba-glxi';
- const fallbackYears=[1398,1395,1393,1392,1391,1390,1389,1388,1387,1386,1385,1384,1383,1382,1381,1380,1379,1378,1377,1376,1375,1374];
- const digitMap={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
- const normalize=s=>String(s??'').replace(/[۰-۹٠-٩]/g,c=>digitMap[c]||c).replace(/[٬،,]/g,' ').replace(/\s+/g,' ').trim();
- const parsePage=doc=>{
-  const found=new Map();
-  doc.querySelectorAll('a[href]').forEach(a=>{
-   let url;
-   try{url=new URL(a.getAttribute('href'),page);}catch(_){return;}
-   const match=url.pathname.match(/^\/car\/pride\/saba-glxi\/(\d{4})\/?$/);
-   if(!match)return;
-   const year=Number(match[1]),label=normalize(a.textContent);
-   const priceMatch=label.match(/مدل\s*\d{4}\s+([\d.]+)/);
-   if(!priceMatch)return;
-   const million=Number(priceMatch[1].replace(/\s/g,''));
-   if(!Number.isFinite(million)||million<=0)return;
-   found.set(year,{year,price:million*1000000,url:url.href});
-  });
-  const body=normalize(doc.body?.innerText||'');
-  const dateMatch=body.match(/به.?روز\s*[:：]?\s*([^·\n]{3,24})/);
-  return {items:[...found.values()].sort((a,b)=>b.year-a.year),date:dateMatch?.[1]?.trim()||''};
- };
- const renderText=(items,date)=>{
-  box.innerHTML=items.map(x=>'<article class="market-saba-card"><strong>مدل ساخت '+fmt.format(x.year)+'</strong><div class="market-saba-price">'+fmt.format(x.price)+' تومان</div><div class="market-saba-meta">قیمت میانهٔ پیشنهادی فروشندگان · بدنهٔ سالم'+(date?'<br>به‌روزرسانی منبع: '+esc(date):'')+'</div><a class="market-car-link" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">جزئیات، تعداد داده‌ها و روش محاسبه در نمودا ↗</a></article>').join('');
- };
- const renderLiveCards=()=>{
-  box.innerHTML=fallbackYears.map(year=>{
-   const url=page+'/'+year,svg=SITE+'/embed/car/pride/saba-glxi/'+year+'.svg';
-   return '<article class="market-saba-card market-saba-live-card"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="قیمت پراید صبا مدل '+year+' در نمودا"><img src="'+esc(svg)+'" alt="قیمت به‌روز پراید Saba GLXI مدل '+year+'، همراه با نام نمودا، تعداد داده‌ها و تاریخ" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:auto;min-height:90px;object-fit:contain"></a><a class="market-car-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">صفحهٔ زندهٔ این مدل در نمودا ↗</a></article>';
-  }).join('');
- };
- status.textContent='در حال خواندن جدول قیمت هر مدل از صفحهٔ اصلی نمودا…';
+async function loadModelOptions(){
+ modelSlug=$('marketCarModel').value;
+ if(!modelSlug){state('ابتدا مدل خودرو را انتخاب کنید.');return;}
+ state('در حال دریافت همه سال‌های ساخت این مدل…');
  try{
-  const response=await fetch(page,{cache:'no-store',headers:{Accept:'text/html'}});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const source=await response.text();
-  const doc=new DOMParser().parseFromString(source,'text/html');
-  const parsed=parsePage(doc);
-  if(!parsed.items.length)throw new Error('جدول قیمت در HTML قابل استخراج نبود');
-  renderText(parsed.items,parsed.date);
-  status.textContent='قیمت '+fmt.format(parsed.items.length)+' سال ساخت مستقیماً از جدول HTML نمودا استخراج شد.'+(parsed.date?' آخرین تاریخ اعلام‌شده: '+parsed.date+'.':'')+' · اعداد به تومان تبدیل شده‌اند؛ جزئیات و تعداد داده‌ها در صفحهٔ هر مدل.';
+  const p=await get('/car/'+encodeURIComponent(brandSlug)+'/'+encodeURIComponent(modelSlug));
+  const list=options(p,['years','modelYears','model_years','variants','versions','trims','items','vehicles','children','results']);
+  if(!list.length)throw Error('فهرست سال‌های ساخت این مدل در پاسخ منبع پیدا نشد');
+  const base=SITE+'/embed/car/'+brandSlug+'/'+modelSlug+'/';
+  const page=SITE+'/car/'+brandSlug+'/'+modelSlug+'/';
+  $('marketCarResults').innerHTML=list.map(v=>{
+   const year=String(v.name||v.slug);
+   const image=base+encodeURIComponent(v.slug)+'.svg';
+   const href=page+encodeURIComponent(v.slug);
+   return '<article class="market-car-card market-car-live-card"><h4>'+esc('مدل ساخت '+year)+'</h4><a class="market-car-live-image-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc('جزئیات قیمت '+year+' در نمودا')+'"><img class="market-car-live-image" src="'+esc(image)+'" alt="'+esc('قیمت به‌روز '+year+'، همراه با تعداد داده‌ها و تاریخ به‌روزرسانی از نمودا')+'" loading="lazy" referrerpolicy="no-referrer"><span class="market-car-image-fallback" hidden>تصویر قیمت این سال از منبع بارگیری نشد.</span></a><a class="market-car-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">صفحه زنده قیمت و جزئیات این سال در نمودا ↗</a></article>';
+  }).join('');
+  $('marketCarResults').querySelectorAll('.market-car-live-image').forEach(img=>img.addEventListener('error',()=>{
+   img.hidden=true;
+   const fallback=img.parentElement.querySelector('.market-car-image-fallback');
+   if(fallback)fallback.hidden=false;
+  },{once:true}));
+  $('marketCarStatus').textContent='نمایش '+fmt.format(list.length)+' سال/گزینه ساخت برای این مدل · قیمت، تعداد داده و تاریخ از کارت‌های زنده نمودا بارگیری می‌شود.';
  }catch(e){
-  console.warn('Nemuda HTML table fetch unavailable; using live SVG cards',e);
-  renderLiveCards();
-  status.textContent='دریافت مستقیم جدول HTML از این مرورگر ممکن نشد؛ کارت‌های زندهٔ SVG نمودا نمایش داده شده‌اند. خود تصویرها مستقیماً از منبع بارگیری می‌شوند و قیمت، تعداد داده و تاریخ به‌روزرسانی را نشان می‌دهند.';
- }finally{delete box.dataset.loading;}
+  state('نمایش سال‌های ساخت این مدل ناموفق بود.');
+  $('marketCarStatus').textContent='خطا در دریافت گزینه‌ها؛ '+e.message;
+  console.warn(e);
+ }
 }
-function init(){const b=$('marketCarBrand'),m=$('marketCarModel'),r=$('marketCarRefresh');if(!b||b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('change',loadModels);m.addEventListener('change',loadModelOptions);r.addEventListener('click',()=>{loadSabaPrices();m.value?loadModelOptions():b.value?loadModels():loadBrands();});loadBrands();loadSabaPrices();}
+function init(){const b=$('marketCarBrand'),m=$('marketCarModel'),r=$('marketCarRefresh');if(!b||b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('change',loadModels);m.addEventListener('change',loadModelOptions);r.addEventListener('click',()=>{m.value?loadModelOptions():b.value?loadModels():loadBrands();});loadBrands();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
