@@ -3354,3 +3354,29 @@ html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
 .market-car-image-fallback{display:block;padding:24px 12px;color:var(--muted);font-size:12px;line-height:1.9;text-align:center}
 .market-car-image-fallback[hidden]{display:none}
 @media(max-width:380px){.market-car-live-card{padding:12px}.market-car-image-frame{min-height:210px}.market-car-live-image{min-height:210px}}
+
+/* بازار املاک؛ سلسله‌مراتب ایران، استان، شهر و محله */
+.market-re-panel{margin:20px 0 16px;padding:13px;border:1px solid rgba(94,214,160,.22);border-radius:18px;background:linear-gradient(145deg,rgba(18,48,53,.72),rgba(13,30,48,.88))}
+.market-re-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}
+.market-re-controls label,.market-re-facets label{display:block;color:var(--muted);font-size:10px;font-weight:700}
+.market-re-controls select,.market-re-facets select{display:block;width:100%;min-width:0;margin-top:5px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--text);font:inherit;font-size:11px}
+.market-re-controls select:disabled{opacity:.55}
+.market-re-facets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.market-re-breadcrumb{margin:12px 0;padding:9px 11px;border-radius:10px;background:rgba(94,214,160,.08);color:var(--gold-light);font-size:10px;line-height:1.8}
+.market-re-results{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.market-re-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(22,45,68,.95),rgba(13,30,48,.95))}
+.market-re-image-frame{width:100%;min-height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(5,15,27,.45);border-bottom:1px solid var(--line)}
+.market-re-image{display:block;width:100%;height:auto;min-height:180px;object-fit:contain}
+.market-re-image-fallback{padding:20px 12px;color:var(--muted);font-size:11px;line-height:1.9;text-align:center}
+.market-re-image-fallback[hidden]{display:none}
+.market-re-card-body{padding:15px 16px}
+.market-re-card h4{margin:0 0 10px;color:var(--text);font-size:14px}
+.market-re-main-price{color:var(--gold-light);font-size:19px;font-weight:900;line-height:1.9;overflow-wrap:anywhere}
+.market-re-main-price small{display:block;color:var(--muted);font-size:10px;font-weight:600}
+.market-re-metrics{display:grid;grid-template-columns:1fr;gap:5px;margin-top:8px;color:var(--muted);font-size:10px;line-height:1.9}
+.market-re-heat{margin-top:8px;padding:8px 10px;border-radius:9px;background:rgba(245,197,107,.07);color:var(--gold-light);font-size:10px}
+.market-re-meta{margin-top:10px;color:var(--muted-2);font-size:9px;line-height:1.9}
+.market-re-source{display:inline-block;margin-top:7px;color:var(--gold-light);font-size:9px;font-weight:800;text-decoration:none}
+.market-re-select{display:block;width:100%;margin-top:10px;padding:10px;border:1px solid rgba(94,214,160,.25);border-radius:10px;background:rgba(94,214,160,.08);color:var(--gold-light);font:inherit;font-size:10px;font-weight:800;text-align:right}
+.market-re-subheading{padding:8px 2px 0;color:var(--gold-light);font-size:12px;font-weight:800}
+@media(max-width:380px){.market-re-controls,.market-re-facets{grid-template-columns:1fr}.market-re-image-frame,.market-re-image{min-height:150px}.market-re-card-body{padding:13px}}
