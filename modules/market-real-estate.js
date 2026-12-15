@@ -286,7 +286,7 @@ function init(){
   state.district=state.districts.find(x=>idOf(x)===id)||null;loadLevel();
  });
  $('marketREDeal').addEventListener('change',()=>{resetUnsupported();loadLevel();});
- $('marketREKind').addEventListener('change',()=>{state.filters={};buildFacets();loadLevel();});
+ $('marketREKind').addEventListener('change',()=>{resetUnsupported();loadLevel();});
  $('marketREFacets').addEventListener('change',e=>{
   const s=e.target.closest('[data-re-facet]');if(!s)return;
   if(s.value)state.filters[s.dataset.reFacet]=s.value;else delete state.filters[s.dataset.reFacet];
