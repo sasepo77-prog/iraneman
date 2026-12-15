@@ -186,6 +186,17 @@
   <div id="marketCoinGrid" class="market-grid"><div class="market-loading">در حال دریافت قیمت سکه‌ها…</div></div>
   <div class="market-section-title"><span>₿</span><div><h3>رمزارزها</h3><small>قیمت بازار داخلی</small></div></div>
   <div id="marketCryptoGrid" class="market-grid"><div class="market-loading">در حال دریافت قیمت رمزارزها…</div></div>
+  <section class="market-car-panel" aria-labelledby="marketCarsTitle">
+    <div class="market-car-heading">
+      <div class="market-section-title"><span>🚗</span><div><h3 id="marketCarsTitle">بازار خودرو؛ قیمت کارخانه و بازار</h3><small>فهرست زنده خودروهای داخلی، مونتاژی و وارداتی</small></div></div>
+      <button id="marketCarRefresh" type="button" class="market-car-refresh">↻ تازه‌سازی</button>
+    </div>
+    <p class="market-car-note">قیمت‌ها مستقیماً از صفحهٔ بازار خودرو در رونما نمایش داده می‌شوند؛ منبع قیمت‌ها در آن صفحه car.ir درج شده است. مقدارهای منتشرنشده عمداً خالی می‌مانند.</p>
+    <div class="market-car-frame-wrap">
+      <iframe id="marketCarFrame" class="market-car-frame" src="https://bazar.runama.com/car/" title="قیمت روز خودرو؛ قیمت کارخانه و بازار" loading="lazy" referrerpolicy="no-referrer" allow="clipboard-read; clipboard-write"></iframe>
+    </div>
+    <div class="market-car-fallback"><span id="marketCarStatus" role="status">در حال بارگذاری فهرست بازار خودرو…</span><a href="https://bazar.runama.com/car/" target="_blank" rel="noopener noreferrer">باز کردن مستقیم فهرست کامل خودروها ↗</a></div>
+  </section>
   <p class="market-disclaimer">اطلاعات صرفاً جهت اطلاع‌رسانی است و توصیه خرید یا فروش محسوب نمی‌شود. درصد تغییر از داده تغییر روزانه منبع محاسبه می‌شود و لزوماً بازده دقیقِ شناورِ ۲۴ ساعت اخیر نیست. زمان و تازگی هر داده جداگانه بررسی می‌شود.</p>
   <div class="market-source">منبع داده: Iran Market Data · به‌روزرسانی منبع معمولاً هر ۳۰ دقیقه</div>
 </section>
@@ -221,7 +232,7 @@
 <script src="modules/quiz.js"></script>
 <script src="app.js"></script>
 <script src="modules/map.js"></script>
-<script src="modules/market-pulse.js?v=1"></script>
+<script src="modules/market-pulse.js?v=2"></script>
 <script>
 (function () {
   'use strict';
