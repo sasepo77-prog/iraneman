@@ -121,7 +121,7 @@ function buildFacets(){
  const allowed=facetConfig[deal]?.[kind]||[];
  const metaKind=state.meta?.propertyKinds?.find(x=>x.kind===kind);
  const metaAllowed=(metaKind?.facets||[]).map(x=>x.facet);
- const fields=allowed.filter(f=>f!=='pool'&&(!metaAllowed.length||metaAllowed.includes(f)||deal!=='sell'));
+ const fields=allowed.filter(f=>(!metaAllowed.length||metaAllowed.includes(f)||deal!=='sell'));
  const values={...state.filters};
  $('marketREFacets').innerHTML=fields.map(field=>{
   const vals=field==='area'?(kind==='apartment'?['lt60','60-80','80-100','100-150','gte150']:kind==='house'?['lt100','100-150','150-250','gte250']:kind==='land'?['lt250','250-500','500-1000','1000-10000','gte10000']:kind==='shop'?['lt20','20-40','40-80','gte80']:['lt60','60-100','100-200','gte200']):field==='land'?['lt150','150-300','300-500','gte500']:Object.keys(labels[field]||{});
