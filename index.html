@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101b2d">
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 <title>ایران‌من | سرزمین دانایی</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=economy-hub-v2">
 </head>
 <body class="splash-active">
 <section id="welcomeScreen" class="welcome-screen" aria-label="خوشامدگویی به ایران‌من">
@@ -173,14 +173,35 @@
 <section id="marketView" data-v="market" class="hidden">
   <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">رصد بازارهای ایران</span><h2>نبض اقتصاد ایران</h2></div></div>
   <div id="marketHub" class="market-hub">
-    <div class="market-hub-intro"><span class="market-hub-emblem">◈</span><div><strong>به تالار بازارهای ایران خوش آمدید</strong><p>بازار موردنظرتان را انتخاب کنید و اطلاعات تخصصی آن را ببینید.</p></div></div>
-    <div class="market-hub-grid">
-      <button class="market-hub-card market-hub-gold" type="button" data-market-section="gold"><span class="market-hub-icon">🥇</span><span class="market-hub-copy"><strong>طلا و فلزات گران‌بها</strong><small>طلا، نقره، سکه و تحلیل حباب</small></span><b>←</b></button>
-      <button class="market-hub-card market-hub-crypto" type="button" data-market-section="crypto"><span class="market-hub-icon">₿</span><span class="market-hub-copy"><strong>بازار رمزارزها</strong><small>قیمت رمزارزهای منتخب بازار</small></span><b>←</b></button>
-      <button class="market-hub-card market-hub-car" type="button" data-market-section="cars"><span class="market-hub-icon">🚗</span><span class="market-hub-copy"><strong>بازار خودرو</strong><small>برند، مدل و قیمت سال‌های ساخت</small></span><b>←</b></button>
-      <button class="market-hub-card market-hub-home" type="button" data-market-section="realestate"><span class="market-hub-icon">🏠</span><span class="market-hub-copy"><strong>بازار املاک</strong><small>خرید، رهن و اجاره در سراسر ایران</small></span><b>←</b></button>
+    <div class="market-hub-hero">
+      <div class="market-hub-hero-copy">
+        <span class="market-hub-kicker"><i></i> دیده‌بان هوشمند بازارهای ایران</span>
+        <h2>نبض اقتصاد ایران</h2>
+        <p>چهار پنجره برای رصد دارایی‌ها، قیمت‌ها و فرصت‌های بازار؛ از طلا تا خانه و خودرو.</p>
+        <div class="market-hub-live"><span></span> داده‌های تخصصی · به‌روزرسانی مستقل هر بازار</div>
+      </div>
+      <div class="market-hub-orbit" aria-hidden="true"><span class="orbit-ring orbit-ring-one"></span><span class="orbit-ring orbit-ring-two"></span><b>IR</b><i>✦</i></div>
     </div>
-    <p class="market-hub-footnote">داده‌ها از منابع تخصصی بازار دریافت می‌شوند و زمان به‌روزرسانی هر بازار جداگانه درج می‌شود.</p>
+    <div class="market-hub-section-head"><div><span>مرکز رصد اقتصادی</span><strong>کدام بازار را بررسی می‌کنید؟</strong></div><small>۰۱ — ۰۴</small></div>
+    <div class="market-hub-grid">
+      <button class="market-hub-card market-hub-gold" type="button" data-market-section="gold" aria-label="ورود به بازار طلا و فلزات گران‌بها">
+        <span class="market-hub-card-top"><span class="market-hub-icon">◈</span><small>01 / METALS</small></span>
+        <span class="market-hub-copy"><strong>طلا و فلزات گران‌بها</strong><small>طلا، نقره، سکه و تحلیل حباب</small></span><span class="market-hub-action">مشاهده بازار <b>←</b></span>
+      </button>
+      <button class="market-hub-card market-hub-crypto" type="button" data-market-section="crypto" aria-label="ورود به بازار رمزارزها">
+        <span class="market-hub-card-top"><span class="market-hub-icon">₿</span><small>02 / DIGITAL</small></span>
+        <span class="market-hub-copy"><strong>بازار رمزارزها</strong><small>بیت‌کوین، اتریوم و دارایی‌های منتخب</small></span><span class="market-hub-action">مشاهده بازار <b>←</b></span>
+      </button>
+      <button class="market-hub-card market-hub-car" type="button" data-market-section="cars" aria-label="ورود به بازار خودرو">
+        <span class="market-hub-card-top"><span class="market-hub-icon">⌁</span><small>03 / AUTOMOTIVE</small></span>
+        <span class="market-hub-copy"><strong>بازار خودرو</strong><small>برند، مدل و قیمت سال‌های ساخت</small></span><span class="market-hub-action">مشاهده بازار <b>←</b></span>
+      </button>
+      <button class="market-hub-card market-hub-home" type="button" data-market-section="realestate" aria-label="ورود به بازار املاک">
+        <span class="market-hub-card-top"><span class="market-hub-icon">⌂</span><small>04 / REAL ESTATE</small></span>
+        <span class="market-hub-copy"><strong>بازار املاک</strong><small>خرید، رهن و اجاره در سراسر ایران</small></span><span class="market-hub-action">مشاهده بازار <b>←</b></span>
+      </button>
+    </div>
+    <div class="market-hub-footer"><span>✦</span><p>تصمیم آگاهانه با داده معتبر آغاز می‌شود. ارقام هر بازار همراه با زمان دریافت و منبع داده نمایش داده خواهند شد.</p></div>
   </div>
   <div id="marketGoldPage" class="market-subpage hidden"><div class="market-subpage-heading"><button class="back-btn" type="button" data-market-section="home">→</button><div><span class="eyebrow">بازار فلزات گران‌بها</span><h2>طلا، نقره و سکه</h2></div></div>  <div class="market-intro">
     <div class="market-intro-icon">📈</div>
@@ -266,7 +287,7 @@
 <div id="toast" class="toast"></div>
 <script src="modules/store.js"></script>
 <script src="modules/quiz.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=economy-hub-v2"></script>
 <script src="modules/map.js"></script>
 <script src="modules/market-pulse.js?v=3"></script>
 <script src="modules/market-cars.js?v=10"></script>

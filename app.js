@@ -350,18 +350,34 @@ async function ensureWiki(){
  return wikiPromise;
 }
 async function init(){
+ // ابتدا رویدادها را متصل کن؛ دریافت فایل‌های داده ممکن است در WebView ایتا زمان‌بر باشد.
+ // رابط کاربری و دکمه‌های بازار نباید تا پایان دریافت استان‌ها و نشان‌ها غیرفعال بمانند.
+ bind();
  try{[provinces,badges]=await Promise.all(['provinces.json','achievements.json'].map(getJ))}
  catch(e){document.querySelector('.app-shell').insertAdjacentHTML('afterbegin','<p class="muted err">بارگذاری داده‌های اصلی ناموفق بود. اتصال را بررسی و صفحه را تازه کن.</p>');provinces=provinces||[];badges=badges||[];}
- bind();render();
+ render();
  if(window.__saveFail)toast('ذخیره‌سازی مرورگر در دسترس نیست؛ پیشرفت ماندگار نخواهد بود.');
 }
 let marketSection='home';
 function showMarketSection(section){
- marketSection=section||'home';
  const pages={home:'marketHub',gold:'marketGoldPage',crypto:'marketCryptoPage',cars:'marketCarsPage',realestate:'marketRealEstatePage'};
- Object.keys(pages).forEach(key=>{const el=$(pages[key]);if(el)el.classList.toggle('hidden',key!==marketSection)});
- if(marketSection==='gold'||marketSection==='crypto'){if(window.MarketPulse)window.MarketPulse.load();}
- window.scrollTo(0,0);
+ const target=Object.prototype.hasOwnProperty.call(pages,section)?section:'home';
+ marketSection=target;
+ Object.keys(pages).forEach(key=>{
+  const el=$(pages[key]);
+  if(!el)return;
+  const active=key===target;
+  el.classList.toggle('hidden',!active);
+  el.setAttribute('aria-hidden',active?'false':'true');
+ });
+ const marketView=$('marketView');
+ if(marketView)marketView.scrollIntoView({block:'start',behavior:'smooth'});
+ if(target==='gold'||target==='crypto'){
+  if(window.MarketPulse)window.MarketPulse.load();
+ }
+ if(target==='cars'&&window.MarketCars&&typeof window.MarketCars.load==='function')window.MarketCars.load();
+ if(target==='realestate'&&window.MarketRealEstate&&typeof window.MarketRealEstate.load==='function')window.MarketRealEstate.load();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 function show(v){if(v==='map'&&window.MapUI)MapUI.stop();view=v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('hidden',x.dataset.v!==v));
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===NAV[v]));
@@ -782,7 +798,15 @@ function bind(){
   const t=e.target.closest('[data-ref],[data-go]');if(!t)return;if(t.dataset.ref)openRef(t.dataset.ref);else show(t.dataset.go)
  });
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
- document.querySelectorAll('[data-market-section]').forEach(b=>b.addEventListener('click',()=>showMarketSection(b.dataset.marketSection)));
+ // رویداد ناوبری بازار در فاز capture ثبت می‌شود تا پیش از هر handler دیگری اجرا شود؛
+ // این کار در WebView ایتا و هنگام بارگذاری کند داده‌های اولیه نیز کلیک را از دست نمی‌دهد.
+ document.addEventListener('click',e=>{
+  const marketButton=e.target.closest&&e.target.closest('[data-market-section]');
+  if(!marketButton)return;
+  e.preventDefault();
+  e.stopPropagation();
+  showMarketSection(marketButton.getAttribute('data-market-section'));
+ },true);
  const cryptoRefresh=$('marketCryptoRefresh');if(cryptoRefresh)cryptoRefresh.addEventListener('click',()=>{if(window.MarketPulse)window.MarketPulse.refresh();});
  $('wikiSearch').oninput=()=>{wikiShown=40;renderWiki()};
   $('wikiList').onclick=e=>{if(e.target.closest('#wikiLoadMore')){wikiShown+=40;renderWiki()}};
