@@ -169,9 +169,20 @@
 </section>
 
 
+
 <section id="marketView" data-v="market" class="hidden">
-  <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">رصد بازارهای مالی</span><h2>نبض اقتصاد ایران</h2></div></div>
-  <div class="market-intro">
+  <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">رصد بازارهای ایران</span><h2>نبض اقتصاد ایران</h2></div></div>
+  <div id="marketHub" class="market-hub">
+    <div class="market-hub-intro"><span class="market-hub-emblem">◈</span><div><strong>به تالار بازارهای ایران خوش آمدید</strong><p>بازار موردنظرتان را انتخاب کنید و اطلاعات تخصصی آن را ببینید.</p></div></div>
+    <div class="market-hub-grid">
+      <button class="market-hub-card market-hub-gold" type="button" data-market-section="gold"><span class="market-hub-icon">🥇</span><span class="market-hub-copy"><strong>طلا و فلزات گران‌بها</strong><small>طلا، نقره، سکه و تحلیل حباب</small></span><b>←</b></button>
+      <button class="market-hub-card market-hub-crypto" type="button" data-market-section="crypto"><span class="market-hub-icon">₿</span><span class="market-hub-copy"><strong>بازار رمزارزها</strong><small>قیمت رمزارزهای منتخب بازار</small></span><b>←</b></button>
+      <button class="market-hub-card market-hub-car" type="button" data-market-section="cars"><span class="market-hub-icon">🚗</span><span class="market-hub-copy"><strong>بازار خودرو</strong><small>برند، مدل و قیمت سال‌های ساخت</small></span><b>←</b></button>
+      <button class="market-hub-card market-hub-home" type="button" data-market-section="realestate"><span class="market-hub-icon">🏠</span><span class="market-hub-copy"><strong>بازار املاک</strong><small>خرید، رهن و اجاره در سراسر ایران</small></span><b>←</b></button>
+    </div>
+    <p class="market-hub-footnote">داده‌ها از منابع تخصصی بازار دریافت می‌شوند و زمان به‌روزرسانی هر بازار جداگانه درج می‌شود.</p>
+  </div>
+  <div id="marketGoldPage" class="market-subpage hidden"><div class="market-subpage-heading"><button class="back-btn" type="button" data-market-section="home">→</button><div><span class="eyebrow">بازار فلزات گران‌بها</span><h2>طلا، نقره و سکه</h2></div></div>  <div class="market-intro">
     <div class="market-intro-icon">📈</div>
     <div><strong>نمای زنده بازار</strong><p>قیمت طلا، نقره، سکه و رمزارزها همراه با تغییرات روزانه و محاسبه خودکار حباب.</p></div>
   </div>
@@ -184,9 +195,13 @@
   </div>
   <div class="market-section-title"><span>🪙</span><div><h3>قیمت و حباب انواع سکه</h3><small>محاسبه خودکار برای تمام سکه‌های پشتیبانی‌شده</small></div></div>
   <div id="marketCoinGrid" class="market-grid"><div class="market-loading">در حال دریافت قیمت سکه‌ها…</div></div>
+  <p class="market-disclaimer">اطلاعات صرفاً جهت اطلاع‌رسانی است و توصیه خرید یا فروش محسوب نمی‌شود. درصد تغییر از داده تغییر روزانه منبع محاسبه می‌شود و لزوماً بازده دقیقِ شناورِ ۲۴ ساعت اخیر نیست. زمان و تازگی هر داده جداگانه بررسی می‌شود.</p>
+  <div class="market-source">منابع داده: Iran Market Data و نمودا · زمان به‌روزرسانی بسته به بازار متفاوت است</div></div>
+  <div id="marketCryptoPage" class="market-subpage hidden"><div class="market-subpage-heading"><button class="back-btn" type="button" data-market-section="home">→</button><div><span class="eyebrow">دارایی‌های دیجیتال</span><h2>بازار رمزارزها</h2></div></div><div class="market-intro"><div class="market-intro-icon">₿</div><div><strong>نمای بازار رمزارز</strong><p>قیمت رمزارزهای پشتیبانی‌شده در بازار داخلی، همراه با تغییرات روزانه.</p></div></div>  <div class="market-toolbar"><span id="marketCryptoStatus" role="status">در انتظار دریافت داده‌های بازار…</span><button id="marketCryptoRefresh" type="button">↻ به‌روزرسانی</button></div>
   <div class="market-section-title"><span>₿</span><div><h3>رمزارزها</h3><small>قیمت بازار داخلی</small></div></div>
   <div id="marketCryptoGrid" class="market-grid"><div class="market-loading">در حال دریافت قیمت رمزارزها…</div></div>
-  <section class="market-car-panel" aria-labelledby="marketCarsTitle">
+<p class="market-disclaimer">قیمت‌ها بر پایه داده‌های منبع بازار هستند و توصیه‌ای برای خرید یا فروش محسوب نمی‌شوند.</p>  <div class="market-source">منابع داده: Iran Market Data و نمودا · زمان به‌روزرسانی بسته به بازار متفاوت است</div></div>
+  <div id="marketCarsPage" class="market-subpage hidden"><div class="market-subpage-heading"><button class="back-btn" type="button" data-market-section="home">→</button><div><span class="eyebrow">رصد قیمت خودرو</span><h2>بازار خودرو</h2></div></div>  <section class="market-car-panel" aria-labelledby="marketCarsTitle">
     <div class="market-car-heading">
       <div class="market-section-title"><span>🚗</span><div><h3 id="marketCarsTitle">قیمت بازار خودرو</h3><small>خودروهای داخلی، مونتاژی و وارداتی · قیمت بازار کارکرده</small></div></div>
       <button id="marketCarRefresh" type="button" class="market-car-refresh">↻ تازه‌سازی</button>
@@ -200,7 +215,8 @@
     <div id="marketCarResults" class="market-car-results" aria-live="polite"><div class="market-loading">در حال دریافت فهرست خودروها…</div></div>
     <div class="market-car-fallback"><span id="marketCarStatus" role="status">منبع داده: نمودا</span><a href="https://nemuda.com/data" target="_blank" rel="noopener noreferrer">روش محاسبه و مستندات داده‌ها ↗</a></div>
   </section>
-  <section class="market-re-panel" aria-labelledby="marketRETitle">
+</div>
+  <div id="marketRealEstatePage" class="market-subpage hidden"><div class="market-subpage-heading"><button class="back-btn" type="button" data-market-section="home">→</button><div><span class="eyebrow">رصد بازار مسکن</span><h2>بازار املاک ایران</h2></div></div>  <section class="market-re-panel" aria-labelledby="marketRETitle">
     <div class="market-car-heading">
       <div class="market-section-title"><span>🏠</span><div><h3 id="marketRETitle">بازار املاک ایران</h3><small>قیمت خرید، رهن و اجاره از استان تا شهر و محله</small></div></div>
       <button id="marketRERefresh" type="button" class="market-car-refresh">↻ تازه‌سازی</button>
@@ -218,8 +234,7 @@
     <div id="marketREResults" class="market-re-results" aria-live="polite"><div class="market-empty">برای مشاهده قیمت‌ها، ابتدا نوع معامله، نوع ملک و استان را انتخاب کنید.</div></div>
     <div class="market-car-fallback"><span id="marketREStatus" role="status">منبع داده: نمودا</span><a href="https://nemuda.com/data" target="_blank" rel="noopener noreferrer">روش محاسبه و مجوز داده‌ها ↗</a></div>
   </section>
-  <p class="market-disclaimer">اطلاعات صرفاً جهت اطلاع‌رسانی است و توصیه خرید یا فروش محسوب نمی‌شود. درصد تغییر از داده تغییر روزانه منبع محاسبه می‌شود و لزوماً بازده دقیقِ شناورِ ۲۴ ساعت اخیر نیست. زمان و تازگی هر داده جداگانه بررسی می‌شود.</p>
-  <div class="market-source">منابع داده: Iran Market Data و نمودا · زمان به‌روزرسانی بسته به بازار متفاوت است</div>
+</div>
 </section>
 
 <section id="profileView" data-v="profile" class="hidden">
@@ -253,7 +268,7 @@
 <script src="modules/quiz.js"></script>
 <script src="app.js"></script>
 <script src="modules/map.js"></script>
-<script src="modules/market-pulse.js?v=2"></script>
+<script src="modules/market-pulse.js?v=3"></script>
 <script src="modules/market-cars.js?v=10"></script>
 <script src="modules/market-real-estate.js?v=5"></script>
 <script>

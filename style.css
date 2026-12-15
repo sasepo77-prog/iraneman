@@ -3380,3 +3380,32 @@ html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
 .market-re-select{display:block;width:100%;margin-top:10px;padding:10px;border:1px solid rgba(94,214,160,.25);border-radius:10px;background:rgba(94,214,160,.08);color:var(--gold-light);font:inherit;font-size:10px;font-weight:800;text-align:right}
 .market-re-subheading{padding:8px 2px 0;color:var(--gold-light);font-size:12px;font-weight:800}
 @media(max-width:380px){.market-re-controls,.market-re-facets{grid-template-columns:1fr}.market-re-image-frame,.market-re-image{min-height:150px}.market-re-card-body{padding:13px}}
+
+/* درگاه چهارگانه اقتصاد و صفحات مستقل بازارها */
+.market-hub-intro{display:flex;align-items:center;gap:14px;margin:12px 0 17px;padding:17px;border:1px solid rgba(226,184,99,.28);border-radius:20px;background:linear-gradient(125deg,rgba(37,69,82,.94),rgba(15,35,57,.98));box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.market-hub-emblem{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:16px;background:rgba(235,190,103,.14);color:#f2ca7b;font-size:30px}
+.market-hub-intro strong{color:var(--gold-light);font-size:14px}
+.market-hub-intro p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.9}
+.market-hub-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+.market-hub-card{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) 24px;align-items:center;gap:13px;width:100%;min-height:91px;padding:14px;text-align:right;border:1px solid rgba(226,184,99,.24);border-radius:19px;background:linear-gradient(115deg,rgba(25,49,72,.98),rgba(13,29,48,.98));color:var(--text);box-shadow:0 8px 20px rgba(0,0,0,.13);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.market-hub-card:active{transform:scale(.985)}
+.market-hub-card:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.market-hub-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:17px;background:rgba(232,190,105,.13);font-size:29px}
+.market-hub-copy{display:grid;gap:5px;min-width:0}
+.market-hub-copy strong{font-size:14px;font-weight:900;line-height:1.7}
+.market-hub-copy small{color:var(--muted);font-size:10px;line-height:1.8}
+.market-hub-card>b{color:var(--gold-light);font-size:22px}
+.market-hub-crypto{border-color:rgba(90,183,220,.3)}.market-hub-crypto .market-hub-icon{background:rgba(66,160,205,.14)}
+.market-hub-car{border-color:rgba(224,166,91,.3)}.market-hub-car .market-hub-icon{background:rgba(214,143,72,.14)}
+.market-hub-home{border-color:rgba(92,197,158,.3)}.market-hub-home .market-hub-icon{background:rgba(72,174,139,.14)}
+.market-hub-footnote{margin:15px 3px;padding:11px 12px;border-right:3px solid var(--gold-dark);border-radius:9px;background:rgba(245,197,107,.055);color:var(--muted);font-size:9px;line-height:1.9}
+.market-subpage{animation:marketPageIn .22s ease both}
+.market-subpage-heading{display:flex;align-items:center;gap:12px;margin:3px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.market-subpage-heading>div{min-width:0}
+.market-subpage-heading .eyebrow{display:block}
+.market-subpage-heading h2{margin:2px 0 0;font-size:19px;color:var(--text)}
+.market-subpage-heading .back-btn{flex:none}
+.market-subpage .market-intro{margin-top:8px}
+@keyframes marketPageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:560px){.market-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-hub-card{min-height:112px}}
+@media(prefers-reduced-motion:reduce){.market-subpage,.market-hub-card{animation:none;transition:none}}

@@ -355,10 +355,19 @@ async function init(){
  bind();render();
  if(window.__saveFail)toast('ذخیره‌سازی مرورگر در دسترس نیست؛ پیشرفت ماندگار نخواهد بود.');
 }
+let marketSection='home';
+function showMarketSection(section){
+ marketSection=section||'home';
+ const pages={home:'marketHub',gold:'marketGoldPage',crypto:'marketCryptoPage',cars:'marketCarsPage',realestate:'marketRealEstatePage'};
+ Object.keys(pages).forEach(key=>{const el=$(pages[key]);if(el)el.classList.toggle('hidden',key!==marketSection)});
+ if(marketSection==='gold'||marketSection==='crypto'){if(window.MarketPulse)window.MarketPulse.load();}
+ window.scrollTo(0,0);
+}
 function show(v){if(v==='map'&&window.MapUI)MapUI.stop();view=v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('hidden',x.dataset.v!==v));
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===NAV[v]));
+ if(v==='market')showMarketSection('home');
  if(v==='wiki'){ $('wikiList').innerHTML='<p class="muted">در حال بارگذاری دانشنامه…</p>';ensureWiki().then(()=>{if(view==='wiki'){buildWikiCats();renderWiki()}}).catch(()=>{$('wikiList').innerHTML='<p class="muted err">بارگذاری دانشنامه ناموفق بود؛ دوباره وارد این بخش شو.</p>'})}
- if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='market'&&window.MarketPulse)window.MarketPulse.load();if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
+ if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
 function render(){const s=S(),l=Math.floor(s.points/100)+1,p=s.points%100;
  $('points').textContent=fa(s.points);$('level').textContent=fa(l);$('streak').textContent=fa(Store.liveStreak());
  $('progressText').textContent=fa(p)+' / ۱۰۰';$('progressBar').style.width=p+'%';
@@ -773,6 +782,7 @@ function bind(){
   const t=e.target.closest('[data-ref],[data-go]');if(!t)return;if(t.dataset.ref)openRef(t.dataset.ref);else show(t.dataset.go)
  });
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));
+ document.querySelectorAll('[data-market-section]').forEach(b=>b.addEventListener('click',()=>showMarketSection(b.dataset.marketSection)));
  $('wikiSearch').oninput=()=>{wikiShown=40;renderWiki()};
   $('wikiList').onclick=e=>{if(e.target.closest('#wikiLoadMore')){wikiShown+=40;renderWiki()}};
  $('wikiCats').onclick=e=>{const b=e.target.closest('button');if(!b)return;wikiCat=b.dataset.wcat;wikiShown=40;buildWikiCats();renderWiki()};
@@ -792,6 +802,6 @@ function bind(){
  albumStage.addEventListener('touchend',e=>{if(provinceAlbumTouchX===null)return;const dx=e.changedTouches[0].clientX-provinceAlbumTouchX;provinceAlbumTouchX=null;if(Math.abs(dx)>48)moveProvinceAlbum(dx<0?1:-1)},{passive:true});
  document.addEventListener('keydown',handleProvinceAlbumKeydown);
 }
-window.App={render,checkBadges,toast,openProvince,show,closeProvinceAlbum};
+window.App={render,checkBadges,toast,openProvince,show,showMarketSection,closeProvinceAlbum};
 init();
 })();
