@@ -1,7 +1,7 @@
 /* مکان‌های اطراف ایران‌من؛ جست‌وجوی کاربرمحور در OpenStreetMap */
 (function(){
 'use strict';
-const API='https://api.nemuda.com/api/market',PHOTON='https://photon.komoot.io/api/';
+const API='https://api.nemuda.com/api/market',PHOTON='https://photon.komoot.io/api';
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
 const state={provinces:[],cities:[],districts:[],province:null,city:null,district:null,category:'',busy:false,loaded:false};
