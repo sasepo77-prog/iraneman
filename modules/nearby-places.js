@@ -24,7 +24,7 @@ function arr(x,keys){const d=unwrap(x);for(const k of keys)if(Array.isArray(d?.[
 function obj(x,keys){const d=unwrap(x);for(const k of keys)if(d?.[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))return d[k];return d&&typeof d==='object'?d:{};}
 async function api(path,params={}){const q=new URLSearchParams();Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=='')q.set(k,String(v));});const r=await fetch(API+path+(q.toString()?'?'+q:''),{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
 async function place(p){return obj(await api('/real-estate/places/'+idOf(p)),['place','location','result']);}
-async function children(p){return arr(await api('/real-estate/places/'+idOf(p)+'/children',{dealType:'sell',propertyKind:'apartment'}),['children','places','items','results','districts','cities']);}
+async function children(p){return arr(await api('/real-estate/places/'+idOf(p)+'/children'),['children','places','items','results','districts','cities']);}
 function fill(el,items,placeholder,selected){el.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(x=>'<option value="'+idOf(x)+'" '+(idOf(x)===Number(selected)?'selected':'')+'>'+esc(nameOf(x))+'</option>').join('');el.disabled=!items.length;}
 function status(s){$('nearbyStatus').textContent=s;}
 function results(s){$('nearbyResults').innerHTML=s;}
@@ -39,7 +39,7 @@ async function geocode(){
  const r=await fetch(PHOTON+'?'+new URLSearchParams({q,lang:'fa',limit:'8',countrycode:'ir'}),{headers:{Accept:'application/geo+json, application/json'}});
  if(!r.ok)throw Error('سرویس تعیین موقعیت محله پاسخ نداد ('+r.status+')');
  const data=await r.json(),city=norm(nameOf(state.city)),district=norm(nameOf(state.district)),province=norm(nameOf(state.province));
- const fs=(data.features||[]).filter(f=>String(f?.properties?.countrycode||'').toLowerCase()==='ir'&&Array.isArray(f?.geometry?.coordinates));
+ const fs=(data.features||[]).filter(f=>{const p=f?.properties||{},n=norm(p.name),d=norm(p.district);const matches=[n,d].some(v=>v&&(v===district||v.includes(district)||district.includes(v)));return String(p.countrycode||'').toLowerCase()==='ir'&&Array.isArray(f?.geometry?.coordinates)&&matches;});
  fs.sort((a,b)=>score(b)-score(a));
  function score(f){const p=f.properties||{},n=norm(p.name),d=norm(p.district),c=norm(p.city),s=norm(p.state);let v=0;if(n===district||d===district)v+=100;else if(n.includes(district)||district.includes(n))v+=45;if(c===city||c.includes(city)||city.includes(c))v+=30;if(s===province||s.includes(province)||province.includes(s))v+=20;if(['district','locality'].includes(String(p.type||p.layer||'')))v+=8;if(p.osm_type==='R')v+=3;return v;}
  const f=fs[0];if(!f)throw Error('موقعیت جغرافیایی این محله در نقشه آزاد پیدا نشد.');
