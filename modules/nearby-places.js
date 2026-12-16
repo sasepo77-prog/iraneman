@@ -3,7 +3,7 @@
 'use strict';
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
-const RADIUS=15000,CACHE_KEY='iraneman_nearby_poi_gps_v2',CACHE_TTL=3600000;
+const RADIUS=15000,CACHE_KEY='iraneman_nearby_poi_gps_v3',CACHE_TTL=3600000;
 const state={position:null,accuracy:0,category:'',busy:false,bound:false};
 const categories={
  restaurant:{title:'رستوران و کافه',icon:'🍽️',tag:'["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]'},
@@ -11,7 +11,7 @@ const categories={
  museum:{title:'موزه',icon:'🏛️',tag:'["tourism"="museum"]'},
  park:{title:'پارک و فضای سبز',icon:'🌳',tag:'["leisure"~"^(park|garden|nature_reserve)$"]'},
  hospital:{title:'بیمارستان و درمانگاه',icon:'🏥',tag:'["amenity"~"^(hospital|clinic)$"]'},
- pharmacy:{title:'داروخانه',icon:'💊',tag:'["amenity"="pharmacy"]'},
+ pharmacy:{title:'داروخانه',icon:'💊',tag:'[~"^(amenity|shop|healthcare)$"~"^(pharmacy|chemist)$"]'},
  bank:{title:'بانک و خودپرداز',icon:'🏦',tag:'["amenity"~"^(bank|atm)$"]'},
  parking:{title:'پارکینگ عمومی',icon:'🅿️',tag:'["amenity"="parking"]["access"!="private"]'}
 };
@@ -40,7 +40,7 @@ function requestLocation(){
 function distance(a,b){const rad=x=>x*Math.PI/180,R=6371000,dl=rad(b.lat-a.lat),dn=rad(b.lon-a.lon),x=Math.sin(dl/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function distText(m){return m<1000?fmt.format(Math.round(m))+' متر':fmt.format(m/1000)+' کیلومتر';}
 function posOf(e){const lat=Number(e.lat??e.center?.lat),lon=Number(e.lon??e.center?.lon);return Number.isFinite(lat)&&Number.isFinite(lon)?{lat,lon}:null;}
-function poi(e){const t=e.tags||{},p=posOf(e);if(!p)return null;const name=t['name:fa']||t.name||t['name:en']||t.brand||t.operator;if(!name)return null;if(state.category==='parking'&&String(t.access||'').toLowerCase()==='private')return null;const street=t['addr:street']||t['addr:place']||'',no=t['addr:housenumber']||'',sub=t['addr:suburb']||t['addr:neighbourhood']||'';return{id:e.type+':'+e.id,name,address:[street,no,sub].filter(Boolean).join('، ')||'نشانی دقیق در نقشه ثبت نشده است',lat:p.lat,lon:p.lon,distance:distance(state.position,p),phone:t['contact:phone']||t.phone||'',hours:t.opening_hours||''};}
+function poi(e){const t=e.tags||{},p=posOf(e);if(!p)return null;const name=t['name:fa']||t.name||t['name:en']||t.official_name||t.short_name||t.alt_name||t.loc_name||Object.keys(t).filter(k=>k.startsWith('name:')).sort().map(k=>t[k]).find(Boolean)||t.brand||t.operator||categories[state.category]?.title;if(!name)return null;if(state.category==='parking'&&String(t.access||'').toLowerCase()==='private')return null;const street=t['addr:street']||t['addr:place']||'',no=t['addr:housenumber']||'',sub=t['addr:suburb']||t['addr:neighbourhood']||'';return{id:e.type+':'+e.id,name,address:[street,no,sub].filter(Boolean).join('، ')||'نشانی دقیق در نقشه ثبت نشده است',lat:p.lat,lon:p.lon,distance:distance(state.position,p),phone:t['contact:phone']||t.phone||'',hours:t.opening_hours||''};}
 function maps(p,route){const point=p.lat+','+p.lon;return route?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(point):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(point);}
 function card(p,n){return '<article class="nearby-result-card"><div class="nearby-result-number">'+n+'</div><div class="nearby-result-main"><h4>'+esc(p.name)+'</h4><p>'+esc(p.address)+'</p><div class="nearby-distance">فاصله مستقیم از شما: '+distText(p.distance)+'</div>'+(p.phone?'<div class="nearby-meta">☎ '+esc(p.phone)+'</div>':'')+(p.hours?'<div class="nearby-meta">◷ '+esc(p.hours)+'</div>':'')+'<div class="nearby-coords" dir="ltr">'+p.lat.toFixed(6)+', '+p.lon.toFixed(6)+'</div><div class="nearby-actions"><a class="nearby-map-link" href="'+maps(p,false)+'" target="_blank" rel="noopener noreferrer">مشاهده روی نقشه ↗</a><a class="nearby-route-link" href="'+maps(p,true)+'" target="_blank" rel="noopener noreferrer">مسیریابی از موقعیت من ←</a></div></div></article>';}
 function cacheKey(){return [state.position.lat.toFixed(3),state.position.lon.toFixed(3),state.category].join(':');}
