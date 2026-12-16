@@ -262,18 +262,15 @@
 <section id="nearbyPlacesView" data-v="nearbyPlaces" class="hidden">
  <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">راهنمای خدمات شهری</span><h2>مکان‌های اطراف</h2></div></div>
  <section class="nearby-panel">
-  <div class="nearby-intro"><span class="nearby-intro-icon">📍</span><div><strong>مکان موردنظرت را در محله پیدا کن</strong><p>استان، شهر و محله را انتخاب کن؛ سپس مکان‌های ثبت‌شده را همراه با نشانی، مختصات و مسیر گوگل‌مپ ببین.</p></div></div>
-  <div class="nearby-controls">
-   <label class="nearby-select-field">استان<input id="nearbyProvinceSearch" class="nearby-search-input" type="search" placeholder="جست‌وجوی استان…" autocomplete="off"><select id="nearbyProvince"><option value="">در حال دریافت استان‌ها…</option></select></label>
-   <label class="nearby-select-field">شهر<input id="nearbyCitySearch" class="nearby-search-input" type="search" placeholder="ابتدا استان را انتخاب کنید" autocomplete="off" disabled><select id="nearbyCity" disabled><option value="">ابتدا استان را انتخاب کنید</option></select></label>
-   <label class="nearby-select-field">محله<input id="nearbyDistrictSearch" class="nearby-search-input" type="search" placeholder="ابتدا شهر را انتخاب کنید" autocomplete="off" disabled><select id="nearbyDistrict" disabled><option value="">ابتدا شهر را انتخاب کنید</option></select></label>
-  </div>
-  <div class="nearby-section-label">چه مکانی نیاز داری؟</div><div id="nearbyCategories" class="nearby-categories"></div>
-  <div class="nearby-toolbar"><span id="nearbyStatus" class="nearby-status" role="status">در انتظار انتخاب محدوده</span><button id="nearbyRefresh" type="button">↻ تازه‌سازی</button></div>
-  <div id="nearbyCrumb" class="nearby-crumb">استان ← شهر ← محله ← دسته مکان</div>
-  <div id="nearbyResults" class="nearby-results" aria-live="polite"><div class="nearby-empty">برای شروع، استان، شهر و محله را انتخاب کنید.</div></div>
-  <div class="nearby-attribution">داده‌های مکان‌ها از <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">مشارکت‌کنندگان OpenStreetMap</a> دریافت می‌شود. تعیین موقعیت محله با <a href="https://github.com/komoot/photon" target="_blank" rel="noopener noreferrer">Photon</a> انجام می‌شود. پوشش اطلاعات به میزان ثبت مکان‌ها در نقشه بستگی دارد.</div>
+  <div class="nearby-intro"><span class="nearby-intro-icon">📍</span><div><strong>مکان‌های نزدیک به موقعیت شما</strong><p>موقعیت گوشی را دریافت کنید تا رستوران‌ها، بانک‌ها و خدمات اطراف را در شعاع ۱۵ کیلومتری پیدا کنید. مختصات شما در ایران‌من ذخیره نمی‌شود.</p></div></div>
+  <div class="nearby-location-box"><button id="nearbyLocate" class="nearby-locate-btn" type="button">📍 تشخیص موقعیت من</button><div id="nearbyLocationStatus" class="nearby-location-status" role="status" aria-live="polite">برای شروع، دکمه تشخیص موقعیت را لمس کنید.</div></div>
+  <div id="nearbyCategoryArea" class="nearby-category-area hidden"><div class="nearby-section-label">چه مکانی نیاز داری؟ <small>جست‌وجو تا شعاع ۱۵ کیلومتر</small></div><div id="nearbyCategories" class="nearby-categories"></div></div>
+  <div class="nearby-toolbar"><span id="nearbyStatus" class="nearby-status" role="status">در انتظار دریافت موقعیت</span><button id="nearbyRefresh" type="button" disabled>↻ تازه‌سازی</button></div>
+  <div id="nearbyCrumb" class="nearby-crumb">موقعیت شما ← انتخاب دسته مکان</div>
+  <div id="nearbyResults" class="nearby-results" aria-live="polite"><div class="nearby-empty">پس از تشخیص موقعیت، دسته‌بندی مکان‌ها در اینجا نمایش داده می‌شود.</div></div>
+  <div class="nearby-attribution">داده‌های مکان‌ها از <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">مشارکت‌کنندگان OpenStreetMap</a> دریافت می‌شود. پوشش اطلاعات به میزان ثبت مکان‌ها در نقشه بستگی دارد. برای مسیریابی، Google Maps باز می‌شود.</div>
  </section>
+</section>
 </section>
 <section id="profileView" data-v="profile" class="hidden">
 <div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">تالار افتخارات</span><h2>پروفایل من</h2></div></div>

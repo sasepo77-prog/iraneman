@@ -3539,3 +3539,12 @@ html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
 .nearby-search-input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(226,190,112,.1)}
 .nearby-search-input:disabled{opacity:.5}
 .nearby-select-field select{margin-top:2px}
+
+/* GPS-first nearby places */
+.nearby-location-box{display:grid;gap:10px;padding:14px;border:1px solid rgba(226,190,112,.22);border-radius:16px;background:linear-gradient(135deg,rgba(24,62,70,.7),rgba(13,31,47,.95))}
+.nearby-locate-btn{width:100%;min-height:50px;border:1px solid rgba(226,190,112,.55);border-radius:13px;background:linear-gradient(135deg,#f1d18d,#dcae5e);color:#302719;font-family:inherit;font-size:13px;font-weight:950;cursor:pointer}
+.nearby-locate-btn:disabled{opacity:.55}
+.nearby-location-status{color:var(--muted);font-size:10px;line-height:2}
+.nearby-category-area{margin-top:18px}.nearby-category-area.hidden{display:none}
+.nearby-section-label small{display:block;margin-top:4px;color:var(--muted-2);font-size:9px;font-weight:500}
+.nearby-toolbar button:disabled{opacity:.45;cursor:not-allowed}
