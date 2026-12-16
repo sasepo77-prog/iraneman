@@ -3531,3 +3531,11 @@ html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
 .nearby-attribution a{color:var(--gold-light);text-decoration:none}
 @media(min-width:560px){.nearby-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.nearby-categories{grid-template-columns:repeat(4,minmax(0,1fr))}.nearby-category{flex-direction:column;justify-content:center;min-height:83px;text-align:center}.nearby-category>span{width:39px;height:39px}.nearby-category strong{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.nearby-category{transition:none}}
+
+/* Searchable province/city/district selectors */
+.nearby-select-field{min-width:0}
+.nearby-search-input{width:100%;min-height:39px;padding:8px 11px;border:1px solid rgba(226,190,112,.18);border-radius:10px;background:rgba(7,19,32,.72);color:var(--text);font-family:inherit;font-size:11px;outline:none}
+.nearby-search-input::placeholder{color:var(--muted-2);opacity:1}
+.nearby-search-input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(226,190,112,.1)}
+.nearby-search-input:disabled{opacity:.5}
+.nearby-select-field select{margin-top:2px}
