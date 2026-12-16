@@ -39,19 +39,27 @@ function geoKey(){return [state.province,state.city,state.district].map(nameOf).
 async function geocode(){
  const key=geoKey(),cached=readCache(CG,key,GTTL);if(cached)return cached;
  const q=[nameOf(state.district),nameOf(state.city),nameOf(state.province),'ایران'].join('، ');
- const r=await fetch(PHOTON+'?'+new URLSearchParams({q,lang:'fa',limit:'8',countrycode:'ir'}),{headers:{Accept:'application/geo+json, application/json'}});
- if(!r.ok)throw Error('سرویس تعیین موقعیت محله پاسخ نداد ('+r.status+')');
+ // Nominatim permits browser CORS; Photon demo server may reject cross-origin browser requests.
+ const url='https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q,format:'jsonv2',addressdetails:'1',limit:'8',countrycodes:'ir','accept-language':'fa'});
+ let r;
+ try{r=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store'});}
+ catch(e){throw Error('ارتباط با سرویس موقعیت‌یابی نقشه برقرار نشد؛ ممکن است دسترسی این سرویس در اینترنت یا مرورگر ایتا مسدود باشد.');}
+ if(!r.ok)throw Error('سرویس تعیین موقعیت محله پاسخ نداد ('+r.status+').');
  const data=await r.json(),city=norm(nameOf(state.city)),district=norm(nameOf(state.district)),province=norm(nameOf(state.province));
- const fs=(data.features||[]).filter(f=>{const p=f?.properties||{},n=norm(p.name),d=norm(p.district);const matches=[n,d].some(v=>v&&(v===district||v.includes(district)||district.includes(v)));return String(p.countrycode||'').toLowerCase()==='ir'&&Array.isArray(f?.geometry?.coordinates)&&matches;});
+ const fs=(Array.isArray(data)?data:[]).filter(f=>{
+  const a=f.address||{},n=norm(f.name||''),parts=[n,a.neighbourhood,a.suburb,a.city_district,a.quarter].map(norm);
+  const matches=parts.some(v=>v&&(v===district||v.includes(district)||district.includes(v)));
+  return String(f.country_code||'').toLowerCase()==='ir'&&matches&&Number.isFinite(Number(f.lat))&&Number.isFinite(Number(f.lon));
+ });
  fs.sort((a,b)=>score(b)-score(a));
- function score(f){const p=f.properties||{},n=norm(p.name),d=norm(p.district),c=norm(p.city),s=norm(p.state);let v=0;if(n===district||d===district)v+=100;else if(n.includes(district)||district.includes(n))v+=45;if(c===city||c.includes(city)||city.includes(c))v+=30;if(s===province||s.includes(province)||province.includes(s))v+=20;if(['district','locality'].includes(String(p.type||p.layer||'')))v+=8;if(p.osm_type==='R')v+=3;return v;}
- const f=fs[0];if(!f)throw Error('موقعیت جغرافیایی این محله در نقشه آزاد پیدا نشد.');
- const p=f.properties||{},c=f.geometry.coordinates,g={lat:Number(c[1]),lon:Number(c[0]),osmType:String(p.osm_type||''),osmId:Number(p.osm_id)||0,name:p.name||nameOf(state.district)};
+ function score(f){const a=f.address||{},n=norm(f.name||''),parts=[n,a.neighbourhood,a.suburb,a.city_district,a.quarter].map(norm),c=norm(a.city||a.town||a.municipality||a.county||''),p=norm(a.state||'');let v=0;if(parts.some(x=>x===district))v+=100;else if(parts.some(x=>x.includes(district)||district.includes(x)))v+=45;if(c===city||c.includes(city)||city.includes(c))v+=30;if(p===province||p.includes(province)||province.includes(p))v+=20;if(['relation','way'].includes(String(f.osm_type||'')))v+=5;return v;}
+ const f=fs[0];if(!f)throw Error('موقعیت جغرافیایی این محله در نقشه آزاد پیدا نشد. نام محله ممکن است در نقشه با نام دیگری ثبت شده باشد.');
+ const type=String(f.osm_type||'').toLowerCase(),g={lat:Number(f.lat),lon:Number(f.lon),osmType:type==='relation'?'R':type==='way'?'W':'N',osmId:Number(f.osm_id)||0,name:f.name||nameOf(state.district)};
  if(!Number.isFinite(g.lat)||!Number.isFinite(g.lon))throw Error('مختصات محله معتبر نیست.');
  writeCache(CG,key,g);return g;
 }
 function queryFor(cat,g,radius){const tag=categories[cat].tag;if(g.osmId&&['R','W'].includes(g.osmType)){const type=g.osmType==='R'?'rel':'way';return '[out:json][timeout:25];'+type+'('+g.osmId+');map_to_area->.searchArea;(nwr(area.searchArea)'+tag+';);out center tags;';}return '[out:json][timeout:25];(nwr(around:'+radius+','+g.lat+','+g.lon+')'+tag+';);out center tags;';}
-async function overpass(q){let last;for(const endpoint of OVERPASS){try{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),32000);try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},body:new URLSearchParams({data:q}),signal:ctl.signal});if(!r.ok)throw Error('Overpass HTTP '+r.status);const d=await r.json();return Array.isArray(d.elements)?d.elements:[];}finally{clearTimeout(timer);}}catch(e){last=e;}}throw last||Error('سرویس نقشه در دسترس نیست.');}
+async function overpass(q){let last;for(const endpoint of OVERPASS){try{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),32000);try{const url=endpoint+'?'+new URLSearchParams({data:q});const r=await fetch(url,{method:'GET',headers:{Accept:'application/json'},cache:'no-store',signal:ctl.signal});if(!r.ok)throw Error('Overpass HTTP '+r.status);const d=await r.json();return Array.isArray(d.elements)?d.elements:[];}finally{clearTimeout(timer);}}catch(e){last=e;}}throw Error('اتصال به سرویس جست‌وجوی مکان‌ها برقرار نشد. ممکن است سرویس نقشه در دسترس نباشد یا مرورگر ایتا درخواست را مسدود کرده باشد. '+(last?.name==='AbortError'?'مهلت پاسخ‌گویی تمام شد.':''));}
 function position(e){const lat=Number(e.lat??e.center?.lat),lon=Number(e.lon??e.center?.lon);return Number.isFinite(lat)&&Number.isFinite(lon)?{lat,lon}:null;}
 function distance(a,b){const rad=x=>x*Math.PI/180,R=6371000,dl=rad(b.lat-a.lat),dn=rad(b.lon-a.lon),x=Math.sin(dl/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function distText(m){return m<1000?fmt.format(Math.round(m))+' متر':fmt.format(m/1000)+' کیلومتر';}
