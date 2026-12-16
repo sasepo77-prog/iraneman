@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101b2d">
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 <title>ایران‌من | سرزمین دانایی</title>
-<link rel="stylesheet" href="style.css?v=economy-hub-v2">
+<link rel="stylesheet" href="style.css?v=nearby-places-v1">
 </head>
 <body class="splash-active">
 <section id="welcomeScreen" class="welcome-screen" aria-label="خوشامدگویی به ایران‌من">
@@ -50,6 +50,7 @@
 <section class="feature-card card" id="tipCard"><div class="feature-icon">💡</div><div><span class="eyebrow">دانستنی روز</span><p id="tipText"></p></div></section>
 <section class="feature-card card" id="goEdu"><div class="feature-icon">🗺️</div><div><span class="eyebrow">راهنمای ۳۱ استان</span><h3>ایران را کشف کن</h3><p>جاذبه‌ها، آداب‌ورسوم، مشاهیر و طبیعت</p></div><b>←</b></section>
 <button class="feature-card card iran-history-entry" type="button" data-go="iranHistory"><div class="feature-icon">📜</div><div><span class="eyebrow">گاه‌شمار فرمانروایی</span><h3>تاریخ ایران</h3><p>از ایلامیان و مادها تا جمهوری اسلامی ایران</p></div><b>←</b></button>
+<button class="feature-card card nearby-entry" type="button" data-go="nearbyPlaces"><div class="feature-icon">📍</div><div><span class="eyebrow">راهنمای محله و شهر</span><h3>مکان‌های اطراف</h3><p>رستوران، بانک، درمان، تفریح و خدمات نزدیک شما</p></div><b>←</b></button>
 </main>
 
 <section id="iranHistoryView" data-v="iranHistory" class="hidden">
@@ -258,6 +259,22 @@
 </div>
 </section>
 
+<section id="nearbyPlacesView" data-v="nearbyPlaces" class="hidden">
+ <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">راهنمای خدمات شهری</span><h2>مکان‌های اطراف</h2></div></div>
+ <section class="nearby-panel">
+  <div class="nearby-intro"><span class="nearby-intro-icon">📍</span><div><strong>مکان موردنظرت را در محله پیدا کن</strong><p>استان، شهر و محله را انتخاب کن؛ سپس مکان‌های ثبت‌شده را همراه با نشانی، مختصات و مسیر گوگل‌مپ ببین.</p></div></div>
+  <div class="nearby-controls">
+   <label>استان<select id="nearbyProvince"><option value="">در حال دریافت استان‌ها…</option></select></label>
+   <label>شهر<select id="nearbyCity" disabled><option value="">ابتدا استان را انتخاب کنید</option></select></label>
+   <label>محله<select id="nearbyDistrict" disabled><option value="">ابتدا شهر را انتخاب کنید</option></select></label>
+  </div>
+  <div class="nearby-section-label">چه مکانی نیاز داری؟</div><div id="nearbyCategories" class="nearby-categories"></div>
+  <div class="nearby-toolbar"><span id="nearbyStatus" class="nearby-status" role="status">در انتظار انتخاب محدوده</span><button id="nearbyRefresh" type="button">↻ تازه‌سازی</button></div>
+  <div id="nearbyCrumb" class="nearby-crumb">استان ← شهر ← محله ← دسته مکان</div>
+  <div id="nearbyResults" class="nearby-results" aria-live="polite"><div class="nearby-empty">برای شروع، استان، شهر و محله را انتخاب کنید.</div></div>
+  <div class="nearby-attribution">داده‌های مکان‌ها از <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">مشارکت‌کنندگان OpenStreetMap</a> دریافت می‌شود. تعیین موقعیت محله با <a href="https://github.com/komoot/photon" target="_blank" rel="noopener noreferrer">Photon</a> انجام می‌شود. پوشش اطلاعات به میزان ثبت مکان‌ها در نقشه بستگی دارد.</div>
+ </section>
+</section>
 <section id="profileView" data-v="profile" class="hidden">
 <div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">تالار افتخارات</span><h2>پروفایل من</h2></div></div>
 <div id="profileBody"></div>
@@ -287,11 +304,12 @@
 <div id="toast" class="toast"></div>
 <script src="modules/store.js"></script>
 <script src="modules/quiz.js"></script>
-<script src="app.js?v=economy-hub-v2"></script>
+<script src="app.js?v=nearby-places-v1"></script>
 <script src="modules/map.js"></script>
 <script src="modules/market-pulse.js?v=3"></script>
 <script src="modules/market-cars.js?v=10"></script>
 <script src="modules/market-real-estate.js?v=5"></script>
+<script src="modules/nearby-places.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -326,7 +344,7 @@
       document.getElementById('cfNo').click();
     } else if (window.App) {
       var view = currentView();
-      if (view === 'market' && window.App.backMarket) { window.App.backMarket(); } else { var previous = { market: 'home', wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home', iranHistory: 'home' };
+      if (view === 'market' && window.App.backMarket) { window.App.backMarket(); } else { var previous = { market: 'home', wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home', iranHistory: 'home', nearbyPlaces: 'home' };
       if (previous[view]) window.App.show(previous[view]); }
     }
     window.setTimeout(syncBackButton, 0);

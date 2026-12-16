@@ -4,7 +4,7 @@ let provinces=[],wiki=[],badges=[],wikiLoaded=false,wikiPromise=null,region='ه�
 const S=()=>Store.get();
 let provinceAlbumItems=[],provinceAlbumIndex=0,provinceAlbumToken=0,provinceAlbumTouchX=null;
 let provinceAlbumSearchTerms=[],provinceAlbumQueryIndex=0,provinceAlbumContinue=null,provinceAlbumLoading=false,provinceAlbumHasMore=true,provinceAlbumSeen=new Set();
-const NAV={home:'home',market:'market',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile'};
+const NAV={home:'home',market:'market',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile',nearbyPlaces:'home'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
 const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
 const WIKI_IMAGE_CACHE_KEY='iraneman_wiki_images_v4';
@@ -383,7 +383,7 @@ function show(v){if(v==='map'&&window.MapUI)MapUI.stop();view=v;document.querySe
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===NAV[v]));
  if(v==='market')showMarketSection('home');
  if(v==='wiki'){ $('wikiList').innerHTML='<p class="muted">در حال بارگذاری دانشنامه…</p>';ensureWiki().then(()=>{if(view==='wiki'){buildWikiCats();renderWiki()}}).catch(()=>{$('wikiList').innerHTML='<p class="muted err">بارگذاری دانشنامه ناموفق بود؛ دوباره وارد این بخش شو.</p>'})}
- if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
+ if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='nearbyPlaces'&&window.NearbyPlaces)window.NearbyPlaces.load();if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
 function render(){const s=S(),l=Math.floor(s.points/100)+1,p=s.points%100;
  $('points').textContent=fa(s.points);$('level').textContent=fa(l);$('streak').textContent=fa(Store.liveStreak());
  $('progressText').textContent=fa(p)+' / ۱۰۰';$('progressBar').style.width=p+'%';
