@@ -13,7 +13,7 @@ const categories={
  hospital:{title:'بیمارستان و درمانگاه',icon:'🏥',tag:'["amenity"~"^(hospital|clinic)$"]'},
  pharmacy:{title:'داروخانه',icon:'💊',tag:'["amenity"="pharmacy"]'},
  bank:{title:'بانک و خودپرداز',icon:'🏦',tag:'["amenity"~"^(bank|atm)$"]'},
- parking:{title:'پارکینگ عمومی',icon:'🅿️',tag:'["amenity"="parking"][ "access"!="private"]'}
+ parking:{title:'پارکینگ عمومی',icon:'🅿️',tag:'["amenity"="parking"]["access"!="private"]'}
 };
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function status(s){$('nearbyStatus').textContent=s;}
