@@ -51,6 +51,7 @@
 <section class="feature-card card" id="goEdu"><div class="feature-icon">🗺️</div><div><span class="eyebrow">راهنمای ۳۱ استان</span><h3>ایران را کشف کن</h3><p>جاذبه‌ها، آداب‌ورسوم، مشاهیر و طبیعت</p></div><b>←</b></section>
 <button class="feature-card card iran-history-entry" type="button" data-go="iranHistory"><div class="feature-icon">📜</div><div><span class="eyebrow">گاه‌شمار فرمانروایی</span><h3>تاریخ ایران</h3><p>از ایلامیان و مادها تا جمهوری اسلامی ایران</p></div><b>←</b></button>
 <button class="feature-card card nearby-entry" type="button" data-go="nearbyPlaces"><div class="feature-icon">📍</div><div><span class="eyebrow">راهنمای محله و شهر</span><h3>مکان‌های اطراف</h3><p>رستوران، بانک، درمان، تفریح و خدمات نزدیک شما</p></div><b>←</b></button>
+<button class="feature-card card toolbox-entry" type="button" data-go="toolbox"><div class="feature-icon">🧰</div><div><span class="eyebrow">ابزارهای روزمره و مهندسی</span><h3>جعبه‌ابزار ایران‌من</h3><p>۲۰ ابزار کاربردی؛ سریع، فارسی و تا حد امکان آفلاین</p></div><b>←</b></button>
 </main>
 
 <section id="iranHistoryView" data-v="iranHistory" class="hidden">
@@ -272,6 +273,7 @@
  </section>
 </section>
 </section>
+<section id="toolboxView" data-v="toolbox" class="hidden"><div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">کارراه‌اندازهای روزمره</span><h2>جعبه‌ابزار ایران‌من</h2></div></div><section class="toolbox-shell"><div class="toolbox-hero"><span>۲۰ ابزار در یک‌جا</span><h3>برای کارهای کوچک، راه‌حل سریع</h3><p>ابزارها روی همین دستگاه اجرا می‌شوند. داده‌های واردشده به سرور ایران‌من ارسال نمی‌شوند.</p></div><div class="toolbox-search-wrap"><input id="toolboxSearch" type="search" placeholder="نام ابزار را جست‌وجو کن…" autocomplete="off"></div><div id="toolboxCategories" class="toolbox-categories"></div><div id="toolboxGrid" class="toolbox-grid"></div><div id="toolboxWorkspace" class="toolbox-workspace hidden" aria-live="polite"></div><p class="toolbox-privacy">🔒 پردازش محلی در مرورگر · بدون ساخت حساب · بدون ارسال اطلاعات شخصی</p></section></section>
 <section id="profileView" data-v="profile" class="hidden">
 <div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">تالار افتخارات</span><h2>پروفایل من</h2></div></div>
 <div id="profileBody"></div>
@@ -307,6 +309,7 @@
 <script src="modules/market-cars.js?v=10"></script>
 <script src="modules/market-real-estate.js?v=5"></script>
 <script src="modules/nearby-places.js?v=4"></script>
+<script src="modules/toolbox.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -341,7 +344,7 @@
       document.getElementById('cfNo').click();
     } else if (window.App) {
       var view = currentView();
-      if (view === 'market' && window.App.backMarket) { window.App.backMarket(); } else { var previous = { market: 'home', wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home', iranHistory: 'home', nearbyPlaces: 'home' };
+      if (view === 'market' && window.App.backMarket) { window.App.backMarket(); } else { var previous = { market: 'home', wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home', iranHistory: 'home', nearbyPlaces: 'home', toolbox: 'home' };
       if (previous[view]) window.App.show(previous[view]); }
     }
     window.setTimeout(syncBackButton, 0);
