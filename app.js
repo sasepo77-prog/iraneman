@@ -4,7 +4,7 @@ let provinces=[],wiki=[],badges=[],wikiLoaded=false,wikiPromise=null,region='ه�
 const S=()=>Store.get();
 let provinceAlbumItems=[],provinceAlbumIndex=0,provinceAlbumToken=0,provinceAlbumTouchX=null;
 let provinceAlbumSearchTerms=[],provinceAlbumQueryIndex=0,provinceAlbumContinue=null,provinceAlbumLoading=false,provinceAlbumHasMore=true,provinceAlbumSeen=new Set();
-const NAV={home:'home',market:'market',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile',nearbyPlaces:'home',toolbox:'home'};
+const NAV={home:'home',market:'market',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile',nearbyPlaces:'home'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
 const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
 const WIKI_IMAGE_CACHE_KEY='iraneman_wiki_images_v4';
