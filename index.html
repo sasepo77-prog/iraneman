@@ -52,6 +52,7 @@
 <section class="feature-card card" id="tipCard"><div class="feature-icon">💡</div><div><span class="eyebrow">دانستنی روز</span><p id="tipText"></p></div></section>
 <section class="feature-card card" id="goEdu"><div class="feature-icon">🗺️</div><div><span class="eyebrow">راهنمای ۳۱ استان</span><h3>ایران را کشف کن</h3><p>جاذبه‌ها، آداب‌ورسوم، مشاهیر و طبیعت</p></div><b>←</b></section>
 <button class="feature-card card iran-history-entry" type="button" data-go="iranHistory"><div class="feature-icon">📜</div><div><span class="eyebrow">گاه‌شمار فرمانروایی</span><h3>تاریخ ایران</h3><p>از ایلامیان و مادها تا جمهوری اسلامی ایران</p></div><b>←</b></button>
+<button class="feature-card card irangard-entry" type="button" data-go="iranGard"><div class="feature-icon">🧭</div><div><span class="eyebrow">همسفر هوشمند تو</span><h3>ایران‌گرد</h3><p>طراحی مسیر، برآورد هزینه و ذخیره برنامه سفر</p></div><b>←</b></button>
 <button class="feature-card card nearby-entry" type="button" data-go="nearbyPlaces"><div class="feature-icon">📍</div><div><span class="eyebrow">راهنمای محله و شهر</span><h3>مکان‌های اطراف</h3><p>رستوران، بانک، درمان، تفریح و خدمات نزدیک شما</p></div><b>←</b></button>
 <button class="feature-card card toolbox-entry" type="button" data-go="toolbox"><div class="feature-icon">🧰</div><div><span class="eyebrow">ابزارهای روزمره و مهندسی</span><h3>جعبه‌ابزار ایران‌من</h3><p>۲۰ ابزار کاربردی؛ سریع، فارسی و تا حد امکان آفلاین</p></div><b>←</b></button>
 </main>
@@ -290,6 +291,29 @@
  </section>
 </section>
 </section>
+<section id="iranGardView" data-v="iranGard" class="hidden">
+ <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">همسفر هوشمند تو</span><h2>ایران‌گرد</h2></div></div>
+ <div class="irangard-hero"><span>🇮🇷 مسیر بعدی، یک خاطره تازه</span><h3>سفرت را هوشمندانه برنامه‌ریزی کن</h3><p>مبدأ و مقصد را وارد کن تا مسیر جاده‌ای، مسافت، زمان تقریبی و برآورد سوخت را ببینی.</p></div>
+ <section class="irangard-panel">
+  <div class="irangard-section-title"><span>۱</span><div><strong>مسیر سفر</strong><small>نام شهر یا نشانی را وارد کن</small></div></div>
+  <label class="irangard-field">مبدأ<input id="igOrigin" type="text" autocomplete="off" placeholder="مثلاً تهران"></label>
+  <label class="irangard-field">مقصد<input id="igDestination" type="text" autocomplete="off" placeholder="مثلاً اصفهان"></label>
+  <button id="igLocateOrigin" class="irangard-secondary" type="button">📍 استفاده از موقعیت فعلی به‌عنوان مبدأ</button>
+  <button id="igCalculate" class="primary-btn irangard-submit" type="button">محاسبه مسیر ←</button>
+  <p id="igStatus" class="irangard-status" role="status" aria-live="polite">برای شروع، مبدأ و مقصد را وارد کن.</p>
+  <div id="igRouteResult" class="irangard-route-result hidden" aria-live="polite"></div>
+ </section>
+ <section class="irangard-panel">
+  <div class="irangard-section-title"><span>۲</span><div><strong>برآورد هزینه سوخت</strong><small>مقادیر را مطابق خودروی خودت تنظیم کن</small></div></div>
+  <div class="irangard-fields-two"><label class="irangard-field">مصرف خودرو (لیتر در ۱۰۰ کیلومتر)<input id="igConsumption" type="number" min="1" max="40" step="0.1" value="8"></label><label class="irangard-field">قیمت هر لیتر (تومان)<input id="igFuelPrice" type="number" min="0" step="100" value="3000"></label></div>
+  <p class="irangard-note">این محاسبه تخمینی است و بر اساس مصرف و قیمت واردشده توسط شما انجام می‌شود؛ قیمت سوخت به‌صورت آنلاین استعلام نمی‌شود.</p>
+ </section>
+ <section class="irangard-panel">
+  <div class="irangard-section-title"><span>۳</span><div><strong>سفرهای ذخیره‌شده</strong><small>برنامه‌ها فقط روی همین دستگاه نگهداری می‌شوند</small></div></div>
+  <div id="igSavedTrips" class="irangard-saved-list"><div class="irangard-empty">هنوز سفری ذخیره نکرده‌ای.</div></div>
+ </section>
+ <div class="irangard-credit">مسیریابی جاده‌ای با داده‌های OpenStreetMap و موتور OSRM انجام می‌شود. پوشش و زمان سفر ممکن است با شرایط واقعی جاده و ترافیک تفاوت داشته باشد.</div>
+</section>
 <section id="toolboxView" data-v="toolbox" class="hidden"><div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">کارراه‌اندازهای روزمره</span><h2>جعبه‌ابزار ایران‌من</h2></div></div><section class="toolbox-shell"><div class="toolbox-hero"><span>۲۰ ابزار در یک‌جا</span><h3>برای کارهای کوچک، راه‌حل سریع</h3><p>ابزارها روی همین دستگاه اجرا می‌شوند. داده‌های واردشده به سرور ایران‌من ارسال نمی‌شوند.</p></div><div class="toolbox-search-wrap"><input id="toolboxSearch" type="search" placeholder="نام ابزار را جست‌وجو کن…" autocomplete="off"></div><div id="toolboxCategories" class="toolbox-categories"></div><div id="toolboxGrid" class="toolbox-grid"></div><div id="toolboxWorkspace" class="toolbox-workspace hidden" aria-live="polite"></div><p class="toolbox-privacy">🔒 پردازش محلی در مرورگر · بدون ساخت حساب · بدون ارسال اطلاعات شخصی</p></section></section>
 <section id="profileView" data-v="profile" class="hidden">
 <div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">تالار افتخارات</span><h2>پروفایل من</h2></div></div>
@@ -326,6 +350,7 @@
 <script src="modules/market-cars.js?v=10"></script>
 <script src="modules/market-real-estate.js?v=5"></script>
 <script src="modules/nearby-places.js?v=4"></script>
+<script src="modules/iran-gard.js?v=1"></script>
 <script src="modules/toolbox.js?v=2"></script>
 <script src="modules/image-quiz.js?v=5"></script>
 <script>
