@@ -2801,7 +2801,7 @@ body.competition-live-lock{overflow:hidden!important}
   background:
     linear-gradient(90deg,rgba(4,22,47,.08),rgba(4,22,47,.72) 45%,rgba(4,22,47,.10)),
     linear-gradient(0deg,rgba(4,22,47,.45),transparent 65%),
-    url("assets/images/iraneman-welcome.png") center 42%/cover no-repeat;
+    url("assets/images/iraneman-welcome.webp") center 42%/cover no-repeat;
   border-bottom:3px solid #e8b64e;
   box-shadow:0 12px 28px rgba(0,0,0,.24);
 }
@@ -2919,7 +2919,7 @@ body.competition-live-lock{overflow:hidden!important}
   background:
     linear-gradient(90deg,rgba(4,22,47,.08),rgba(4,22,47,.58) 45%,rgba(4,22,47,.08)),
     linear-gradient(0deg,rgba(4,22,47,.32),transparent 65%),
-    url("assets/images/iraneman-header-unity.png") center / 100% 100% no-repeat;
+    url("assets/images/iraneman-header-unity.webp") center / 100% 100% no-repeat;
 }
 
 
