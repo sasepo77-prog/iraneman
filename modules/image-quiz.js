@@ -4,7 +4,7 @@
 const $=id=>document.getElementById(id);
 const CACHE_KEY='iraneman_image_quiz_images_v2';
 const API='https://fa.wikipedia.org/w/api.php';
-let places=[],round=[],index=0,score=0,answered=false,active=false,requestToken=0,questionBusy=false;
+let places=[],round=[],index=0,score=0,answeredCount=0,answered=false,active=false,requestToken=0,questionBusy=false;
 const cache=(()=>{try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'{}')}catch(_){return {}}})();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
@@ -64,7 +64,7 @@ async function loadPlaces(){
  return places;
 }
 function updateStats(){
- $('imageQuizCount').textContent=(Math.min(index+1,round.length))+' / '+round.length;
+ $('imageQuizCount').textContent=answeredCount+' / '+round.length;
  $('imageQuizScore').textContent=String(score);
  $('imageQuizProvince').textContent=round[index]?round[index].province:'—';
 }
@@ -76,10 +76,11 @@ function setLoading(message){
 }
 function finish(message){
  active=false;questionBusy=false;
- $('imageQuizCount').textContent=round.length+' / '+round.length;
+ const hasAnswered=answeredCount>0;
+ $('imageQuizCount').textContent=answeredCount+' / '+round.length;
  $('imageQuizProvince').textContent='پایان';
  $('imageQuizLoading').hidden=false;
- $('imageQuizLoading').textContent=message||('🏆 پایان مسابقه! از '+round.length+' پرسش، '+score+' پاسخ درست دادی.');
+ $('imageQuizLoading').textContent=message||(hasAnswered?('🏆 پایان مسابقه! به '+answeredCount+' پرسش پاسخ دادی و '+score+' پاسخ درست داشتی.'):'برای این دور تصویر قابل‌نمایشی پیدا نشد. اتصال اینترنت را بررسی کن و مسابقه را دوباره آغاز کن.');
  $('imageQuizPhoto').hidden=true;$('imageQuizOptions').innerHTML='';
  $('imageQuizFeedback').textContent=score>=8?'عالی بود! شناختت از جاذبه‌های ایران چشمگیر است.':score>=5?'خوب بود؛ با ادامه بازی مکان‌های بیشتری را بشناس.':'یک دور دیگر بازی کن و جاذبه‌های بیشتری کشف کن.';
  $('imageQuizNext').disabled=true;$('imageQuizNext').textContent='مسابقه تمام شد';
@@ -89,7 +90,8 @@ function bindChoices(place,token){
  $('imageQuizOptions').innerHTML=choices.map((x,i)=>'<button type="button" class="image-quiz-option" data-answer="'+(normalize(x.name)===normalize(place.name)?'1':'0')+'">'+['الف','ب','ج','د'][i]+' ـ '+esc(x.name)+'</button>').join('');
  $('imageQuizOptions').onclick=e=>{
   const b=e.target.closest('[data-answer]');if(!b||answered||token!==requestToken)return;
-  answered=true;const correct=b.dataset.answer==='1';if(correct)score++;
+  answered=true;answeredCount++;const correct=b.dataset.answer==='1';if(correct)score++;
+  $('imageQuizCount').textContent=answeredCount+' / '+round.length;
   $('imageQuizScore').textContent=String(score);
   $('imageQuizOptions').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.answer==='1')x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
   $('imageQuizFeedback').textContent=correct?'آفرین! پاسخ درست است: '+place.name+'، استان '+place.province:'پاسخ درست: '+place.name+' — استان '+place.province;
@@ -107,7 +109,7 @@ async function showQuestion(){
   if(!image){
    index++;questionBusy=false;
    if(index<round.length){showQuestion();return}
-   finish('برای این دور تصویر قابل‌نمایشی پیدا نشد. اتصال اینترنت را بررسی کن و مسابقه را دوباره آغاز کن.');
+   finish();
    return;
   }
   const photo=$('imageQuizPhoto');
@@ -132,13 +134,13 @@ async function showQuestion(){
   if(token!==requestToken||!active)return;
   index++;questionBusy=false;
   if(index<round.length)showQuestion();
-  else finish('ارتباط با ویکی‌پدیا برقرار نشد؛ اتصال اینترنت را بررسی کن و دوباره مسابقه بده.');
+  else finish();
  }
  $('imageQuizNext').textContent=index===round.length-1?'نمایش نتیجه':'پرسش بعدی ←';
 }
 async function start(){
  if(!$('imageQuizCard'))return;
- active=true;index=0;score=0;answered=false;questionBusy=false;requestToken++;
+ active=true;index=0;score=0;answeredCount=0;answered=false;questionBusy=false;requestToken++;
  $('imageQuizNext').textContent='پرسش بعدی ←';
  setLoading('در حال آماده‌سازی مسابقه…');
  try{
