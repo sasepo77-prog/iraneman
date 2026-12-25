@@ -1,0 +1,76 @@
+name: Optimize Iraneman brand images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/optimize-brand-images.yml'
+      - 'assets/images/iraneman-welcome.png'
+      - 'assets/images/iraneman-header-unity.png'
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install image optimizer
+        run: npm install --no-save sharp
+
+      - name: Create visually faithful WebP images
+        run: |
+          node <<'NODE'
+          const sharp = require('sharp');
+          (async () => {
+            await sharp('assets/images/iraneman-welcome.png')
+              .rotate()
+              .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+              .webp({ quality: 82, effort: 5, smartSubsample: true })
+              .toFile('assets/images/iraneman-welcome.webp');
+            await sharp('assets/images/iraneman-header-unity.png')
+              .rotate()
+              .resize({ width: 1400, height: 1400, fit: 'inside', withoutEnlargement: true })
+              .webp({ quality: 82, effort: 5, smartSubsample: true })
+              .toFile('assets/images/iraneman-header-unity.webp');
+          })().catch(err => { console.error(err); process.exit(1); });
+          NODE
+
+      - name: Switch app to optimized images
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text()
+          s = s.replace('assets/images/iraneman-welcome.png', 'assets/images/iraneman-welcome.webp')
+          s = s.replace('<link rel="stylesheet" href="style.css?v=nearby-places-v1">', '<link rel="preload" as="image" href="assets/images/iraneman-welcome.webp" fetchpriority="high">\n<link rel="stylesheet" href="style.css?v=brand-webp-v1">')
+          p.write_text(s)
+          p = Path('style.css')
+          s = p.read_text()
+          s = s.replace('assets/images/iraneman-welcome.png', 'assets/images/iraneman-welcome.webp')
+          s = s.replace('assets/images/iraneman-header-unity.png', 'assets/images/iraneman-header-unity.webp')
+          p.write_text(s)
+          PY
+
+      - name: Commit optimized assets and references
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/*.webp index.html style.css
+          if git diff --cached --quiet; then
+            echo "No optimized image changes."
+            exit 0
+          fi
+          git commit -m "Optimize welcome and header artwork as WebP"
+          git push origin HEAD:main
