@@ -817,7 +817,7 @@ function bind(){
  $('startBtn').onclick=()=>Quiz.start({});$('dailyBtn').onclick=$('battleDailyBtn').onclick=()=>Quiz.start({daily:true});
  $('continueBtn').onclick=()=>openRef(S().lastRead);$('goEdu').onclick=()=>show('map');$('avatarBtn').onclick=()=>show('profile');
  $('favProv').onclick=()=>toggleFav('p:'+curProv,$('favProv'));$('favWiki').onclick=()=>toggleFav('w:'+curWiki,$('favWiki'));
- document.querySelectorAll('.route-card').forEach(b=>b.onclick=()=>Quiz.start({cat:b.dataset.category}));
+ document.querySelectorAll('.route-card[data-category]').forEach(b=>b.onclick=()=>Quiz.start({cat:b.dataset.category}));
  $('closeQuiz').onclick=()=>Quiz.close();$('nextQuestion').onclick=()=>Quiz.next();
  $('provinceAlbumClose').onclick=closeProvinceAlbum;
  $('provinceAlbumPrev').onclick=()=>moveProvinceAlbum(-1);
