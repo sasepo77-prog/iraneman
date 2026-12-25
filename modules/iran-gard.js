@@ -85,28 +85,55 @@ function originCityLabel(origin){
 }
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 async function fetchAttractions(coords,token,origin){
- // نقاط جست‌وجو هر ۴٫۵ کیلومتر روی طول واقعی هندسه مسیر قرار می‌گیرند.
- const points=sampleRoute(coords,4500),clauses=points.map(p=>'nwr(around:2500,'+p[1]+','+p[0]+')[historic];nwr(around:2500,'+p[1]+','+p[0]+')[tourism~"^(attraction|museum|viewpoint|artwork|theme_park|zoo)$"];').join('');
- const q='[out:json][timeout:60];('+clauses+');out center tags;';
+ // جست‌وجو در کریدور ۵۰ کیلومتری؛ نمونه‌ها بر مبنای طول واقعی مسیر هر ۲۰ کیلومتر.
+ // برای جلوگیری از نمایش عوارض عادی OSM، فقط مکان‌های دارای پیوند دانشنامه‌ای معتبر پذیرفته می‌شوند.
+ const SEARCH_RADIUS=50000,points=sampleRoute(coords,20000);
+ const clauses=points.map(p=>{
+  const around='nwr(around:'+SEARCH_RADIUS+','+p[1]+','+p[0]+')';
+  return around+'[historic];'+
+   around+'[tourism~"^(attraction|museum|viewpoint|artwork|theme_park|zoo)$"];'+
+   around+'[natural~"^(waterfall|cave_entrance|peak|volcano|hot_spring|spring|beach|canyon|cliff|rock|glacier|geyser)$"];'+
+   around+'[leisure~"^(nature_reserve|park)$"];'+
+   around+'[boundary=protected_area];';
+ }).join('');
+ const q='[out:json][timeout:90];('+clauses+');out center tags;';
  let data=null,lastError=null;
  for(const endpoint of OVERPASS){try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();break;}catch(e){lastError=e;}}
  if(!data)throw lastError||Error('سرویس مکان‌یابی پاسخ‌گو نیست.');
  if(token!==attractionToken)return [];
  const seen=new Set(),items=[],boundary=origin?.boundary;
  const fallbackOriginRadius=boundary?0:5000;
+ const allowedHistoric=new Set(['castle','archaeological_site','monument','memorial','fort','ruins','manor','city_gate','battlefield','palace','aqueduct','bridge','wayside_shrine']);
+ const allowedNatural=new Set(['waterfall','cave_entrance','peak','volcano','hot_spring','spring','beach','canyon','cliff','rock','glacier','geyser']);
  for(const el of data.elements||[]){
-  const t=el.tags||{},name=t['name:fa']||t.name||t['name:en']||t.official_name;if(!name)continue;
-  const lat=Number(el.lat??el.center?.lat),lon=Number(el.lon??el.center?.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
-  const point=[lon,lat],d=nearestRouteDistance(point,coords);if(d>2500)continue;
-  // هر مکان داخل مرز اداری شهر مبدأ حذف می‌شود؛ اگر مرز در داده‌ها موجود نباشد،
-  // شعاع محافظه‌کارانه ۵ کیلومتر اطراف نقطه مبدأ جایگزین می‌شود.
+  const t=el.tags||{},name=t['name:fa']||t.name||t['name:en']||t.official_name;
+  if(!name)continue;
+  // پیوند به ویکی‌پدیا یا شناسه ویکی‌داده شرط شهرت/شناخت‌پذیری است.
+  // قبرستان، گورستان و عوارض عمومی حتی با تگ تاریخی حذف می‌شوند.
+  const wiki=t.wikidata||t.wikipedia||t['wikipedia:fa'];
+  if(!wiki)continue;
+  const historicType=t.historic||'';
+  const tourismType=t.tourism||'';
+  const naturalType=t.natural||'';
+  const leisureType=t.leisure||'';
+  const isHistoric=allowedHistoric.has(historicType);
+  const isTourism=['attraction','museum','viewpoint','artwork','theme_park','zoo'].includes(tourismType);
+  const isNatural=allowedNatural.has(naturalType);
+  const isProtected=t.boundary==='protected_area'||leisureType==='nature_reserve';
+  if(!isHistoric&&!isTourism&&!isNatural&&!isProtected)continue;
+  if(/cemetery|grave_yard|burial_ground|قبرستان|گورستان/i.test([historicType,t.landuse,t.amenity,tourismType,name].join(' ')))continue;
+  const lat=Number(el.lat??el.center?.lat),lon=Number(el.lon??el.center?.lon);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+  const point=[lon,lat],d=nearestRouteDistance(point,coords);
+  if(d>SEARCH_RADIUS)continue;
   if(boundary&&insideBoundary(point,boundary))continue;
   if(!boundary&&origin&&distance(point,[origin.lon,origin.lat])<fallbackOriginRadius)continue;
-  const key=name.trim().toLowerCase()+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);if(seen.has(key))continue;seen.add(key);
-  const historic=!!t.historic||!!t.heritage;
-  const kind=historic?'اثر تاریخی':t.tourism==='museum'?'موزه':t.tourism==='viewpoint'?'چشم‌انداز':t.tourism==='zoo'?'باغ‌وحش':t.tourism==='theme_park'?'پارک تفریحی':'جاذبه گردشگری';
-  items.push({name,lat,lon,distance:d,kind,description:t.description||t['description:fa']||'',wikidata:t.wikidata||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
+  const key=(t.wikidata||wiki||name.trim().toLowerCase())+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);
+  if(seen.has(key))continue;seen.add(key);
+  let kind=isNatural?'جاذبه طبیعی مشهور':isHistoric?'اثر تاریخی شناخته‌شده':tourismType==='museum'?'موزه شناخته‌شده':tourismType==='viewpoint'?'چشم‌انداز گردشگری':tourismType==='zoo'?'باغ‌وحش':'جاذبه گردشگری شناخته‌شده';
+  items.push({name,lat,lon,distance:d,kind,description:t['description:fa']||t.description||'',wikidata:t.wikidata||'',wikipedia:t.wikipedia||t['wikipedia:fa']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
  }
+ // نزدیک‌ترین جاذبه‌های معتبر به خط مسیر؛ از عوارض فاقد پشتوانه دانشنامه‌ای صرف‌نظر می‌شود.
  return items.sort((a,b)=>a.distance-b.distance).slice(0,18);
 }
 async function commonsImage(name){
@@ -134,7 +161,7 @@ async function loadAttractions(data){
   const items=await fetchAttractions(coords,token,data.origin);if(token!==attractionToken)return;
   if(!items.length){attractionCards([],token);return;}
   attractionCards(items,token);
-  box.insertAdjacentHTML('afterbegin','<p class="ig-attraction-count">'+fmt.format(items.length)+' مکان نزدیک مسیر پیدا شد؛ فاصله از قطعات واقعی مسیر حداکثر ۲٫۵ کیلومتر است و جاذبه‌های شهر مبدأ نمایش داده نمی‌شوند.</p>');
+  box.insertAdjacentHTML('afterbegin','<p class="ig-attraction-count">'+fmt.format(items.length)+' مکان نزدیک مسیر پیدا شد؛ فاصله از قطعات واقعی مسیر حداکثر ۵۰ کیلومتر است و جاذبه‌های شهر مبدأ نمایش داده نمی‌شوند.</p>');
   await enrichImages(items,token);if(token!==attractionToken)return;attractionCards(items,token);
  }catch(e){if(token===attractionToken)box.innerHTML='<div class="irangard-empty">دریافت جاذبه‌های مسیر موقتاً ناموفق بود. مسیر اصلی محاسبه شده است؛ کمی بعد دوباره تلاش کن.</div>';}
 }
@@ -147,7 +174,7 @@ function routeToAttraction(item){
 }
 function renderRoute(data){
  const c=cost(data.distance/1000),km=data.distance/1000,min=data.duration/60;
- $('igRouteResult').innerHTML='<div class="irangard-route-head"><span>مسیر پیشنهادی جاده‌ای</span><b>✓ محاسبه شد</b></div><div class="irangard-metrics"><div><strong>'+fmt.format(km)+'</strong><small>کیلومتر</small></div><div><strong>'+fmt.format(min<60?min:min/60)+'</strong><small>'+(min<60?'دقیقه':'ساعت تقریبی')+'</small></div><div><strong>'+fmt.format(c.liters)+'</strong><small>لیتر سوخت یک‌طرفه</small></div></div><div class="irangard-cost"><span>هزینه تخمینی سوخت یک‌طرفه</span><strong>'+fmt.format(Math.round(c.cost))+' تومان</strong><small>رفت‌وبرگشت: حدود '+fmt.format(Math.round(c.cost*2))+' تومان</small></div><div class="irangard-actions"><button type="button" id="igOpenRoute">بازکردن مسیر در نقشه ↗</button><button type="button" id="igSaveTrip">ذخیره این سفر</button></div><small class="irangard-route-disclaimer">زمان، تخمینی و بدون داده زنده ترافیک است. هزینه سوخت با مقادیر تنظیم‌شده محاسبه شده است.</small><section class="ig-attractions"><div class="ig-attractions-heading"><div><span>کشف در امتداد مسیر</span><h3>جاذبه‌های نزدیک راه</h3><p>فقط مکان‌های تاریخی و گردشگری در حریم ۲٫۵ کیلومتری هندسه واقعی مسیر نمایش داده می‌شوند؛ جاذبه‌های داخل شهر مبدأ حذف شده‌اند.</p></div><span class="ig-attraction-icon">🏛️</span></div><div id="igAttractions" class="ig-attractions-grid"><div class="irangard-empty">در حال آماده‌سازی جست‌وجوی جاذبه‌ها…</div></div></section>';
+ $('igRouteResult').innerHTML='<div class="irangard-route-head"><span>مسیر پیشنهادی جاده‌ای</span><b>✓ محاسبه شد</b></div><div class="irangard-metrics"><div><strong>'+fmt.format(km)+'</strong><small>کیلومتر</small></div><div><strong>'+fmt.format(min<60?min:min/60)+'</strong><small>'+(min<60?'دقیقه':'ساعت تقریبی')+'</small></div><div><strong>'+fmt.format(c.liters)+'</strong><small>لیتر سوخت یک‌طرفه</small></div></div><div class="irangard-cost"><span>هزینه تخمینی سوخت یک‌طرفه</span><strong>'+fmt.format(Math.round(c.cost))+' تومان</strong><small>رفت‌وبرگشت: حدود '+fmt.format(Math.round(c.cost*2))+' تومان</small></div><div class="irangard-actions"><button type="button" id="igOpenRoute">بازکردن مسیر در نقشه ↗</button><button type="button" id="igSaveTrip">ذخیره این سفر</button></div><small class="irangard-route-disclaimer">زمان، تخمینی و بدون داده زنده ترافیک است. هزینه سوخت با مقادیر تنظیم‌شده محاسبه شده است.</small><section class="ig-attractions"><div class="ig-attractions-heading"><div><span>کشف در امتداد مسیر</span><h3>جاذبه‌های نزدیک راه</h3><p>فقط مکان‌های تاریخی و گردشگری در حریم ۵۰ کیلومتری هندسه واقعی مسیر نمایش داده می‌شوند؛ جاذبه‌های داخل شهر مبدأ حذف شده‌اند.</p></div><span class="ig-attraction-icon">🏛️</span></div><div id="igAttractions" class="ig-attractions-grid"><div class="irangard-empty">در حال آماده‌سازی جست‌وجوی جاذبه‌ها…</div></div></section>';
  $('igRouteResult').classList.remove('hidden');
  $('igSaveTrip').addEventListener('click',saveTrip);
  $('igOpenRoute').addEventListener('click',()=>openExternal(mapsLink(data.origin,data.destination)));
