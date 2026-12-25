@@ -379,7 +379,7 @@ function showMarketSection(section){
  if(target==='realestate'&&window.MarketRealEstate&&typeof window.MarketRealEstate.load==='function')window.MarketRealEstate.load();
  window.scrollTo({top:0,behavior:'smooth'});
 }
-function show(v){if(v==='map'&&window.MapUI)MapUI.stop();view=v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('hidden',x.dataset.v!==v));
+function show(v){if(view==='imageQuiz'&&v!=='imageQuiz'&&window.ImageQuiz)window.ImageQuiz.stop();if(v==='map'&&window.MapUI)MapUI.stop();view=v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('hidden',x.dataset.v!==v));
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===NAV[v]));
  if(v==='market')showMarketSection('home');
  if(v==='wiki'){ $('wikiList').innerHTML='<p class="muted">در حال بارگذاری دانشنامه…</p>';ensureWiki().then(()=>{if(view==='wiki'){buildWikiCats();renderWiki()}}).catch(()=>{$('wikiList').innerHTML='<p class="muted err">بارگذاری دانشنامه ناموفق بود؛ دوباره وارد این بخش شو.</p>'})}
