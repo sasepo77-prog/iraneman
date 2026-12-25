@@ -46,6 +46,7 @@
 <button class="route-card history" data-category="history"><span class="route-icon">🏛️</span><span class="route-title">تاریخ و تمدن</span><small>از ایران باستان تا امروز</small><b>شروع ←</b></button>
 <button class="route-card nature" data-category="nature"><span class="route-icon">🏞️</span><span class="route-title">جغرافیا و طبیعت</span><small>استان‌ها و شگفتی‌ها</small><b>شروع ←</b></button>
 <button class="route-card culture" data-category="culture"><span class="route-icon">🧠</span><span class="route-title">فرهنگ و مشاهیر</span><small>هنر، آیین‌ها و چهره‌های شاخص</small><b>شروع ←</b></button>
+<button class="route-card image-quiz-entry" type="button" data-go="imageQuiz"><span class="route-icon">🖼️</span><span class="route-title">حدس تصویر</span><small>جاذبه‌های دیدنی ایران را بشناس</small><b>بازی کن ←</b></button>
 </section>
 <section class="feature-card card" id="tipCard"><div class="feature-icon">💡</div><div><span class="eyebrow">دانستنی روز</span><p id="tipText"></p></div></section>
 <section class="feature-card card" id="goEdu"><div class="feature-icon">🗺️</div><div><span class="eyebrow">راهنمای ۳۱ استان</span><h3>ایران را کشف کن</h3><p>جاذبه‌ها، آداب‌ورسوم، مشاهیر و طبیعت</p></div><b>←</b></section>
@@ -54,6 +55,21 @@
 <button class="feature-card card toolbox-entry" type="button" data-go="toolbox"><div class="feature-icon">🧰</div><div><span class="eyebrow">ابزارهای روزمره و مهندسی</span><h3>جعبه‌ابزار ایران‌من</h3><p>۲۰ ابزار کاربردی؛ سریع، فارسی و تا حد امکان آفلاین</p></div><b>←</b></button>
 </main>
 
+<section id="imageQuizView" data-v="imageQuiz" class="hidden">
+<div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">چالش تصویری ایران</span><h2>حدس تصویر</h2></div></div>
+<div class="image-quiz-intro"><span>🧭</span><div><strong>ایران را از روی تصویر بشناس!</strong><p>تصویر یک جاذبه تاریخی یا گردشگری را ببین و نام درست آن را از میان چهار گزینه انتخاب کن.</p></div></div>
+<div class="image-quiz-stats"><div><small>پرسش</small><strong id="imageQuizCount">۰ / ۱۰</strong></div><div><small>پاسخ درست</small><strong id="imageQuizScore">۰</strong></div><div><small>استان</small><strong id="imageQuizProvince">—</strong></div></div>
+<div class="image-quiz-card" id="imageQuizCard">
+<div class="image-quiz-loading" id="imageQuizLoading">در حال دریافت تصویر از ویکی‌پدیای فارسی…</div>
+<img id="imageQuizPhoto" alt="تصویر جاذبه گردشگری؛ نام مکان را حدس بزن" hidden>
+<div class="image-quiz-question"><span>این مکان دیدنی کجاست؟</span><small id="imageQuizHint">از میان چهار گزینه انتخاب کن</small></div>
+<div class="image-quiz-options" id="imageQuizOptions"></div>
+<div class="image-quiz-feedback" id="imageQuizFeedback" aria-live="polite"></div>
+<div class="image-quiz-source"><a id="imageQuizSource" href="#" target="_blank" rel="noopener noreferrer" hidden>مشاهده مقاله و تصویر در ویکی‌پدیا ↗</a></div>
+<button id="imageQuizNext" class="primary-btn image-quiz-next" type="button" disabled>پرسش بعدی ←</button>
+</div>
+<div class="image-quiz-footer"><small>تصاویر از مقاله‌های ویکی‌پدیای فارسی بارگیری می‌شوند. برای نمایش تصویر، اتصال اینترنت لازم است.</small><button id="imageQuizRestart" type="button">شروع دوباره</button></div>
+</section>
 <section id="iranHistoryView" data-v="iranHistory" class="hidden">
 <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">گاه‌شمار فرمانروایی</span><h2>تاریخ ایران</h2></div></div>
 <div class="iran-history-intro"><span class="iran-history-seal">✦</span><h3>روایت پیوسته تاریخ ایران</h3><p>از حکومت‌های کهن فلات ایران تا جمهوری اسلامی؛ برای مطالعه هر دودمان یا دوره، روی نام آن بزنید تا مقاله فارسی ویکی‌پدیا باز شود.</p><small>توجه: تاریخ‌ها تقریبی‌اند. برخی حکومت‌ها هم‌زمان یا منطقه‌ای بوده‌اند؛ بنابراین ترتیب فهرست بر پایه زمان آغاز تقریبی آن‌هاست، نه لزوماً جانشینی مستقیم.</small></div>
@@ -310,6 +326,7 @@
 <script src="modules/market-real-estate.js?v=5"></script>
 <script src="modules/nearby-places.js?v=4"></script>
 <script src="modules/toolbox.js?v=2"></script>
+<script src="modules/image-quiz.js?v=1"></script>
 <script>
 (function () {
   'use strict';
