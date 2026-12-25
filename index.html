@@ -361,7 +361,7 @@
       document.getElementById('cfNo').click();
     } else if (window.App) {
       var view = currentView();
-      if (view === 'market' && window.App.backMarket) { window.App.backMarket(); } else { var previous = { market: 'home', wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home', iranHistory: 'home', nearbyPlaces: 'home', toolbox: 'home' };
+      if (view === 'market' && window.App.backMarket) { window.App.backMarket(); } else { var previous = { market: 'home', wikiDetail: 'wiki', detail: 'map', map: 'home', wiki: 'home', battle: 'home', profile: 'home', iranHistory: 'home', nearbyPlaces: 'home', toolbox: 'home', imageQuiz: 'home' };
       if (previous[view]) window.App.show(previous[view]); }
     }
     window.setTimeout(syncBackButton, 0);
