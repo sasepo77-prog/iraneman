@@ -44,6 +44,21 @@ function nearestRouteDistance(point,coords){
  for(let i=1;i<coords.length;i++)best=Math.min(best,pointSegmentDistance(point,coords[i-1],coords[i]));
  return best;
 }
+// جایگاه هر جاذبه روی طول مسیر؛ نزدیک‌ترین قطعه مسیر تعیین‌کننده ترتیب است.
+function routeProgress(point,coords){
+ let bestDistance=Infinity,bestProgress=0,progress=0;
+ for(let i=1;i<coords.length;i++){
+  const a=coords[i-1],b=coords[i],lat0=point[1]*Math.PI/180;
+  const sx=Math.cos(lat0)*111320,sy=110540;
+  const px=(point[0]-a[0])*sx,py=(point[1]-a[1])*sy;
+  const bx=(b[0]-a[0])*sx,by=(b[1]-a[1])*sy;
+  const den=bx*bx+by*by,t=den?Math.max(0,Math.min(1,(px*bx+py*by)/den)):0;
+  const d=Math.hypot(px-t*bx,py-t*by),segmentLength=distance(a,b);
+  if(d<bestDistance){bestDistance=d;bestProgress=progress+t*segmentLength;}
+  progress+=segmentLength;
+ }
+ return {distance:bestDistance,progress:bestProgress};
+}
 // نمونه‌برداری بر مبنای طول واقعی مسیر، نه تعداد نامنظم رأس‌های GeoJSON.
 function sampleRoute(coords,spacing=4500){
  if(!Array.isArray(coords)||coords.length<2)return [];
@@ -124,17 +139,17 @@ async function fetchAttractions(coords,token,origin){
   if(/cemetery|grave_yard|burial_ground|قبرستان|گورستان/i.test([historicType,t.landuse,t.amenity,tourismType,name].join(' ')))continue;
   const lat=Number(el.lat??el.center?.lat),lon=Number(el.lon??el.center?.lon);
   if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
-  const point=[lon,lat],d=nearestRouteDistance(point,coords);
+  const point=[lon,lat],routePosition=routeProgress(point,coords),d=routePosition.distance;
   if(d>SEARCH_RADIUS)continue;
   if(boundary&&insideBoundary(point,boundary))continue;
   if(!boundary&&origin&&distance(point,[origin.lon,origin.lat])<fallbackOriginRadius)continue;
   const key=(t.wikidata||wiki||name.trim().toLowerCase())+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);
   if(seen.has(key))continue;seen.add(key);
   let kind=isNatural?'جاذبه طبیعی مشهور':isHistoric?'اثر تاریخی شناخته‌شده':tourismType==='museum'?'موزه شناخته‌شده':tourismType==='viewpoint'?'چشم‌انداز گردشگری':tourismType==='zoo'?'باغ‌وحش':'جاذبه گردشگری شناخته‌شده';
-  items.push({name,lat,lon,distance:d,kind,description:t['description:fa']||t.description||'',wikidata:t.wikidata||'',wikipedia:t.wikipedia||t['wikipedia:fa']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
+  items.push({name,lat,lon,distance:d,routeProgress:routePosition.progress,kind,description:t['description:fa']||t.description||'',wikidata:t.wikidata||'',wikipedia:t.wikipedia||t['wikipedia:fa']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
  }
  // نزدیک‌ترین جاذبه‌های معتبر به خط مسیر؛ از عوارض فاقد پشتوانه دانشنامه‌ای صرف‌نظر می‌شود.
- return items.sort((a,b)=>a.distance-b.distance).slice(0,18);
+ return items.sort((a,b)=>a.routeProgress-b.routeProgress||a.distance-b.distance).slice(0,18);
 }
 async function commonsImage(name){
  try{
