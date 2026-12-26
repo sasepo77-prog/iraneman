@@ -44,22 +44,6 @@ function nearestRouteDistance(point,coords){
  for(let i=1;i<coords.length;i++)best=Math.min(best,pointSegmentDistance(point,coords[i-1],coords[i]));
  return best;
 }
-// جایگاه جاذبه در امتداد مسیر؛ مقدار progress فاصله تجمعی از مبدأ است.
-function routeProgress(point,coords){
- let best=Infinity,progress=0,walked=0;
- for(let i=1;i<coords.length;i++){
-  const a=coords[i-1],b=coords[i],lat0=point[1]*Math.PI/180;
-  const sx=Math.cos(lat0)*111320,sy=110540;
-  const px=(point[0]-a[0])*sx,py=(point[1]-a[1])*sy;
-  const bx=(b[0]-a[0])*sx,by=(b[1]-a[1])*sy;
-  const len=distance(a,b),den=bx*bx+by*by;
-  const t=den?Math.max(0,Math.min(1,(px*bx+py*by)/den)):0;
-  const d=Math.hypot(px-t*bx,py-t*by);
-  if(d<best){best=d;progress=walked+t*len;}
-  walked+=len;
- }
- return {distance:best,progress};
-}
 // نمونه‌برداری بر مبنای طول واقعی مسیر، نه تعداد نامنظم رأس‌های GeoJSON.
 function sampleRoute(coords,spacing=4500){
  if(!Array.isArray(coords)||coords.length<2)return [];
@@ -100,7 +84,7 @@ function originCityLabel(origin){
  return a.city||a.town||a.municipality||a.village||a.county||'شهر مبدأ';
 }
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-async function fetchAttractions(coords,token,origin,destination){
+async function fetchAttractions(coords,token,origin){
  // جست‌وجو در کریدور ۵۰ کیلومتری؛ نمونه‌ها بر مبنای طول واقعی مسیر هر ۲۰ کیلومتر.
  // برای جلوگیری از نمایش عوارض عادی OSM، فقط مکان‌های دارای پیوند دانشنامه‌ای معتبر پذیرفته می‌شوند.
  const SEARCH_RADIUS=50000,points=sampleRoute(coords,20000);
@@ -118,8 +102,7 @@ async function fetchAttractions(coords,token,origin,destination){
  if(!data)throw lastError||Error('سرویس مکان‌یابی پاسخ‌گو نیست.');
  if(token!==attractionToken)return [];
  const seen=new Set(),items=[],boundary=origin?.boundary;
- // شهر مبدأ را حتی اگر Nominatim مرز شهری نداد، با حریم ۲۲ کیلومتری حذف کن؛ رباط‌کریم و پرند بیرون این حریم باقی می‌مانند.
- const ORIGIN_EXCLUSION_RADIUS=22000;
+ const fallbackOriginRadius=boundary?0:5000;
  const allowedHistoric=new Set(['castle','archaeological_site','monument','memorial','fort','ruins','manor','city_gate','battlefield','palace','aqueduct','bridge','wayside_shrine']);
  const allowedNatural=new Set(['waterfall','cave_entrance','peak','volcano','hot_spring','spring','beach','canyon','cliff','rock','glacier','geyser']);
  for(const el of data.elements||[]){
@@ -141,17 +124,17 @@ async function fetchAttractions(coords,token,origin,destination){
   if(/cemetery|grave_yard|burial_ground|قبرستان|گورستان/i.test([historicType,t.landuse,t.amenity,tourismType,name].join(' ')))continue;
   const lat=Number(el.lat??el.center?.lat),lon=Number(el.lon??el.center?.lon);
   if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
-  const point=[lon,lat],routePos=routeProgress(point,coords),d=routePos.distance;
+  const point=[lon,lat],d=nearestRouteDistance(point,coords);
   if(d>SEARCH_RADIUS)continue;
   if(boundary&&insideBoundary(point,boundary))continue;
-  if(origin&&distance(point,[origin.lon,origin.lat])<ORIGIN_EXCLUSION_RADIUS)continue;
+  if(!boundary&&origin&&distance(point,[origin.lon,origin.lat])<fallbackOriginRadius)continue;
   const key=(t.wikidata||wiki||name.trim().toLowerCase())+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);
   if(seen.has(key))continue;seen.add(key);
   let kind=isNatural?'جاذبه طبیعی مشهور':isHistoric?'اثر تاریخی شناخته‌شده':tourismType==='museum'?'موزه شناخته‌شده':tourismType==='viewpoint'?'چشم‌انداز گردشگری':tourismType==='zoo'?'باغ‌وحش':'جاذبه گردشگری شناخته‌شده';
-  items.push({name,lat,lon,distance:d,routeProgress:routePos.progress,kind,description:t['description:fa']||t.description||'',wikidata:t.wikidata||'',wikipedia:t.wikipedia||t['wikipedia:fa']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
+  items.push({name,lat,lon,distance:d,kind,description:t['description:fa']||t.description||'',wikidata:t.wikidata||'',wikipedia:t.wikipedia||t['wikipedia:fa']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
  }
- // ترتیب نمایش فقط بر اساس پیشروی روی مسیر است: از مبدأ به مقصد، نه فاصله شعاعی از تهران.
- return items.sort((a,b)=>a.routeProgress-b.routeProgress).slice(0,18);
+ // نزدیک‌ترین جاذبه‌های معتبر به خط مسیر؛ از عوارض فاقد پشتوانه دانشنامه‌ای صرف‌نظر می‌شود.
+ return items.sort((a,b)=>a.distance-b.distance).slice(0,18);
 }
 async function commonsImage(name){
  try{
@@ -175,7 +158,7 @@ async function loadAttractions(data){
  box.innerHTML='<div class="irangard-empty">در حال جست‌وجوی آثار تاریخی و جاذبه‌های گردشگری نزدیک مسیر…</div>';
  if(coords.length<2){box.innerHTML='<div class="irangard-empty">هندسه مسیر برای جست‌وجوی جاذبه‌ها در دسترس نیست.</div>';return;}
  try{
-  const items=await fetchAttractions(coords,token,data.origin,data.destination);if(token!==attractionToken)return;
+  const items=await fetchAttractions(coords,token,data.origin);if(token!==attractionToken)return;
   if(!items.length){attractionCards([],token);return;}
   attractionCards(items,token);
   box.insertAdjacentHTML('afterbegin','<p class="ig-attraction-count">'+fmt.format(items.length)+' مکان نزدیک مسیر پیدا شد؛ فاصله از قطعات واقعی مسیر حداکثر ۵۰ کیلومتر است و جاذبه‌های شهر مبدأ نمایش داده نمی‌شوند.</p>');
