@@ -6,11 +6,15 @@ on:
     paths:
       - "data/questions.json"
       - "tools/audit_questions.py"
+      - "tools/strict_question_gate.py"
+      - "tests/test_strict_question_gate.py"
       - ".github/workflows/question-audit.yml"
   pull_request:
     paths:
       - "data/questions.json"
       - "tools/audit_questions.py"
+      - "tools/strict_question_gate.py"
+      - "tests/test_strict_question_gate.py"
       - ".github/workflows/question-audit.yml"
 
 permissions:
@@ -30,6 +34,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run read-only audit
         run: python tools/audit_questions.py --input data/questions.json --out-dir audit-output
+      - name: Enforce zero answer leakage
+        run: python tools/strict_question_gate.py --input data/questions.json --json-out audit-output/answer-leaks.json --fail-on-leaks
       - name: Upload reports
         uses: actions/upload-artifact@v4
         with:
