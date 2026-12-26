@@ -44,7 +44,7 @@ function nearestRouteDistance(point,coords){
  for(let i=1;i<coords.length;i++)best=Math.min(best,pointSegmentDistance(point,coords[i-1],coords[i]));
  return best;
 }
-// موقعیت طولی جاذبه روی مسیر (chainage)، بر حسب متر از مبدأ مسیر.
+// جایگاه جاذبه در امتداد مسیر؛ مقدار progress فاصله تجمعی از مبدأ است.
 function routeProgress(point,coords){
  let best=Infinity,progress=0,walked=0;
  for(let i=1;i<coords.length;i++){
@@ -52,7 +52,7 @@ function routeProgress(point,coords){
   const sx=Math.cos(lat0)*111320,sy=110540;
   const px=(point[0]-a[0])*sx,py=(point[1]-a[1])*sy;
   const bx=(b[0]-a[0])*sx,by=(b[1]-a[1])*sy;
-  const len=Math.hypot(bx,by),den=bx*bx+by*by;
+  const len=distance(a,b),den=bx*bx+by*by;
   const t=den?Math.max(0,Math.min(1,(px*bx+py*by)/den)):0;
   const d=Math.hypot(px-t*bx,py-t*by);
   if(d<best){best=d;progress=walked+t*len;}
@@ -117,8 +117,9 @@ async function fetchAttractions(coords,token,origin,destination){
  for(const endpoint of OVERPASS){try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();break;}catch(e){lastError=e;}}
  if(!data)throw lastError||Error('سرویس مکان‌یابی پاسخ‌گو نیست.');
  if(token!==attractionToken)return [];
- const seen=new Set(),items=[],boundary=origin?.boundary,destinationBoundary=destination?.boundary;
- const fallbackOriginRadius=boundary?0:5000;
+ const seen=new Set(),items=[],boundary=origin?.boundary;
+ // شهر مبدأ را حتی اگر Nominatim مرز شهری نداد، با حریم ۲۲ کیلومتری حذف کن؛ رباط‌کریم و پرند بیرون این حریم باقی می‌مانند.
+ const ORIGIN_EXCLUSION_RADIUS=22000;
  const allowedHistoric=new Set(['castle','archaeological_site','monument','memorial','fort','ruins','manor','city_gate','battlefield','palace','aqueduct','bridge','wayside_shrine']);
  const allowedNatural=new Set(['waterfall','cave_entrance','peak','volcano','hot_spring','spring','beach','canyon','cliff','rock','glacier','geyser']);
  for(const el of data.elements||[]){
@@ -143,15 +144,14 @@ async function fetchAttractions(coords,token,origin,destination){
   const point=[lon,lat],routePos=routeProgress(point,coords),d=routePos.distance;
   if(d>SEARCH_RADIUS)continue;
   if(boundary&&insideBoundary(point,boundary))continue;
-  if(!boundary&&origin&&distance(point,[origin.lon,origin.lat])<fallbackOriginRadius)continue;
+  if(origin&&distance(point,[origin.lon,origin.lat])<ORIGIN_EXCLUSION_RADIUS)continue;
   const key=(t.wikidata||wiki||name.trim().toLowerCase())+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);
   if(seen.has(key))continue;seen.add(key);
   let kind=isNatural?'جاذبه طبیعی مشهور':isHistoric?'اثر تاریخی شناخته‌شده':tourismType==='museum'?'موزه شناخته‌شده':tourismType==='viewpoint'?'چشم‌انداز گردشگری':tourismType==='zoo'?'باغ‌وحش':'جاذبه گردشگری شناخته‌شده';
-  const inDestinationCity=destinationBoundary?insideBoundary(point,destinationBoundary):(destination&&distance(point,[destination.lon,destination.lat])<=5000);
-  items.push({name,lat,lon,distance:d,routeProgress:routePos.progress,inDestinationCity,kind,description:t['description:fa']||t.description||'',wikidata:t.wikidata||'',wikipedia:t.wikipedia||t['wikipedia:fa']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
+  items.push({name,lat,lon,distance:d,routeProgress:routePos.progress,kind,description:t['description:fa']||t.description||'',wikidata:t.wikidata||'',wikipedia:t.wikipedia||t['wikipedia:fa']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
  }
- // نزدیک‌ترین جاذبه‌های معتبر به خط مسیر؛ از عوارض فاقد پشتوانه دانشنامه‌ای صرف‌نظر می‌شود.
- return items.sort((a,b)=>Number(a.inDestinationCity)-Number(b.inDestinationCity)||a.routeProgress-b.routeProgress).slice(0,18);
+ // ترتیب نمایش فقط بر اساس پیشروی روی مسیر است: از مبدأ به مقصد، نه فاصله شعاعی از تهران.
+ return items.sort((a,b)=>a.routeProgress-b.routeProgress).slice(0,18);
 }
 async function commonsImage(name){
  try{
@@ -167,7 +167,7 @@ async function enrichImages(items,token){
 function attractionCards(items,token){
  window.__igAttractionItems=items;
  const box=$('igAttractions');if(!items.length){box.innerHTML='<div class="irangard-empty">در محدوده نزدیک این مسیر، جاذبه ثبت‌شده‌ای پیدا نشد. می‌توانی مسیر دیگری را امتحان کنی.</div>';return;}
- box.innerHTML=items.map((x,i)=>'<article class="ig-attraction-card"><div class="ig-attraction-image">'+(x.image?'<img loading="lazy" src="'+esc(x.image)+'" alt="'+esc(x.name)+'">':'<span>🏛️</span>')+'</div><div class="ig-attraction-body"><span class="ig-attraction-kind">'+esc(x.kind)+'</span><h4>'+esc(x.name)+'</h4><p>'+fmt.format(x.distance/1000)+' کیلومتر فاصله مستقیم از مسیر'+(x.inDestinationCity?' · شهر مقصد':'')+'</p><div class="ig-attraction-actions"><button type="button" data-ig-route="'+i+'">مسیریابی تا اینجا ↗</button><a href="'+esc(x.osm)+'" target="_blank" rel="noopener noreferrer">اطلاعات مکان</a></div></div></article>').join('');
+ box.innerHTML=items.map((x,i)=>'<article class="ig-attraction-card"><div class="ig-attraction-image">'+(x.image?'<img loading="lazy" src="'+esc(x.image)+'" alt="'+esc(x.name)+'">':'<span>🏛️</span>')+'</div><div class="ig-attraction-body"><span class="ig-attraction-kind">'+esc(x.kind)+'</span><h4>'+esc(x.name)+'</h4><p>'+fmt.format(x.distance/1000)+' کیلومتر فاصله مستقیم از مسیر</p><div class="ig-attraction-actions"><button type="button" data-ig-route="'+i+'">مسیریابی تا اینجا ↗</button><a href="'+esc(x.osm)+'" target="_blank" rel="noopener noreferrer">اطلاعات مکان</a></div></div></article>').join('');
  box.dataset.token=String(token);
 }
 async function loadAttractions(data){
