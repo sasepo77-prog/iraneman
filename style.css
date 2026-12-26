@@ -3579,3 +3579,13 @@ html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
 
 /* ایران‌گرد: کارت‌های جاذبه در حریم مسیر */
 .irangard-actions button{cursor:pointer}.ig-attractions{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.ig-attractions-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.ig-attractions-heading>div>span{font-size:9px;color:#edc77f}.ig-attractions-heading h3{margin:5px 0;font-size:16px}.ig-attractions-heading p{margin:0;color:var(--muted);font-size:9px;line-height:1.9}.ig-attraction-icon{font-size:26px}.ig-attractions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ig-attraction-count{grid-column:1/-1;color:#9fe0bb;font-size:10px;margin:0 0 3px}.ig-attraction-card{overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(5,18,31,.55);min-width:0}.ig-attraction-image{height:112px;display:grid;place-items:center;background:linear-gradient(135deg,#203b50,#102235);color:#e6c27f;font-size:35px}.ig-attraction-image img{width:100%;height:100%;object-fit:cover;display:block}.ig-attraction-body{padding:9px}.ig-attraction-kind{font-size:8px;color:#edc77f}.ig-attraction-body h4{font-size:11px;line-height:1.8;margin:4px 0;min-height:38px}.ig-attraction-body p{font-size:8px;color:var(--muted);margin:3px 0 9px}.ig-attraction-actions{display:grid;grid-template-columns:1fr;gap:6px}.ig-attraction-actions button,.ig-attraction-actions a{display:grid;place-items:center;min-height:34px;padding:6px;border:1px solid rgba(232,190,103,.25);border-radius:8px;background:#72552f;color:#fff;text-decoration:none;font:inherit;font-size:9px}.ig-attraction-actions a{background:#19364c;border-color:rgba(255,255,255,.12)}@media(min-width:620px){.ig-attractions-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:350px){.ig-attractions-grid{grid-template-columns:1fr}}
+
+
+/* West Azerbaijan provincial reference sections */
+.province-tradition-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+.province-tradition-item{min-width:0;padding:14px;border:1px solid var(--border,#d9e0e8);border-radius:14px;background:var(--card,#fff);display:flex;flex-direction:column;gap:7px}
+.province-tradition-item strong{font-size:.96rem;line-height:1.7}
+.province-tradition-item small,.province-tradition-item span{color:var(--muted,#667085);font-size:.78rem;line-height:1.8}
+.province-tradition-item p{margin:0;font-size:.86rem;line-height:1.9}
+.province-tradition-item a{align-self:flex-start;font-size:.8rem;color:var(--accent,#2563eb);text-decoration:none;margin-top:3px}
+.province-traditions,.province-county-coverage{margin-top:16px}
