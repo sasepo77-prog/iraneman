@@ -90,15 +90,40 @@ function originCityLabel(origin){
 }
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 async function fetchAttractions(coords,token,origin){
- const radius=50000,points=sampleRoute(coords,20000),clauses=points.map(p=>{const a='nwr(around:'+radius+','+p[1]+','+p[0]+')';return a+'[historic];'+a+'[tourism~"^(attraction|museum|viewpoint|artwork|theme_park|zoo)$"];'+a+'[natural~"^(waterfall|cave_entrance|peak|volcano|hot_spring|spring|beach|canyon|cliff|rock|glacier|geyser)$"];'+a+'[leisure~"^(nature_reserve|park)$"];'+a+'[boundary=protected_area];';}).join('');
+ const radius=35000,points=sampleRoute(coords,15000),clauses=points.map(p=>{const a='nwr(around:'+radius+','+p[1]+','+p[0]+')';return a+'[historic~"^(castle|archaeological_site|monument|memorial|fort|ruins|manor|city_gate|battlefield|palace|aqueduct|bridge|wayside_shrine)$"];'+a+'[tourism~"^(attraction|museum|viewpoint|theme_park)$"];'+a+'[natural~"^(waterfall|cave_entrance|peak|volcano|hot_spring|spring|beach|canyon|cliff|rock|glacier|geyser)$"];'+a+'[leisure~"^(nature_reserve)$"];'+a+'[boundary=protected_area];';}).join('');
  const q='[out:json][timeout:90];('+clauses+');out center tags;';let data=null,last=null;for(const endpoint of OVERPASS){try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();break;}catch(x){last=x;}}
  if(!data)throw last||Error('سرویس مکان‌یابی پاسخ‌گو نیست');if(token!==attractionToken)return [];
  const seen=new Set(),items=[],boundary=origin?.boundary,ah=new Set(['castle','archaeological_site','monument','memorial','fort','ruins','manor','city_gate','battlefield','palace','aqueduct','bridge','wayside_shrine']),an=new Set(['waterfall','cave_entrance','peak','volcano','hot_spring','spring','beach','canyon','cliff','rock','glacier','geyser']);
- for(const f of data.elements||[]){const t=f.tags||{},name=t['name:fa']||t.name||t['name:en']||t.official_name;if(!name)continue;const h=t.historic||'',tour=t.tourism||'',nat=t.natural||'',leis=t.leisure||'',historic=ah.has(h),tourism=['attraction','museum','viewpoint','artwork','theme_park','zoo'].includes(tour),natural=an.has(nat),isProtected=t.boundary==='protected_area'||leis==='nature_reserve';if(!historic&&!tourism&&!natural&&!isProtected)continue;if(['cemetery','grave_yard','burial_ground'].some(v=>[h,t.landuse,t.amenity,tour].includes(v))||name.includes('قبرستان')||name.includes('گورستان'))continue;const lat=Number(f.lat??f.center?.lat),lon=Number(f.lon??f.center?.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;const d=nearestRouteDistance([lon,lat],coords);if(d>radius||(boundary&&insideBoundary([lon,lat],boundary))||(!boundary&&origin&&distance([lon,lat],[origin.lon,origin.lat])<5000))continue;const wd=t.wikidata||'',wp=t.wikipedia||t['wikipedia:fa']||'',key=(wd||wp||name)+'|'+lat.toFixed(4);if(seen.has(key))continue;seen.add(key);items.push({name,lat,lon,distance:d,wikidata:wd,wikipedia:wp,kind:natural?'جاذبه طبیعی':historic?'اثر تاریخی':tour==='museum'?'موزه':'جاذبه گردشگری',articleTitle:'',description:'',image:''});}
+ for(const f of data.elements||[]){const t=f.tags||{},h=t.historic||'',tour=t.tourism||'',nat=t.natural||'',leis=t.leisure||'',historic=ah.has(h),tourism=['attraction','museum','viewpoint','theme_park'].includes(tour),natural=an.has(nat),isProtected=t.boundary==='protected_area'||leis==='nature_reserve';if(!historic&&!tourism&&!natural&&!isProtected)continue;if(['cemetery','grave_yard','burial_ground'].some(v=>[h,t.landuse,t.amenity,tour].includes(v)))continue;
+ const name=t['name:fa']||t.name||t['name:en']||t.official_name;if(!name)continue;
+ // Only accept objects explicitly linked to a Persian Wikipedia page or a Wikidata entity.
+ const wd=t.wikidata||'',wp=t.wikipedia||t['wikipedia:fa']||'';if(!wd&&!wp)continue;
+ const lat=Number(f.lat??f.center?.lat),lon=Number(f.lon??f.center?.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+ const d=nearestRouteDistance([lon,lat],coords);if(d>radius||(boundary&&insideBoundary([lon,lat],boundary))||(!boundary&&origin&&distance([lon,lat],[origin.lon,origin.lat])<5000))continue;
+ const key=(wd||wp)+'|'+lat.toFixed(4);if(seen.has(key))continue;seen.add(key);
+ items.push({name,lat,lon,distance:d,wikidata:wd,wikipedia:wp,kind:natural?'جاذبه طبیعی':historic?'اثر تاریخی':tour==='museum'?'موزه':'جاذبه گردشگری',articleTitle:'',description:'',image:''});
+ }
  return items.sort((x,y)=>x.distance-y.distance).slice(0,18);
 }
 async function enrichWikipedia(items,token){
- let i=0;const workers=Array.from({length:3},async()=>{while(i<items.length){const x=items[i++];try{let title='';if(x.wikidata&&x.wikidata[0]==='Q'){const u='https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',ids:x.wikidata,props:'sitelinks',sitefilter:'fawiki',format:'json',origin:'*'}),r=await fetch(u);if(r.ok){const d=await r.json();title=d.entities?.[x.wikidata]?.sitelinks?.fawiki?.title||'';}}if(!title&&x.wikipedia){let raw=x.wikipedia;if(raw.includes('/wiki/'))raw=raw.split('/wiki/').pop();if(raw.startsWith('fa:'))raw=raw.slice(3);try{title=decodeURIComponent(raw).replace(/_/g,' ');}catch(_){title=raw;}}if(!title){const u='https://fa.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',list:'search',srsearch:x.name,srlimit:'1',format:'json',origin:'*'}),r=await fetch(u);if(r.ok)title=(await r.json()).query?.search?.[0]?.title||'';}if(title){const u='https://fa.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',redirects:'1',titles:title,prop:'extracts|pageimages',explaintext:'1',exintro:'1',exchars:'1200',piprop:'thumbnail',pithumbsize:'640'}),r=await fetch(u);if(r.ok){const d=await r.json(),p=Object.values(d.query?.pages||{})[0];if(p&&p.missing===undefined){x.articleTitle=p.title||title;x.description=p.extract||'';x.image=p.thumbnail?.source||'';}}}}catch(_){}if(token!==attractionToken)return;}});await Promise.all(workers);return items.filter(x=>x.articleTitle);
+ let i=0;const workers=Array.from({length:3},async()=>{while(i<items.length){const x=items[i++];try{
+  let title='',entity=null;
+  if(x.wikidata&&x.wikidata[0]==='Q'){
+   const u='https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',ids:x.wikidata,props:'sitelinks|claims',sitefilter:'fawiki',format:'json',origin:'*'}),r=await fetch(u);
+   if(r.ok){const d=await r.json();entity=d.entities?.[x.wikidata]||null;title=entity?.sitelinks?.fawiki?.title||'';}
+   if(entity){const types=(entity.claims?.P31||[]).map(c=>c.mainsnak?.datavalue?.value?.id).filter(Boolean);if(types.includes('Q5')||types.includes('Q13406463'))continue;}
+  }
+  if(!title&&x.wikipedia){let raw=x.wikipedia;if(raw.includes('/wiki/'))raw=raw.split('/wiki/').pop();if(raw.startsWith('fa:'))raw=raw.slice(3);try{title=decodeURIComponent(raw).replace(/_/g,' ');}catch(_){title=raw;}}
+  // No title search fallback: it matched people and list pages to unrelated OSM objects.
+  if(!title||/^فهرست(?:\\s|$)/.test(title)||/^List of\\s/i.test(title))continue;
+  const u='https://fa.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',redirects:'1',titles:title,prop:'extracts|pageimages|pageprops|categories',explaintext:'1',exintro:'1',exchars:'1200',piprop:'thumbnail',pithumbsize:'640',cllimit:'30'}),r=await fetch(u);
+  if(r.ok){const d=await r.json(),p=Object.values(d.query?.pages||{})[0];if(p&&p.missing===undefined){
+   const cats=(p.categories||[]).map(c=>c.title||'').join(' ');
+   const extract=p.extract||'',isPerson=/رده:(افراد|زادگان|درگذشتگان|بازیگران|خوانندگان|سیاستمداران|پادشاهان|نویسندگان|ورزشکاران)/.test(cats),isList=/رده:فهرست|^فهرست(?:\\s|$)/.test((p.title||'')+' '+cats),isDisambig=!!p.pageprops?.disambiguation;
+   if(isPerson||isList||isDisambig||!extract.trim())continue;
+   x.articleTitle=p.title||title;x.description=extract;x.image=p.thumbnail?.source||'';
+  }}
+ }catch(_){}if(token!==attractionToken)return;}});await Promise.all(workers);return items.filter(x=>x.articleTitle);
 }
 function attractionCards(items,token){
  window.__igAttractionItems=items;const box=$('igAttractions');if(!items.length){box.innerHTML='<div class="irangard-empty">برای جاذبه‌های نزدیک مسیر مقاله معتبر فارسی در ویکی‌پدیا پیدا نشد؛ موارد بدون مقاله حذف شدند.</div>';return;}
