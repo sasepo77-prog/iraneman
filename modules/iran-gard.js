@@ -90,99 +90,39 @@ function originCityLabel(origin){
 }
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
 async function fetchAttractions(coords,token,origin){
- // جست‌وجو در کریدور ۵۰ کیلومتری؛ نمونه‌ها بر مبنای طول واقعی مسیر هر ۲۰ کیلومتر.
- // برای جلوگیری از نمایش عوارض عادی OSM، فقط مکان‌های دارای پیوند دانشنامه‌ای معتبر پذیرفته می‌شوند.
- const SEARCH_RADIUS=50000,points=sampleRoute(coords,20000);
- const clauses=points.map(p=>{
-  const around='nwr(around:'+SEARCH_RADIUS+','+p[1]+','+p[0]+')';
-  return around+'[historic];'+
-   around+'[tourism~"^(attraction|museum|viewpoint|artwork|theme_park|zoo)$"];'+
-   around+'[natural~"^(waterfall|cave_entrance|peak|volcano|hot_spring|spring|beach|canyon|cliff|rock|glacier|geyser)$"];'+
-   around+'[leisure~"^(nature_reserve|park)$"];'+
-   around+'[boundary=protected_area];';
- }).join('');
- const q='[out:json][timeout:90];('+clauses+');out center tags;';
- let data=null,lastError=null;
- for(const endpoint of OVERPASS){try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();break;}catch(e){lastError=e;}}
- if(!data)throw lastError||Error('سرویس مکان‌یابی پاسخ‌گو نیست.');
- if(token!==attractionToken)return [];
- const seen=new Set(),items=[],boundary=origin?.boundary;
- const fallbackOriginRadius=boundary?0:5000;
- const allowedHistoric=new Set(['castle','archaeological_site','monument','memorial','fort','ruins','manor','city_gate','battlefield','palace','aqueduct','bridge','wayside_shrine']);
- const allowedNatural=new Set(['waterfall','cave_entrance','peak','volcano','hot_spring','spring','beach','canyon','cliff','rock','glacier','geyser']);
- for(const el of data.elements||[]){
-  const t=el.tags||{},name=t['name:fa']||t.name||t['name:en']||t.official_name;
-  if(!name)continue;
-  // پیوند به ویکی‌پدیا یا شناسه ویکی‌داده شرط شهرت/شناخت‌پذیری است.
-  // قبرستان، گورستان و عوارض عمومی حتی با تگ تاریخی حذف می‌شوند.
-  const wiki=t.wikidata||t.wikipedia||t['wikipedia:fa'];
-  if(!wiki)continue;
-  const historicType=t.historic||'';
-  const tourismType=t.tourism||'';
-  const naturalType=t.natural||'';
-  const leisureType=t.leisure||'';
-  const isHistoric=allowedHistoric.has(historicType);
-  const isTourism=['attraction','museum','viewpoint','artwork','theme_park','zoo'].includes(tourismType);
-  const isNatural=allowedNatural.has(naturalType);
-  const isProtected=t.boundary==='protected_area'||leisureType==='nature_reserve';
-  if(!isHistoric&&!isTourism&&!isNatural&&!isProtected)continue;
-  if(/cemetery|grave_yard|burial_ground|قبرستان|گورستان/i.test([historicType,t.landuse,t.amenity,tourismType,name].join(' ')))continue;
-  const lat=Number(el.lat??el.center?.lat),lon=Number(el.lon??el.center?.lon);
-  if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
-  const point=[lon,lat],d=nearestRouteDistance(point,coords);
-  if(d>SEARCH_RADIUS)continue;
-  if(boundary&&insideBoundary(point,boundary))continue;
-  if(!boundary&&origin&&distance(point,[origin.lon,origin.lat])<fallbackOriginRadius)continue;
-  const key=(t.wikidata||wiki||name.trim().toLowerCase())+'|'+lat.toFixed(4)+'|'+lon.toFixed(4);
-  if(seen.has(key))continue;seen.add(key);
-  let kind=isNatural?'جاذبه طبیعی مشهور':isHistoric?'اثر تاریخی شناخته‌شده':tourismType==='museum'?'موزه شناخته‌شده':tourismType==='viewpoint'?'چشم‌انداز گردشگری':tourismType==='zoo'?'باغ‌وحش':'جاذبه گردشگری شناخته‌شده';
-  items.push({name,lat,lon,distance:d,kind,description:t['description:fa']||t.description||'',wikidata:t.wikidata||'',wikipedia:t.wikipedia||t['wikipedia:fa']||'',osm:'https://www.openstreetmap.org/'+el.type+'/'+el.id});
- }
- // نزدیک‌ترین جاذبه‌های معتبر به خط مسیر؛ از عوارض فاقد پشتوانه دانشنامه‌ای صرف‌نظر می‌شود.
- return items.sort((a,b)=>a.distance-b.distance).slice(0,18);
+ const radius=50000,points=sampleRoute(coords,20000),clauses=points.map(p=>{const a='nwr(around:'+radius+','+p[1]+','+p[0]+')';return a+'[historic];'+a+'[tourism~"^(attraction|museum|viewpoint|artwork|theme_park|zoo)$"];'+a+'[natural~"^(waterfall|cave_entrance|peak|volcano|hot_spring|spring|beach|canyon|cliff|rock|glacier|geyser)$"];'+a+'[leisure~"^(nature_reserve|park)$"];'+a+'[boundary=protected_area];';}).join('');
+ const q='[out:json][timeout:90];('+clauses+');out center tags;';let data=null,last=null;for(const endpoint of OVERPASS){try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();break;}catch(x){last=x;}}
+ if(!data)throw last||Error('سرویس مکان‌یابی پاسخ‌گو نیست');if(token!==attractionToken)return [];
+ const seen=new Set(),items=[],boundary=origin?.boundary,ah=new Set(['castle','archaeological_site','monument','memorial','fort','ruins','manor','city_gate','battlefield','palace','aqueduct','bridge','wayside_shrine']),an=new Set(['waterfall','cave_entrance','peak','volcano','hot_spring','spring','beach','canyon','cliff','rock','glacier','geyser']);
+ for(const f of data.elements||[]){const t=f.tags||{},name=t['name:fa']||t.name||t['name:en']||t.official_name;if(!name)continue;const h=t.historic||'',tour=t.tourism||'',nat=t.natural||'',leis=t.leisure||'',historic=ah.has(h),tourism=['attraction','museum','viewpoint','artwork','theme_park','zoo'].includes(tour),natural=an.has(nat),isProtected=t.boundary==='protected_area'||leis==='nature_reserve';if(!historic&&!tourism&&!natural&&!isProtected)continue;if(['cemetery','grave_yard','burial_ground'].some(v=>[h,t.landuse,t.amenity,tour].includes(v))||name.includes('قبرستان')||name.includes('گورستان'))continue;const lat=Number(f.lat??f.center?.lat),lon=Number(f.lon??f.center?.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;const d=nearestRouteDistance([lon,lat],coords);if(d>radius||(boundary&&insideBoundary([lon,lat],boundary))||(!boundary&&origin&&distance([lon,lat],[origin.lon,origin.lat])<5000))continue;const wd=t.wikidata||'',wp=t.wikipedia||t['wikipedia:fa']||'',key=(wd||wp||name)+'|'+lat.toFixed(4);if(seen.has(key))continue;seen.add(key);items.push({name,lat,lon,distance:d,wikidata:wd,wikipedia:wp,kind:natural?'جاذبه طبیعی':historic?'اثر تاریخی':tour==='museum'?'موزه':'جاذبه گردشگری',articleTitle:'',description:'',image:''});}
+ return items.sort((x,y)=>x.distance-y.distance).slice(0,18);
 }
-async function commonsImage(name){
- try{
-  const u='https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',generator:'search',gsrsearch:name+' Iran',gsrnamespace:'6',gsrlimit:'4',prop:'imageinfo',iiprop:'url',iiurlwidth:'640',format:'json',origin:'*'});
-  const r=await fetch(u);if(!r.ok)return '';const d=await r.json(),pages=Object.values(d.query?.pages||{});
-  const p=pages.find(x=>x.imageinfo?.[0]?.thumburl)||pages[0];return p?.imageinfo?.[0]?.thumburl||p?.imageinfo?.[0]?.url||'';
- }catch(_){return '';}
-}
-async function enrichImages(items,token){
- let index=0;const workers=Array.from({length:3},async()=>{while(index<items.length){const i=index++;items[i].image=await commonsImage(items[i].name);if(token!==attractionToken)return;}});
- await Promise.all(workers);
+async function enrichWikipedia(items,token){
+ let i=0;const workers=Array.from({length:3},async()=>{while(i<items.length){const x=items[i++];try{let title='';if(x.wikidata&&x.wikidata[0]==='Q'){const u='https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',ids:x.wikidata,props:'sitelinks',sitefilter:'fawiki',format:'json',origin:'*'}),r=await fetch(u);if(r.ok){const d=await r.json();title=d.entities?.[x.wikidata]?.sitelinks?.fawiki?.title||'';}}if(!title&&x.wikipedia){let raw=x.wikipedia;if(raw.includes('/wiki/'))raw=raw.split('/wiki/').pop();if(raw.startsWith('fa:'))raw=raw.slice(3);try{title=decodeURIComponent(raw).replace(/_/g,' ');}catch(_){title=raw;}}if(!title){const u='https://fa.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',list:'search',srsearch:x.name,srlimit:'1',format:'json',origin:'*'}),r=await fetch(u);if(r.ok)title=(await r.json()).query?.search?.[0]?.title||'';}if(title){const u='https://fa.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',redirects:'1',titles:title,prop:'extracts|pageimages',explaintext:'1',exintro:'1',exchars:'1200',piprop:'thumbnail',pithumbsize:'640'}),r=await fetch(u);if(r.ok){const d=await r.json(),p=Object.values(d.query?.pages||{})[0];if(p&&p.missing===undefined){x.articleTitle=p.title||title;x.description=p.extract||'';x.image=p.thumbnail?.source||'';}}}}catch(_){}if(token!==attractionToken)return;}});await Promise.all(workers);return items.filter(x=>x.articleTitle);
 }
 function attractionCards(items,token){
- window.__igAttractionItems=items;
- const box=$('igAttractions');if(!items.length){box.innerHTML='<div class="irangard-empty">در محدوده نزدیک این مسیر، جاذبه ثبت‌شده‌ای پیدا نشد. می‌توانی مسیر دیگری را امتحان کنی.</div>';return;}
- box.innerHTML=items.map((x,i)=>'<article class="ig-attraction-card"><div class="ig-attraction-image">'+(x.image?'<img loading="lazy" src="'+esc(x.image)+'" alt="'+esc(x.name)+'">':'<span>🏛️</span>')+'</div><div class="ig-attraction-body"><span class="ig-attraction-kind">'+esc(x.kind)+'</span><h4>'+esc(x.name)+'</h4><p>'+fmt.format(x.distance/1000)+' کیلومتر فاصله مستقیم از مسیر</p><div class="ig-attraction-actions"><button type="button" data-ig-route="'+i+'">مسیریابی تا اینجا ↗</button><a href="'+esc(x.osm)+'" target="_blank" rel="noopener noreferrer">اطلاعات مکان</a></div></div></article>').join('');
- box.dataset.token=String(token);
+ window.__igAttractionItems=items;const box=$('igAttractions');if(!items.length){box.innerHTML='<div class="irangard-empty">برای جاذبه‌های نزدیک مسیر مقاله معتبر فارسی در ویکی‌پدیا پیدا نشد؛ موارد بدون مقاله حذف شدند.</div>';return;}
+ box.innerHTML=items.map((x,i)=>'<article class="ig-attraction-card">'+(x.image?'<div class="ig-attraction-image"><img loading="lazy" src="'+esc(x.image)+'" alt="'+esc(x.articleTitle)+'"></div>':'<div class="ig-attraction-image">🏛️</div>')+'<div class="ig-attraction-body"><span class="ig-attraction-kind">'+esc(x.kind)+' · ویکی‌پدیای فارسی</span><h4>'+esc(x.articleTitle)+'</h4><p>'+esc(x.description.slice(0,260))+(x.description.length>260?'…':'')+'</p><small>'+fmt.format(x.distance/1000)+' کیلومتر فاصله مستقیم از مسیر</small><div class="ig-attraction-actions"><button type="button" data-ig-route="'+i+'">نمایش روی نقشه</button><button type="button" data-ig-wiki="'+i+'">مطالعه مقاله کامل</button></div></div></article>').join('');box.dataset.token=String(token);
 }
 async function loadAttractions(data){
  const token=++attractionToken,box=$('igAttractions'),coords=data.geometry?.coordinates||[];
  box.innerHTML='<div class="irangard-empty">در حال جست‌وجوی آثار تاریخی و جاذبه‌های گردشگری نزدیک مسیر…</div>';
  if(coords.length<2){box.innerHTML='<div class="irangard-empty">هندسه مسیر برای جست‌وجوی جاذبه‌ها در دسترس نیست.</div>';return;}
  try{
-  const items=await fetchAttractions(coords,token,data.origin);if(token!==attractionToken)return;
+  const candidates=await fetchAttractions(coords,token,data.origin);if(token!==attractionToken)return;const items=await enrichWikipedia(candidates,token);if(token!==attractionToken)return;
   if(!items.length){attractionCards([],token);return;}
   attractionCards(items,token);
   box.insertAdjacentHTML('afterbegin','<p class="ig-attraction-count">'+fmt.format(items.length)+' مکان نزدیک مسیر پیدا شد؛ فاصله از قطعات واقعی مسیر حداکثر ۵۰ کیلومتر است و جاذبه‌های شهر مبدأ نمایش داده نمی‌شوند.</p>');
-  await enrichImages(items,token);if(token!==attractionToken)return;attractionCards(items,token);
+
  }catch(e){if(token===attractionToken)box.innerHTML='<div class="irangard-empty">دریافت جاذبه‌های مسیر موقتاً ناموفق بود. مسیر اصلی محاسبه شده است؛ کمی بعد دوباره تلاش کن.</div>';}
 }
-function routeToAttraction(item){
- const destination=item.lat+','+item.lon,url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destination)+'&travelmode=driving';
- const btn=$('igAttractions').querySelector('[data-ig-route="'+Array.from($('igAttractions').querySelectorAll('[data-ig-route]')).findIndex(b=>b.dataset.igRoute===String(item.index))+'"]');
- if(!navigator.geolocation){openExternal(url);return;}
- status('برای مسیریابی تا جاذبه، موقعیت فعلی دریافت می‌شود…');
- navigator.geolocation.getCurrentPosition(p=>openExternal('https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(p.coords.latitude+','+p.coords.longitude)+'&destination='+encodeURIComponent(destination)+'&travelmode=driving'),()=>openExternal(url),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
-}
+function routeToAttraction(item){if(navigator.geolocation){status('در حال دریافت موقعیت برای نمایش مسیر…');navigator.geolocation.getCurrentPosition(p=>window.IranemanInternal?.showMap(p.coords.latitude+','+p.coords.longitude,item.lat+','+item.lon,'مسیریابی تا '+item.name),()=>window.IranemanInternal?.showMap('',item.lat+','+item.lon,'موقعیت جاذبه'),{enableHighAccuracy:true,timeout:12000,maximumAge:60000});}else window.IranemanInternal?.showMap('',item.lat+','+item.lon,'موقعیت جاذبه');}
 function renderRoute(data){
  const c=cost(data.distance/1000),km=data.distance/1000,min=data.duration/60;
  $('igRouteResult').innerHTML='<div class="irangard-route-head"><span>مسیر پیشنهادی جاده‌ای</span><b>✓ محاسبه شد</b></div><div class="irangard-metrics"><div><strong>'+fmt.format(km)+'</strong><small>کیلومتر</small></div><div><strong>'+fmt.format(min<60?min:min/60)+'</strong><small>'+(min<60?'دقیقه':'ساعت تقریبی')+'</small></div><div><strong>'+fmt.format(c.liters)+'</strong><small>لیتر سوخت یک‌طرفه</small></div></div><div class="irangard-cost"><span>هزینه تخمینی سوخت یک‌طرفه</span><strong>'+fmt.format(Math.round(c.cost))+' تومان</strong><small>رفت‌وبرگشت: حدود '+fmt.format(Math.round(c.cost*2))+' تومان</small></div><div class="irangard-actions"><button type="button" id="igOpenRoute">بازکردن مسیر در نقشه ↗</button><button type="button" id="igSaveTrip">ذخیره این سفر</button></div><small class="irangard-route-disclaimer">زمان، تخمینی و بدون داده زنده ترافیک است. هزینه سوخت با مقادیر تنظیم‌شده محاسبه شده است.</small><section class="ig-attractions"><div class="ig-attractions-heading"><div><span>کشف در امتداد مسیر</span><h3>جاذبه‌های نزدیک راه</h3><p>فقط مکان‌های تاریخی و گردشگری در حریم ۵۰ کیلومتری هندسه واقعی مسیر نمایش داده می‌شوند؛ جاذبه‌های داخل شهر مبدأ حذف شده‌اند.</p></div><span class="ig-attraction-icon">🏛️</span></div><div id="igAttractions" class="ig-attractions-grid"><div class="irangard-empty">در حال آماده‌سازی جست‌وجوی جاذبه‌ها…</div></div></section>';
  $('igRouteResult').classList.remove('hidden');
  $('igSaveTrip').addEventListener('click',saveTrip);
- $('igOpenRoute').addEventListener('click',()=>openExternal(mapsLink(data.origin,data.destination)));
+ $('igOpenRoute').addEventListener('click',()=>window.IranemanInternal?.showMap(data.origin.lat+','+data.origin.lon,data.destination.lat+','+data.destination.lon,'نقشه مسیر سفر'));
  loadAttractions(data);
 }
 async function calculate(){
@@ -209,6 +149,6 @@ function handleAttractionClick(e){
  const article=card.closest('.ig-attraction-card'),latlon=article?.dataset?.coords;
  const item=window.__igAttractionItems?.[itemIndex];if(item)routeToAttraction(item);
 }
-function load(){if(!bound){bound=true;$('igCalculate').addEventListener('click',calculate);$('igLocateOrigin').addEventListener('click',locateOrigin);$('igSavedTrips').addEventListener('click',e=>{const b=e.target.closest('[data-ig-remove]');if(b)removeTrip(Number(b.dataset.igRemove));});$('igRouteResult').addEventListener('click',e=>{const b=e.target.closest('[data-ig-route]');if(b){const item=window.__igAttractionItems?.[Number(b.dataset.igRoute)];if(item)routeToAttraction(item);}});}renderSaved();}
+function load(){if(!bound){bound=true;$('igCalculate').addEventListener('click',calculate);$('igLocateOrigin').addEventListener('click',locateOrigin);$('igSavedTrips').addEventListener('click',e=>{const b=e.target.closest('[data-ig-remove]');if(b)removeTrip(Number(b.dataset.igRemove));});$('igRouteResult').addEventListener('click',e=>{const b=e.target.closest('[data-ig-route]');if(b){const item=window.__igAttractionItems?.[Number(b.dataset.igRoute)];if(item)routeToAttraction(item);}const w=e.target.closest('[data-ig-wiki]');if(w){const item=window.__igAttractionItems?.[Number(w.dataset.igWiki)];if(item?.articleTitle)window.IranemanInternal?.showWiki(item.articleTitle);}});}renderSaved();}
 window.IranGard={load,calculate};
 })();
