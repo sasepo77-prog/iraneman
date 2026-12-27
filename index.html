@@ -23,8 +23,14 @@
 <header class="topbar"><div><div class="eyebrow">بازی بزرگ کشف ایران</div><h1>ایران‌من <span>✦</span></h1></div><button class="avatar" id="avatarBtn" aria-label="پروفایل">🧭</button></header>
 
 <main id="homeView" data-v="home">
-<section class="hero card"><div class="hero-copy"><span class="pill">ماجراجویی دانایی</span><h2>ایران را کشف کن؛<br>قهرمان دانایی شو!</h2><p>از تاریخ و تمدن تا طبیعت و فرهنگ؛ هر روز چیز تازه‌ای کشف کن.</p><button class="primary-btn" id="startBtn">شروع ماجراجویی ←</button></div><div class="hero-art"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="map-mark">ایران</div></div></section>
-<section class="stats-grid"><div class="stat card"><span>⭐</span><strong id="points">۰</strong><small>امتیاز کل</small></div><div class="stat card"><span>🏅</span><strong id="level">۱</strong><small>سطح دانایی</small></div><div class="stat card"><span>🔥</span><strong id="streak">۰</strong><small>روز پیاپی</small></div></section>
+<section class="hero card"><div class="hero-copy"><span class="pill">✦ سرزمین دانایی و افتخار</span><h2>ایران را کشف کن؛<br>قهرمان دانایی شو!</h2><p>از تاریخ و تمدن تا طبیعت و فرهنگ؛ هر روز گوشه‌ای تازه از ایران را بشناس.</p><button class="primary-btn" id="startBtn">شروع ماجراجویی <span aria-hidden="true">←</span></button></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="map-mark">ایران</div></div><div class="hero-seal" aria-hidden="true">ایران<br><b>✦</b></div></section>
+<section class="home-block home-stats-block"><div class="home-block-heading"><div><span class="eyebrow">مسیر پیشرفت تو</span><h2>کارنامه دانایی</h2></div><span class="home-block-mark">۰۱</span></div><section class="stats-grid"><div class="stat card"><span>⭐</span><strong id="points">۰</strong><small>امتیاز کل</small></div><div class="stat card"><span>🏅</span><strong id="level">۱</strong><small>سطح دانایی</small></div><div class="stat card"><span>🔥</span><strong id="streak">۰</strong><small>روز پیاپی</small></div></section></section>
+<section class="home-block home-quick-block"><div class="home-block-heading"><div><span class="eyebrow">دسترسی یک‌لمسی</span><h2>از کجا شروع کنیم؟</h2></div><span class="home-block-mark">۰۲</span></div><div class="home-quick-grid">
+<button class="home-quick-card quick-discover" type="button" data-go="map"><span class="home-quick-icon">🗺️</span><strong>کشف ایران</strong><small>استان‌ها و دیدنی‌ها</small><b>←</b></button>
+<button class="home-quick-card quick-battle" type="button" data-go="battle"><span class="home-quick-icon">⚔️</span><strong>نبرد دانایی</strong><small>بازی و رقابت</small><b>←</b></button>
+<button class="home-quick-card quick-economy" type="button" data-go="market"><span class="home-quick-icon">📈</span><strong>نبض اقتصاد</strong><small>بازارهای ایران</small><b>←</b></button>
+<button class="home-quick-card quick-travel" type="button" data-go="iranGard"><span class="home-quick-icon">🧭</span><strong>ایران‌گرد</strong><small>برنامه‌ریزی سفر</small><b>←</b></button>
+</div></section>
 
 <section class="online-ranking-card card" id="onlineRankingCard" aria-live="polite">
   <div class="online-ranking-heading">
@@ -42,7 +48,7 @@
 <section class="progress-card card"><div class="progress-row"><span>پیشرفت تا سطح بعد</span><b id="progressText">۰ / ۱۰۰</b></div><div class="progress-track"><div id="progressBar"></div></div><p id="rankText">تازه‌وارد سرزمین دانایی</p></section>
 <section class="daily card" id="dailyCard"><div class="daily-icon">🎯</div><div><span class="eyebrow">چالش روزانه</span><h3>۵ پرسش مشترک امروز</h3><p id="dailyNote">با تکمیل آن امروز ۳۰ امتیاز پاداش بگیر.</p></div><button id="dailyBtn">←</button></section>
 <section class="daily card hidden" id="continueCard"><div class="daily-icon">📖</div><div><span class="eyebrow">ادامه مطالعه</span><h3 id="continueTitle"></h3></div><button id="continueBtn">←</button></section>
-<section class="section-head"><div><span class="eyebrow">مسیرهای کشف</span><h2>از کجا شروع می‌کنی؟</h2></div></section>
+<section class="section-head home-section-heading"><div><span class="eyebrow">یادگیری و سرگرمی</span><h2>مسیرهای کشف ایران</h2><p>دانشت را در موضوع دلخواهت گسترش بده.</p></div><span class="home-block-mark">۰۳</span></section>
 <section class="routes">
 <button class="route-card history" data-category="history"><span class="route-icon">🏛️</span><span class="route-title">تاریخ و تمدن</span><small>از ایران باستان تا امروز</small><b>شروع ←</b></button>
 <button class="route-card nature" data-category="nature"><span class="route-icon">🏞️</span><span class="route-title">جغرافیا و طبیعت</span><small>استان‌ها و شگفتی‌ها</small><b>شروع ←</b></button>
@@ -50,11 +56,13 @@
 <button class="route-card image-quiz-entry" type="button" data-go="imageQuiz"><span class="route-icon">🖼️</span><span class="route-title">حدس تصویر</span><small>جاذبه‌های دیدنی ایران را بشناس</small><b>بازی کن ←</b></button>
 </section>
 <section class="feature-card card" id="tipCard"><div class="feature-icon">💡</div><div><span class="eyebrow">دانستنی روز</span><p id="tipText"></p></div></section>
+<section class="home-services-section"><div class="home-block-heading"><div><span class="eyebrow">خدمات و امکانات</span><h2>ابزارهای هوشمند ایران‌من</h2></div><span class="home-block-mark">۰۴</span></div><section class="home-services-grid">
 <section class="feature-card card" id="goEdu"><div class="feature-icon">🗺️</div><div><span class="eyebrow">راهنمای ۳۱ استان</span><h3>ایران را کشف کن</h3><p>جاذبه‌ها، آداب‌ورسوم، مشاهیر و طبیعت</p></div><b>←</b></section>
 <button class="feature-card card iran-history-entry" type="button" data-go="iranHistory"><div class="feature-icon">📜</div><div><span class="eyebrow">گاه‌شمار فرمانروایی</span><h3>تاریخ ایران</h3><p>از ایلامیان و مادها تا جمهوری اسلامی ایران</p></div><b>←</b></button>
 <button class="feature-card card irangard-entry" type="button" data-go="iranGard"><div class="feature-icon">🧭</div><div><span class="eyebrow">همسفر هوشمند تو</span><h3>ایران‌گرد</h3><p>طراحی مسیر، برآورد هزینه و ذخیره برنامه سفر</p></div><b>←</b></button>
 <button class="feature-card card nearby-entry" type="button" data-go="nearbyPlaces"><div class="feature-icon">📍</div><div><span class="eyebrow">راهنمای محله و شهر</span><h3>مکان‌های اطراف</h3><p>رستوران، بانک، درمان، تفریح و خدمات نزدیک شما</p></div><b>←</b></button>
 <button class="feature-card card toolbox-entry" type="button" data-go="toolbox"><div class="feature-icon">🧰</div><div><span class="eyebrow">ابزارهای روزمره و مهندسی</span><h3>جعبه‌ابزار ایران‌من</h3><p>۲۰ ابزار کاربردی؛ سریع، فارسی و تا حد امکان آفلاین</p></div><b>←</b></button>
+</section></section>
 </main>
 
 <section id="imageQuizView" data-v="imageQuiz" class="hidden">
@@ -321,7 +329,7 @@
 </section>
 
 <div id="miniPlayer" class="mini-player hidden"><span id="mpText"></span><button id="mpClose">✕</button></div>
-<nav class="bottom-nav"><button class="active" data-view="home"><span>⌂</span>خانه</button><button data-view="market"><span>📈</span>اقتصاد</button><button data-view="map"><span>🗺️</span>کشف ایران</button><button data-view="wiki"><span>📚</span>دانشنامه</button><button data-view="battle"><span>⚔️</span>نبرد</button><button data-view="profile"><span>🏆</span>من</button></nav>
+<nav class="bottom-nav" aria-label="ناوبری اصلی ایران‌من"><button class="active" data-view="home"><span>⌂</span>خانه</button><button data-view="market"><span>📈</span>اقتصاد</button><button data-view="map"><span>🗺️</span>کشف ایران</button><button data-view="wiki"><span>📚</span>دانشنامه</button><button data-view="battle"><span>⚔️</span>نبرد</button><button data-view="profile"><span>🏆</span>من</button></nav>
 </div>
 
 <div id="quizOverlay" class="overlay hidden"><div class="quiz-panel"><div class="quiz-top"><button id="closeQuiz">✕</button><span id="quizCounter">پرسش ۱</span><span id="quizScore">۰ امتیاز</span></div><div class="quiz-progress"><div id="quizProgress"></div></div><div class="quiz-progress timer hidden" id="timerWrap"><div id="timerBar"></div></div><div class="quiz-category" id="quizCategory">دانایی ایران</div><h2 id="questionText">پرسش</h2><div id="answers" class="answers"></div><div id="feedback" class="feedback"></div><div id="refBox"></div><button id="nextQuestion" class="primary-btn next-btn" disabled>پرسش بعدی ←</button></div></div>
