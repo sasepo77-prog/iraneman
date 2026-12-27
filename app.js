@@ -755,26 +755,10 @@ function bind(){
    const eitaaWebApp=window.Eitaa&&window.Eitaa.WebApp;
    const isEitaa=!!(eitaaWebApp&&typeof eitaaWebApp.openLink==='function');
    if(isEitaa){
-    // در محیط ایتا فقط مقصد فارسی مجاز است؛ URL انگلیسیِ sourceUrl هرگز مستقیماً باز نمی‌شود.
-    let directUrl='';
-    try{
-     const source=new URL(entry.sourceUrl);
-     if(source.protocol==='https:'&&source.hostname==='fa.wikipedia.org'&&source.pathname.startsWith('/wiki/')&&!source.search){
-      directUrl=source.href;
-     }
-    }catch(_){}
-    if(!directUrl&&entry.title){
-     directUrl='https://fa.wikipedia.org/wiki/'+encodeURIComponent(entry.title.trim().replace(/ /g,'_'));
-    }
-    if(!directUrl){
-     toast('پیوند معتبر ویکی‌پدیا برای این کارت ثبت نشده است.');
-     return;
-    }
-    try{
-     eitaaWebApp.openLink(directUrl,{try_browser:true});
-    }catch(err){
-     console.warn('Eitaa openLink failed:',err);
-     window.location.assign(directUrl);
+    if(window.IranemanInternal&&typeof window.IranemanInternal.showWiki==='function'){
+     window.IranemanInternal.showWiki(entry.title||'دانشنامه ایران');
+    }else{
+     toast('نمایش داخلی دانشنامه بارگذاری نشد؛ لطفاً صفحه را تازه کنید.');
     }
     return;
    }
