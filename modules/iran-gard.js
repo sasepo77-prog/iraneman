@@ -26,8 +26,9 @@ function cost(distanceKm){
 }
 function openExternal(url){
  const wa=window.Eitaa&&window.Eitaa.WebApp;
- if(wa&&window.IranemanInternal&&typeof window.IranemanInternal.openExternal==='function'){
-  window.IranemanInternal.openExternal(url,'مسیریابی و اطلاعات مکان');
+ if(wa){
+  if(window.IranemanInternal&&typeof window.IranemanInternal.openExternal==='function')window.IranemanInternal.openExternal(url,'مسیریابی و اطلاعات مکان');
+  else status('بخش مسیریابی داخلی بارگذاری نشد؛ صفحه را تازه کنید.');
   return;
  }
  try{const w=window.open(url,'_blank','noopener');if(w)return;}catch(e){}
