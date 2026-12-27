@@ -1,0 +1,93 @@
+(function(){
+'use strict';
+let overlay=null,lastFocus=null;
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function note(message){const n=overlay&&overlay.querySelector('.eitaa-internal-note');if(n)n.textContent=message;}
+function close(){
+ if(!overlay)return;overlay.remove();overlay=null;
+ if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+ const wa=window.Eitaa&&window.Eitaa.WebApp;
+ if(wa&&wa.BackButton&&typeof wa.BackButton.hide==='function')wa.BackButton.hide();
+}
+function isOpen(){return !!overlay;}
+function fallbackCopy(value){
+ const input=el('textarea');input.value=value;input.style.position='fixed';input.style.opacity='0';document.body.appendChild(input);input.select();
+ try{document.execCommand('copy');note('متن برای کپی آماده شد.');}catch(_){note('کپی خودکار در این دستگاه پشتیبانی نمی‌شود.');}input.remove();
+}
+function copyText(value){
+ const text=String(value||'');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>note('مختصات کپی شد.')).catch(()=>fallbackCopy(text));
+ else fallbackCopy(text);
+}
+function action(label,fn){const b=el('button','',label);b.type='button';b.addEventListener('click',fn);return b;}
+function openPanel(title,kicker){
+ close();lastFocus=document.activeElement;overlay=el('div','eitaa-internal-overlay');
+ const panel=el('section','eitaa-internal-panel');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',title);
+ const head=el('div','eitaa-internal-head'),copy=el('div');
+ copy.append(el('span','eitaa-internal-kicker',kicker||'نمایش داخل ایران‌من'),el('h2','eitaa-internal-title',title));
+ const x=el('button','eitaa-internal-close','×');x.type='button';x.setAttribute('aria-label','بستن');x.addEventListener('click',close);head.append(copy,x);
+ const body=el('div','eitaa-internal-content'),actions=el('div','eitaa-internal-actions'),status=el('div','eitaa-internal-note','برای ادامه، همین‌جا در ایران‌من بمانید.');
+ panel.append(head,body,actions,status);overlay.appendChild(panel);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ document.body.appendChild(overlay);
+ const wa=window.Eitaa&&window.Eitaa.WebApp;if(wa&&wa.BackButton&&typeof wa.BackButton.show==='function')wa.BackButton.show();x.focus();
+ return {body,actions,status};
+}
+function safeWikiTitle(url){
+ try{const u=new URL(url,location.href);if(u.hostname!=='fa.wikipedia.org'||!u.pathname.startsWith('/wiki/'))return '';return decodeURIComponent(u.pathname.slice(6)).replace(/_/g,' ').trim();}catch(_){return '';}
+}
+async function showWiki(title){
+ const ui=openPanel(title,'دانشنامه فارسی · نمایش داخلی');ui.body.append(el('p','','در حال دریافت خلاصه مقاله…'));
+ try{
+  const response=await fetch('https://fa.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_')),{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('summary unavailable');const data=await response.json();if(!overlay)return;
+  ui.body.replaceChildren();
+  if(data.thumbnail&&data.thumbnail.source){const img=el('img');img.src=data.thumbnail.source;img.alt=title;img.loading='lazy';ui.body.appendChild(img);}
+  if(data.description)ui.body.append(el('p','',data.description));
+  ui.body.append(el('p','',data.extract||'خلاصه‌ای برای این مقاله در دسترس نیست.'));
+  ui.status.textContent='عنوان مقاله: '+(data.title||title)+' · منبع: ویکی‌پدیای فارسی';
+ }catch(_){if(!overlay)return;ui.body.replaceChildren(el('p','','دریافت خلاصه مقاله ممکن نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.'));ui.status.textContent='مرورگر خارجی باز نخواهد شد.';}
+}
+function showCoordinates(coords,mode,title){
+ const ui=openPanel(title||'مکان و مسیر','نقشه و مسیریابی · داخل ایران‌من'),parts=String(coords||'').split(',').map(Number);
+ if(parts.length!==2||!parts.every(Number.isFinite)){ui.body.append(el('p','','مختصات این مکان معتبر نیست.'));return;}
+ const point=parts[0].toFixed(6)+', '+parts[1].toFixed(6);
+ ui.body.append(el('p','',mode==='route'?'مختصات مقصد برای مسیریابی آماده است.':'مختصات ثبت‌شده این مکان:'),el('strong','',point));
+ if(mode==='route'&&navigator.geolocation){
+  const hint=el('p','','در حال دریافت موقعیت فعلی…');ui.body.appendChild(hint);
+  navigator.geolocation.getCurrentPosition(p=>{
+   if(!overlay)return;const origin=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);
+   hint.textContent='مبدأ فعلی: '+origin+' · مقصد: '+point+' · مسیر جاده‌ای را می‌توان در بخش ایران‌گرد محاسبه کرد.';
+   ui.actions.appendChild(action('کپی مبدأ و مقصد',()=>copyText(origin+' → '+point)));
+  },()=>{if(overlay)hint.textContent='دسترسی به موقعیت فعلی داده نشد. مختصات مقصد همچنان قابل کپی است.';},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+ }
+ ui.actions.appendChild(action('کپی مختصات',()=>copyText(point)));
+}
+function showSource(url){
+ let host='منبع بیرونی';try{host=new URL(url,location.href).hostname;}catch(_){}
+ const ui=openPanel('اطلاعات منبع','پیوند بیرونی مدیریت شد');
+ ui.body.append(el('p','','این پیوند برای جلوگیری از خروج ناخواسته از برنامک مستقیماً باز نمی‌شود.'),el('p','','دامنه منبع: '+host));
+ ui.actions.appendChild(action('کپی نشانی منبع',()=>copyText(url)));
+}
+function openExternal(url,label){
+ const title=safeWikiTitle(url);if(title){showWiki(title);return;}
+ try{
+  const u=new URL(url,location.href);
+  if(/(^|\\.)google\\.com$/.test(u.hostname)&&u.pathname.startsWith('/maps/')){
+   const dest=u.searchParams.get('destination')||u.searchParams.get('query')||'',origin=u.searchParams.get('origin')||'';
+   showCoordinates(dest||origin,dest?'route':'point',label||'مسیریابی');return;
+  }
+ }catch(_){}
+ showSource(url);
+}
+document.addEventListener('click',function(e){
+ const map=e.target.closest&&e.target.closest('[data-internal-map]');
+ if(map){e.preventDefault();e.stopImmediatePropagation();showCoordinates(map.dataset.internalMap,map.dataset.mapMode,map.dataset.mapMode==='route'?'مسیریابی از موقعیت من':'مکان نزدیک شما');return;}
+ const link=e.target.closest&&e.target.closest('a[href]');if(!link)return;
+ const href=link.getAttribute('href')||'';
+ if(link.matches('[data-wiki-open],#imageQuizSource,[target="_blank"],[target="_new"]')||/^https?:\\/\\//i.test(href)){
+  const title=link.dataset.wikiArticleTitle||'';if(link.matches('[data-wiki-open]')&&title){e.preventDefault();e.stopImmediatePropagation();showWiki(title);return;}
+  if(/^https?:\\/\\//i.test(href)){e.preventDefault();e.stopImmediatePropagation();openExternal(href,link.textContent.trim()||'منبع');}
+ }
+},true);
+window.IranemanInternal={openExternal,showWiki,showCoordinates,close,isOpen};
+})();

@@ -25,9 +25,11 @@ function cost(distanceKm){
  const liters=distanceKm*consumption/100;return {liters,cost:liters*price};
 }
 function openExternal(url){
- try{const wa=window.Eitaa&&window.Eitaa.WebApp;if(wa&&typeof wa.openLink==='function'){wa.openLink(url);return;}}catch(e){}
- try{const w=window.open(url,'_blank','noopener');if(w)return;}catch(e){}
- window.location.href=url;
+ if(window.IranemanInternal&&typeof window.IranemanInternal.openExternal==='function'){
+  window.IranemanInternal.openExternal(url,'مسیریابی و اطلاعات مکان');
+  return;
+ }
+ status('برای حفظ حضور در ایران‌من، لینک خارجی باز نشد. جزئیات مقصد در همین صفحه نمایش داده می‌شود.');
 }
 function mapsLink(a,b){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a.lat+','+a.lon)+'&destination='+encodeURIComponent(b.lat+','+b.lon)+'&travelmode=driving';}
 function distance(a,b){const R=6371000,rad=x=>x*Math.PI/180,dLat=rad(b[1]-a[1]),dLon=rad(b[0]-a[0]),x=Math.sin(dLat/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x));}

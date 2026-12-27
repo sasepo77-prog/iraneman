@@ -353,6 +353,7 @@
 <script src="modules/iran-gard.js?v=4"></script>
 <script src="modules/toolbox.js?v=2"></script>
 <script src="modules/image-quiz.js?v=5"></script>
+<script src="modules/internal-pages.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -395,7 +396,7 @@
 
   try {
     if (typeof webApp.expand === 'function') webApp.expand();
-    if (typeof webApp.enableVerticalSwipes === 'function') webApp.enableVerticalSwipes();
+    if (typeof webApp.disableVerticalSwipes === 'function') webApp.disableVerticalSwipes();
     if (webApp.BackButton && typeof webApp.BackButton.onClick === 'function') {
       webApp.BackButton.onClick(handleBack);
     }

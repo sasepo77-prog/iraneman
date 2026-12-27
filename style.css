@@ -3579,3 +3579,24 @@ html body #competitionGamePanel.is-playing #competitionQuestionPrompt{
 
 /* ایران‌گرد: کارت‌های جاذبه در حریم مسیر */
 .irangard-actions button{cursor:pointer}.ig-attractions{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.ig-attractions-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.ig-attractions-heading>div>span{font-size:9px;color:#edc77f}.ig-attractions-heading h3{margin:5px 0;font-size:16px}.ig-attractions-heading p{margin:0;color:var(--muted);font-size:9px;line-height:1.9}.ig-attraction-icon{font-size:26px}.ig-attractions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ig-attraction-count{grid-column:1/-1;color:#9fe0bb;font-size:10px;margin:0 0 3px}.ig-attraction-card{overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(5,18,31,.55);min-width:0}.ig-attraction-image{height:112px;display:grid;place-items:center;background:linear-gradient(135deg,#203b50,#102235);color:#e6c27f;font-size:35px}.ig-attraction-image img{width:100%;height:100%;object-fit:cover;display:block}.ig-attraction-body{padding:9px}.ig-attraction-kind{font-size:8px;color:#edc77f}.ig-attraction-body h4{font-size:11px;line-height:1.8;margin:4px 0;min-height:38px}.ig-attraction-body p{font-size:8px;color:var(--muted);margin:3px 0 9px}.ig-attraction-actions{display:grid;grid-template-columns:1fr;gap:6px}.ig-attraction-actions button,.ig-attraction-actions a{display:grid;place-items:center;min-height:34px;padding:6px;border:1px solid rgba(232,190,103,.25);border-radius:8px;background:#72552f;color:#fff;text-decoration:none;font:inherit;font-size:9px}.ig-attraction-actions a{background:#19364c;border-color:rgba(255,255,255,.12)}@media(min-width:620px){.ig-attractions-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:350px){.ig-attractions-grid{grid-template-columns:1fr}}
+
+
+/* -------------------- Eitaa publication polish -------------------- */
+html { min-height:100%; overscroll-behavior-y:contain; scroll-padding-top:14px; }
+body { min-height:100%; overscroll-behavior-y:contain; -webkit-tap-highlight-color:transparent; }
+button,a,input,select,textarea { touch-action:manipulation; }
+button,.bottom-nav a,.bottom-nav button { -webkit-user-select:none; user-select:none; }
+.bottom-nav { padding-bottom:max(9px,env(safe-area-inset-bottom)); }
+.bottom-nav button { min-height:48px; }
+.eitaa-internal-overlay { position:fixed; inset:0; z-index:10000; display:flex; align-items:flex-end; justify-content:center; padding:14px 12px max(14px,env(safe-area-inset-bottom)); background:rgba(2,8,16,.72); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.eitaa-internal-panel { width:min(100%,680px); max-height:min(86dvh,760px); overflow:auto; overscroll-behavior:contain; border:1px solid rgba(245,197,107,.24); border-radius:22px; padding:20px; background:linear-gradient(160deg,#172b42,#0d1b2c 72%); color:#f3f6fa; box-shadow:0 22px 70px rgba(0,0,0,.48); }
+.eitaa-internal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px; }
+.eitaa-internal-kicker { display:block; color:#e7bd70; font-size:11px; font-weight:800; margin-bottom:5px; }
+.eitaa-internal-title { margin:0; font-size:clamp(18px,4vw,23px); line-height:1.6; }
+.eitaa-internal-close { flex:0 0 40px; width:40px; height:40px; border:1px solid rgba(255,255,255,.14); border-radius:13px; background:rgba(255,255,255,.07); color:#fff; font:inherit; font-size:21px; }
+.eitaa-internal-content { color:#d6e0ec; font-size:14px; line-height:2; overflow-wrap:anywhere; }
+.eitaa-internal-content img { display:block; width:min(100%,420px); max-height:250px; object-fit:cover; margin:0 auto 14px; border-radius:15px; }
+.eitaa-internal-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+.eitaa-internal-actions button { min-height:43px; padding:9px 14px; border:1px solid rgba(245,197,107,.28); border-radius:12px; background:rgba(245,197,107,.10); color:#f5d69a; font:inherit; font-weight:800; }
+.eitaa-internal-note { margin-top:12px; color:#9fb0c4; font-size:11px; }
+@media (max-width:380px) { .app-shell{padding-left:12px;padding-right:12px;} .bottom-nav{padding-left:4px;padding-right:4px;} .bottom-nav button{font-size:9px;} }
