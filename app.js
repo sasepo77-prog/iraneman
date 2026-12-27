@@ -589,15 +589,13 @@ function handleProvinceAlbumKeydown(e){
 /* استان‌ها */
 function provinceGalleryCard(e,kind){
  const title=String(e.title||e.name||'').trim();
- const summary=e.intro||e.basis||e.summary||'برای آشنایی بیشتر، صفحهٔ معرفی این مورد را ببینید.';
- const href=e.sourceUrl||wikiArticleUrl(e);
- return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" ${wikiArticleLinkAttrs(e)} target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(title)}">
-   ${imageMarkup({...e,title,cat:e.cat||(kind==='nature'?'طبیعت و گردشگری':kind==='person'?'چهره‌های شاخص':'تاریخ و میراث فرهنگی'),imageQuery:e.imageQuery||title})}
+ const category=e.field||e.cat||(kind==='nature'?'طبیعت و گردشگری':kind==='person'?'چهره شاخص':'دیدنی تاریخی و فرهنگی');
+ return `<a class="wiki-card province-wiki-card" href="${escAttr(wikiArticleUrl(e))}" ${wikiArticleLinkAttrs(e)} target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(title)}">
+   ${imageMarkup({...e,title,cat:category,imageQuery:e.imageQuery||title})}
    <span class="wiki-card-content">
+     <small class="wiki-card-category">${esc(category)}</small>
      <strong>${esc(title)}</strong>
-     <small>${esc(e.field||e.cat||(kind==='nature'?'طبیعت و گردشگری':kind==='person'?'چهره شاخص':'دیدنی تاریخی و فرهنگی'))}</small>
-     <span class="wiki-card-summary">${esc(summary)}</span>
-     <span class="wiki-card-more">مطالعه و اطلاعات بیشتر <b>↗</b></span>
+     <span class="wiki-card-actions"><span class="wiki-card-study">مطالعه <b>↗</b></span><span class="wiki-card-info">اطلاعات بیشتر <b>＋</b></span></span>
    </span>
  </a>`;
 }
@@ -688,15 +686,12 @@ async function renderWiki(){if(!wikiLoaded)return;const token=++wikiRenderToken;
  const validationNotice=checked.checked?'':'<p class="muted">برای جلوگیری از نمایش مقصد نامعتبر، بررسی اتصال ویکی‌پدیا انجام نشد؛ کارت‌ها موقتاً پنهان شدند.</p>';
  const cityNotice=wikiCat==='نمایه اداری شهرها'?'<div class="muted" style="padding:12px;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;line-height:1.9"><strong>درباره این نمایه:</strong> این بخش شامل ۵۶۰ مدخل گزیده از فهرست ۱٬۴۵۶ شهریِ منبع پژوهشی است؛ فهرست کامل شهرهای ایران نیست. منبع، داده‌ها را بازسازی پژوهشی پایان سال ۱۴۰۳ معرفی می‌کند، نه آمار رسمی و جاری. بخشی از کدها و تغییرات اداری نیز باید با تازه‌ترین داده‌های رسمی وزارت کشور تطبیق داده شوند. پیوند مقاله ویکی‌پدیا فقط برای مطالعه است و تأییدکننده وضعیت اداری شهر نیست.</div>':'';
  $('wikiList').innerHTML=cityNotice+shown.map(e=>{
-   const text=visibleWikiText(e);
-   const summary=text.intro||text.body[0]||(text.needsEditorial?'شرح اختصاصی این مدخل هنوز تکمیل نشده است.':'');
    return `<a class="wiki-card" href="${escAttr(wikiArticleUrl(e))}" ${wikiArticleLinkAttrs(e)} target="_blank" rel="noopener noreferrer" aria-label="مطالعه ${escAttr(e.title)} در ویکی‌پدیای فارسی">
      ${imageMarkup(e)}
      <span class="wiki-card-content">
-       <strong>📖 ${esc(e.title)}</strong>
-       <small>${esc(e.cat||'دانشنامه ایران')}</small>
-       <span class="wiki-card-summary">${esc(summary)}</span>
-       <span class="wiki-card-more">مطالعه در ویکی‌پدیا <b>↗</b></span>
+       <small class="wiki-card-category">${esc(e.cat||'دانشنامه ایران')}</small>
+       <strong>${esc(e.title)}</strong>
+       <span class="wiki-card-actions"><span class="wiki-card-study">مطالعه <b>↗</b></span><span class="wiki-card-info">اطلاعات بیشتر <b>＋</b></span></span>
      </span>
    </a>`;
  }).join('')+p.map(x=>`<button class="province-card" data-ref="p:${esc(x.id)}"><strong>📍 استان ${esc(x.name)}</strong><small>مرکز: ${esc(x.capital)}</small><span>مشاهده پرونده ←</span></button>`).join('')+(w.length>wikiShown?`<button class="filter wide" id="wikiLoadMore" type="button">نمایش ۴۰ مدخل دیگر (${fa(w.length-wikiShown)} باقی‌مانده)</button>`:'')+validationNotice||'<p class="muted">موردی پیدا نشد.</p>';

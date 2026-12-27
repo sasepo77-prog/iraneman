@@ -3693,3 +3693,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .bottom-nav{width:calc(100% - 12px);padding-left:3px;padding-right:3px}
  .bottom-nav button{font-size:8px}
 }
+
+/* Encyclopedia and province cards — image-first editorial gallery */
+#wikiList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch}
+#wikiList .wiki-card{height:100%;min-height:0;border-radius:19px;border:1px solid rgba(245,197,107,.18);background:linear-gradient(155deg,#193650 0%,#0d2035 100%);box-shadow:0 9px 23px rgba(0,0,0,.2);text-decoration:none}
+#wikiList .wiki-image,.province-gallery-grid .wiki-image{height:auto;aspect-ratio:4/3;min-height:112px;border-radius:0}
+#wikiList .wiki-image img,.province-gallery-grid .wiki-image img{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+#wikiList .wiki-card:active .wiki-image img,.province-gallery-grid .wiki-card:active .wiki-image img{transform:scale(1.045)}
+.wiki-card-content{display:flex;flex:1;flex-direction:column;gap:8px;padding:11px 11px 12px;min-width:0}
+.wiki-card-category{display:inline-flex;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 8px;border:1px solid rgba(245,197,107,.18);border-radius:20px;background:rgba(245,197,107,.07);color:#e8c987;font-size:9px;font-weight:800}
+.wiki-card-content>strong{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.8em;color:#fff;font-size:12px;line-height:1.8;font-weight:950}
+.wiki-card-summary{display:none!important}
+.wiki-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:5px}
+.wiki-card-actions>span{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:34px;padding:6px 5px;border-radius:10px;font-size:9px;font-weight:900;white-space:nowrap}
+.wiki-card-study{background:linear-gradient(120deg,#f6d58f,#dba64f);color:#2b210f;box-shadow:0 4px 11px rgba(221,171,85,.15)}
+.wiki-card-info{border:1px solid rgba(202,218,236,.17);background:rgba(255,255,255,.045);color:#dce8f5}
+.wiki-card-actions b{font-size:11px}
+.wiki-card-more{display:none!important}
+.province-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.province-gallery-grid .wiki-card{height:100%;min-width:0;min-height:0;border-radius:19px;border:1px solid rgba(245,197,107,.18);background:linear-gradient(155deg,#193650 0%,#0d2035 100%);box-shadow:0 9px 23px rgba(0,0,0,.2);text-decoration:none}
+.province-gallery-grid .wiki-card-content{padding:11px 10px 12px}
+.province-gallery-grid .wiki-card-content>strong{font-size:11px}
+.province-gallery-grid .wiki-image-credit{display:none}
+#wikiList .wiki-image-credit{display:none}
+@media(min-width:560px){#wikiList,.province-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.wiki-card-content{padding:13px}.wiki-card-content>strong{font-size:13px}.wiki-card-actions>span{min-height:37px;font-size:10px}}
+@media(max-width:350px){#wikiList,.province-gallery-grid{gap:8px}.wiki-card-content{padding:9px 8px}.wiki-card-content>strong{font-size:11px}.wiki-card-actions{gap:4px}.wiki-card-actions>span{font-size:8px;min-height:32px}}
