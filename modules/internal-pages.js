@@ -4,7 +4,7 @@ let overlay=null,lastFocus=null;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function note(message){const n=overlay&&overlay.querySelector('.eitaa-internal-note');if(n)n.textContent=message;}
 function close(){
- if(!overlay)return;overlay.remove();overlay=null;
+ if(!overlay)return;if(mapRef){try{mapRef.remove();}catch(_){}mapRef=null;}overlay.remove();overlay=null;
  if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
  const wa=window.Eitaa&&window.Eitaa.WebApp;
  if(wa&&wa.BackButton){const active=document.querySelector('[data-v]:not(.hidden)');if(active&&active.getAttribute('data-v')!=='home'&&typeof wa.BackButton.show==='function')wa.BackButton.show();else if(typeof wa.BackButton.hide==='function')wa.BackButton.hide();}
@@ -36,51 +36,28 @@ function safeWikiTitle(url){
  try{const u=new URL(url,location.href);if(u.hostname!=='fa.wikipedia.org'||!u.pathname.startsWith('/wiki/'))return '';return decodeURIComponent(u.pathname.slice(6)).replace(/_/g,' ').trim();}catch(_){return '';}
 }
 async function showWiki(title){
- const ui=openPanel(title,'دانشنامه فارسی · نمایش داخلی');ui.body.append(el('p','','در حال دریافت خلاصه مقاله…'));
+ title=String(title||'').trim().replace(/_/g,' ');
+ const ui=openPanel(title,'دانشنامه فارسی · متن کامل مقاله');ui.body.append(el('p','','در حال دریافت متن کامل مقاله…'));
  try{
-  const params=new URLSearchParams({action:'query',prop:'extracts|pageimages',exintro:'1',explaintext:'1',exchars:'2200',piprop:'thumbnail',pithumbsize:'720',format:'json',origin:'*',titles:title});
-  const response=await fetch('https://fa.wikipedia.org/w/api.php?'+params.toString(),{headers:{'Accept':'application/json'}});
-  if(!response.ok)throw new Error('article unavailable');const payload=await response.json();if(!overlay)return;
-  const pages=payload.query&&payload.query.pages||{},data=Object.values(pages)[0];
-  if(!data||data.missing!==undefined)throw new Error('article not found');
-  ui.body.replaceChildren();
-  if(data.thumbnail&&data.thumbnail.source){const img=el('img');img.src=data.thumbnail.source;img.alt=title;img.loading='lazy';ui.body.appendChild(img);}
-  ui.body.append(el('p','',data.extract||'خلاصه‌ای برای این مقاله در دسترس نیست.'));
-  ui.status.textContent='عنوان مقاله: '+(data.title||title)+' · منبع: ویکی‌پدیای فارسی';
- }catch(_){if(!overlay)return;ui.body.replaceChildren(el('p','','دریافت مقاله ممکن نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.'));ui.status.textContent='مرورگر خارجی باز نخواهد شد.';}
+  const q=new URLSearchParams({action:'query',format:'json',origin:'*',redirects:'1',titles:title,prop:'extracts|pageimages|info',explaintext:'1',exsectionformat:'wiki',piprop:'thumbnail',pithumbsize:'1000',inprop:'url'});
+  const r=await fetch('https://fa.wikipedia.org/w/api.php?'+q);if(!r.ok)throw Error('پاسخ ویکی‌پدیا دریافت نشد.');
+  const d=await r.json();if(!overlay)return;const p=Object.values(d.query?.pages||{})[0];if(!p||p.missing!==undefined)throw Error('این عنوان در ویکی‌پدیای فارسی پیدا نشد.');
+  ui.body.replaceChildren();if(p.thumbnail?.source){const img=el('img');img.src=p.thumbnail.source;img.alt=p.title;img.loading='lazy';ui.body.appendChild(img);}
+  const article=el('div','eitaa-wiki-article'),lines=String(p.extract||'').split(/\\n+/);lines.forEach(line=>{line=line.trim();if(!line)return;const heading=line.match(/^=+\\s*(.*?)\\s*=+$/);article.appendChild(el(heading?'h3':'p','',heading?heading[1]:line));});
+  if(!article.textContent.trim())throw Error('متن مقاله خالی است یا دریافت نشد.');
+  ui.body.appendChild(article);ui.status.textContent='متن مقاله: '+p.title+' · منبع: ویکی‌پدیای فارسی';if(p.fullurl)ui.actions.appendChild(action('کپی پیوند مقاله',()=>copyText(p.fullurl)));
+ }catch(e){if(!overlay)return;ui.body.replaceChildren(el('p','','دریافت مقاله ممکن نشد: '+(e.message||'خطای ناشناخته')));ui.status.textContent='عنوان مقاله یا اتصال اینترنت را بررسی کن.';}
 }
-function showCoordinates(coords,mode,title,originOverride){
- const ui=openPanel(title||'مکان و مسیر','نقشه و مسیریابی · داخل ایران‌من'),parts=String(coords||'').split(',').map(Number);
- if(parts.length!==2||!parts.every(Number.isFinite)){ui.body.append(el('p','','مختصات این مکان معتبر نیست.'));return;}
- const point=parts[0].toFixed(6)+', '+parts[1].toFixed(6);
- ui.body.append(el('p','',mode==='route'?'در حال محاسبه مسیر جاده‌ای داخل ایران‌من…':'مختصات ثبت‌شده این مکان:'),el('strong','',point));
- async function calculate(originLat,originLon){
-  if(!overlay)return;
-  const origin=originLat.toFixed(6)+', '+originLon.toFixed(6);
-  ui.actions.appendChild(action('کپی مبدأ و مقصد',()=>copyText(origin+' → '+point)));
-  try{
-   const routeUrl='https://router.project-osrm.org/route/v1/driving/'+originLon+','+originLat+';'+parts[1]+','+parts[0]+'?overview=false';
-   const response=await fetch(routeUrl);if(!response.ok)throw new Error('route unavailable');
-   const data=await response.json(),route=data.routes&&data.routes[0];if(!route)throw new Error('route missing');
-   if(!overlay)return;
-   const km=(route.distance/1000).toLocaleString('fa-IR',{maximumFractionDigits:1});
-   const mins=Math.round(route.duration/60),time=mins<60?mins.toLocaleString('fa-IR')+' دقیقه':(mins/60).toLocaleString('fa-IR',{maximumFractionDigits:1})+' ساعت';
-   ui.body.append(el('p','', 'فاصله جاده‌ای تقریبی: '+km+' کیلومتر'),el('p','', 'زمان رانندگی تخمینی: '+time));
-   ui.status.textContent='مسیر درون برنامک محاسبه شد؛ ترافیک زنده در این برآورد لحاظ نشده است.';
-  }catch(_){if(overlay)ui.status.textContent='محاسبه مسیر موقتاً ناموفق بود؛ مختصات مبدأ و مقصد برای استفاده بعدی آماده است.';}
- }
- if(mode==='route'){
-  if(originOverride){
-   const o=String(originOverride).split(',').map(Number);
-   if(o.length===2&&o.every(Number.isFinite))calculate(o[0],o[1]);
-   else ui.status.textContent='مبدأ معتبر دریافت نشد؛ موقعیت فعلی را بررسی کنید.';
-  }else if(navigator.geolocation){
-   const hint=el('p','','در حال دریافت موقعیت فعلی…');ui.body.appendChild(hint);
-   navigator.geolocation.getCurrentPosition(p=>{if(!overlay)return;hint.remove();calculate(p.coords.latitude,p.coords.longitude);},()=>{if(overlay)hint.textContent='دسترسی به موقعیت فعلی داده نشد. مختصات مقصد همچنان قابل کپی است.';},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
-  }else ui.status.textContent='موقعیت‌یابی در این دستگاه در دسترس نیست.';
- }
- ui.actions.appendChild(action('کپی مختصات مقصد',()=>copyText(point)));
+let leafletPromise=null,mapRef=null;
+function leaflet(){if(window.L)return Promise.resolve(window.L);if(leafletPromise)return leafletPromise;leafletPromise=new Promise((ok,no)=>{if(!document.querySelector('[data-leaflet-css]')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';l.dataset.leafletCss='1';document.head.appendChild(l);}const sc=document.createElement('script');sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=()=>window.L?ok(window.L):no(Error('نقشه بارگذاری نشد'));sc.onerror=()=>no(Error('کتابخانه نقشه بارگذاری نشد'));document.head.appendChild(sc);});return leafletPromise;}
+async function showMap(origin,destination,title){
+ const ui=openPanel(title||'نقشه و مسیریابی','نقشه تعاملی · داخل ایران‌من'),box=el('div','eitaa-route-map'),msg=el('p','','در حال بارگذاری نقشه…');ui.body.append(box,msg);
+ try{const L=await leaflet();if(!overlay)return;const parse=v=>{const x=String(v||'').split(',').map(Number);return x.length===2&&x.every(Number.isFinite)?x:null;},o=parse(origin),d=parse(destination),center=d||o;if(!center)throw Error('مختصات معتبر نیست.');
+ mapRef=L.map(box).setView(center,7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapRef);if(o)L.marker(o).addTo(mapRef).bindPopup('مبدأ');if(d)L.marker(d).addTo(mapRef).bindPopup('مقصد');
+ if(o&&d){const u='https://router.project-osrm.org/route/v1/driving/'+o[1]+','+o[0]+';'+d[1]+','+d[0]+'?overview=full&geometries=geojson',r=await fetch(u);if(!r.ok)throw Error('موتور مسیریابی پاسخ نداد');const j=await r.json(),route=j.routes?.[0];if(!route)throw Error('مسیر جاده‌ای پیدا نشد');const line=L.geoJSON(route.geometry,{style:{color:'#e5b85e',weight:5}}).addTo(mapRef);mapRef.fitBounds(line.getBounds(),{padding:[20,20]});msg.textContent='مسیر جاده‌ای: '+(route.distance/1000).toLocaleString('fa-IR',{maximumFractionDigits:1})+' کیلومتر · زمان تقریبی '+Math.round(route.duration/60).toLocaleString('fa-IR')+' دقیقه؛ بدون ترافیک زنده.';}else{mapRef.setView(center,13);msg.textContent='موقعیت روی نقشه نمایش داده شد.';}setTimeout(()=>mapRef&&mapRef.invalidateSize(),200);
+ }catch(e){msg.textContent=e.message||'نمایش نقشه ممکن نشد.';}
 }
+function showCoordinates(coords,mode,title,originOverride){if(mode==='route'&&originOverride){showMap(originOverride,coords,title);return;}if(mode==='route'&&navigator.geolocation){const ui=openPanel(title||'مسیریابی','نقشه تعاملی · داخل ایران‌من'),p=el('p','','در حال دریافت موقعیت فعلی…');ui.body.appendChild(p);navigator.geolocation.getCurrentPosition(x=>overlay&&showMap(x.coords.latitude+','+x.coords.longitude,coords,title),()=>{if(overlay)p.textContent='مجوز GPS داده نشد؛ نقشه مقصد را می‌توان جداگانه دید.';},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});return;}showMap('',coords,title);}
 function showSource(url){
  let host='منبع بیرونی';try{host=new URL(url,location.href).hostname;}catch(_){}
  const ui=openPanel('اطلاعات منبع','پیوند بیرونی مدیریت شد');
@@ -109,5 +86,5 @@ document.addEventListener('click',function(e){
   if(/^https?:\/\//i.test(href)){e.preventDefault();e.stopImmediatePropagation();openExternal(href,link.textContent.trim()||'منبع');}
  }
 },true);
-window.IranemanInternal={openExternal,showWiki,showCoordinates,close,isOpen};
+window.IranemanInternal={openExternal,showWiki,showCoordinates,showMap,close,isOpen};
 })();
