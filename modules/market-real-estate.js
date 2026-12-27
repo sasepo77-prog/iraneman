@@ -104,7 +104,7 @@ function cardHtml(p,chain,options={}){
  }
  const img=canImage?'<div class="market-re-image-frame"><img class="market-re-image" loading="lazy" referrerpolicy="no-referrer" src="'+esc(SITE+imagePath)+'" alt="'+esc('کارت تصویری قیمت املاک '+title)+'"><div class="market-re-image-fallback" hidden>کارت تصویری این محدوده در دسترس نیست؛ اطلاعات عددی زیر معتبر است.</div></div>':'';
  const meta='<div class="market-re-meta">'+esc(coverageText(p))+' · تاریخ داده: '+esc(p.asOf||p.asOfDate||'نامشخص')+'</div>';
- const source='<span class="market-re-source">منبع عدد و روش محاسبه: نمودا · جزئیات منبع در بخش معرفی داده‌ها</span>';
+ const source='<a class="market-re-source" href="'+esc(pageUrl)+'" target="_blank" rel="noopener noreferrer">منبع عدد و روش محاسبه: نمودا</a>';
  const action=options.selectable&&idOf(p)?'<button class="market-re-select" type="button" data-re-id="'+idOf(p)+'" data-re-kind="'+esc(kind)+'" aria-label="نمایش '+esc(title)+'">مشاهده '+(kind==='province'?'شهرها':kind==='city'?'محله‌ها':'این محدوده')+' ←</button>':'';
  return '<article class="market-re-card">'+
   (img||'')+

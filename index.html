@@ -368,7 +368,7 @@
   function syncBackButton() {
     if (!webApp.BackButton) return;
     var album = document.getElementById('provinceAlbum');
-    if ((album && !album.classList.contains('hidden')) || currentView() !== 'home' || !document.getElementById('quizOverlay').classList.contains('hidden') ||
+    if ((window.IranemanInternal && window.IranemanInternal.isOpen()) || (album && !album.classList.contains('hidden')) || currentView() !== 'home' || !document.getElementById('quizOverlay').classList.contains('hidden') ||
         !document.getElementById('confirmOverlay').classList.contains('hidden')) {
       webApp.BackButton.show();
     } else {
@@ -380,7 +380,9 @@
     var album = document.getElementById('provinceAlbum');
     var quiz = document.getElementById('quizOverlay');
     var confirm = document.getElementById('confirmOverlay');
-    if (album && !album.classList.contains('hidden') && window.App && window.App.closeProvinceAlbum) {
+    if (window.IranemanInternal && window.IranemanInternal.isOpen()) {
+      window.IranemanInternal.close();
+    } else if (album && !album.classList.contains('hidden') && window.App && window.App.closeProvinceAlbum) {
       window.App.closeProvinceAlbum();
     } else if (quiz && !quiz.classList.contains('hidden') && window.Quiz) {
       window.Quiz.close();

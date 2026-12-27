@@ -7,7 +7,7 @@ function close(){
  if(!overlay)return;overlay.remove();overlay=null;
  if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
  const wa=window.Eitaa&&window.Eitaa.WebApp;
- if(wa&&wa.BackButton&&typeof wa.BackButton.hide==='function')wa.BackButton.hide();
+ if(wa&&wa.BackButton){const active=document.querySelector('[data-v]:not(.hidden)');if(active&&active.getAttribute('data-v')!=='home'&&typeof wa.BackButton.show==='function')wa.BackButton.show();else if(typeof wa.BackButton.hide==='function')wa.BackButton.hide();}
 }
 function isOpen(){return !!overlay;}
 function fallbackCopy(value){
@@ -27,7 +27,7 @@ function openPanel(title,kicker){
  copy.append(el('span','eitaa-internal-kicker',kicker||'نمایش داخل ایران‌من'),el('h2','eitaa-internal-title',title));
  const x=el('button','eitaa-internal-close','×');x.type='button';x.setAttribute('aria-label','بستن');x.addEventListener('click',close);head.append(copy,x);
  const body=el('div','eitaa-internal-content'),actions=el('div','eitaa-internal-actions'),status=el('div','eitaa-internal-note','برای ادامه، همین‌جا در ایران‌من بمانید.');
- panel.append(head,body,actions,status);overlay.appendChild(panel);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ panel.append(head,body,actions,status);overlay.appendChild(panel);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});overlay.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
  document.body.appendChild(overlay);
  const wa=window.Eitaa&&window.Eitaa.WebApp;if(wa&&wa.BackButton&&typeof wa.BackButton.show==='function')wa.BackButton.show();x.focus();
  return {body,actions,status};
@@ -72,7 +72,7 @@ function openExternal(url,label){
  const title=safeWikiTitle(url);if(title){showWiki(title);return;}
  try{
   const u=new URL(url,location.href);
-  if(/(^|\\.)google\\.com$/.test(u.hostname)&&u.pathname.startsWith('/maps/')){
+  if(/(^|\.)google\.com$/.test(u.hostname)&&u.pathname.startsWith('/maps/')){
    const dest=u.searchParams.get('destination')||u.searchParams.get('query')||'',origin=u.searchParams.get('origin')||'';
    showCoordinates(dest||origin,dest?'route':'point',label||'مسیریابی');return;
   }
@@ -80,13 +80,14 @@ function openExternal(url,label){
  showSource(url);
 }
 document.addEventListener('click',function(e){
+ if(!(window.Eitaa&&window.Eitaa.WebApp))return;
  const map=e.target.closest&&e.target.closest('[data-internal-map]');
  if(map){e.preventDefault();e.stopImmediatePropagation();showCoordinates(map.dataset.internalMap,map.dataset.mapMode,map.dataset.mapMode==='route'?'مسیریابی از موقعیت من':'مکان نزدیک شما');return;}
  const link=e.target.closest&&e.target.closest('a[href]');if(!link)return;
  const href=link.getAttribute('href')||'';
- if(link.matches('[data-wiki-open],#imageQuizSource,[target="_blank"],[target="_new"]')||/^https?:\\/\\//i.test(href)){
+ if(link.matches('[data-wiki-open],#imageQuizSource,[target="_blank"],[target="_new"]')||/^https?:\/\//i.test(href)){
   const title=link.dataset.wikiArticleTitle||'';if(link.matches('[data-wiki-open]')&&title){e.preventDefault();e.stopImmediatePropagation();showWiki(title);return;}
-  if(/^https?:\\/\\//i.test(href)){e.preventDefault();e.stopImmediatePropagation();openExternal(href,link.textContent.trim()||'منبع');}
+  if(/^https?:\/\//i.test(href)){e.preventDefault();e.stopImmediatePropagation();openExternal(href,link.textContent.trim()||'منبع');}
  }
 },true);
 window.IranemanInternal={openExternal,showWiki,showCoordinates,close,isOpen};
