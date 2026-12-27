@@ -3586,10 +3586,9 @@ html { min-height:100%; overscroll-behavior-y:contain; scroll-padding-top:14px; 
 body { min-height:100%; overscroll-behavior-y:contain; -webkit-tap-highlight-color:transparent; }
 button,a,input,select,textarea { touch-action:manipulation; }
 button,.bottom-nav a,.bottom-nav button { -webkit-user-select:none; user-select:none; }
-.bottom-nav { padding-bottom:max(9px,env(safe-area-inset-bottom)); }
 .bottom-nav button { min-height:48px; }
 .eitaa-internal-overlay { position:fixed; inset:0; z-index:10000; display:flex; align-items:flex-end; justify-content:center; padding:14px 12px max(14px,env(safe-area-inset-bottom)); background:rgba(2,8,16,.72); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
-.eitaa-internal-panel { width:min(100%,680px); max-height:min(86dvh,760px); overflow:auto; overscroll-behavior:contain; border:1px solid rgba(245,197,107,.24); border-radius:22px; padding:20px; background:linear-gradient(160deg,#172b42,#0d1b2c 72%); color:#f3f6fa; box-shadow:0 22px 70px rgba(0,0,0,.48); }
+.eitaa-internal-panel { width:min(100%,680px); max-height:86vh; max-height:min(86dvh,760px); overflow:auto; overscroll-behavior:contain; border:1px solid rgba(245,197,107,.24); border-radius:22px; padding:20px; background:linear-gradient(160deg,#172b42,#0d1b2c 72%); color:#f3f6fa; box-shadow:0 22px 70px rgba(0,0,0,.48); }
 .eitaa-internal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px; }
 .eitaa-internal-kicker { display:block; color:#e7bd70; font-size:11px; font-weight:800; margin-bottom:5px; }
 .eitaa-internal-title { margin:0; font-size:clamp(18px,4vw,23px); line-height:1.6; }

@@ -38,14 +38,16 @@ function safeWikiTitle(url){
 async function showWiki(title){
  const ui=openPanel(title,'دانشنامه فارسی · نمایش داخلی');ui.body.append(el('p','','در حال دریافت خلاصه مقاله…'));
  try{
-  const response=await fetch('https://fa.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_')),{headers:{'Accept':'application/json'}});
-  if(!response.ok)throw new Error('summary unavailable');const data=await response.json();if(!overlay)return;
+  const params=new URLSearchParams({action:'query',prop:'extracts|pageimages',exintro:'1',explaintext:'1',exchars:'2200',piprop:'thumbnail',pithumbsize:'720',format:'json',origin:'*',titles:title});
+  const response=await fetch('https://fa.wikipedia.org/w/api.php?'+params.toString(),{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('article unavailable');const payload=await response.json();if(!overlay)return;
+  const pages=payload.query&&payload.query.pages||{},data=Object.values(pages)[0];
+  if(!data||data.missing!==undefined)throw new Error('article not found');
   ui.body.replaceChildren();
   if(data.thumbnail&&data.thumbnail.source){const img=el('img');img.src=data.thumbnail.source;img.alt=title;img.loading='lazy';ui.body.appendChild(img);}
-  if(data.description)ui.body.append(el('p','',data.description));
   ui.body.append(el('p','',data.extract||'خلاصه‌ای برای این مقاله در دسترس نیست.'));
   ui.status.textContent='عنوان مقاله: '+(data.title||title)+' · منبع: ویکی‌پدیای فارسی';
- }catch(_){if(!overlay)return;ui.body.replaceChildren(el('p','','دریافت خلاصه مقاله ممکن نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.'));ui.status.textContent='مرورگر خارجی باز نخواهد شد.';}
+ }catch(_){if(!overlay)return;ui.body.replaceChildren(el('p','','دریافت مقاله ممکن نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.'));ui.status.textContent='مرورگر خارجی باز نخواهد شد.';}
 }
 function showCoordinates(coords,mode,title){
  const ui=openPanel(title||'مکان و مسیر','نقشه و مسیریابی · داخل ایران‌من'),parts=String(coords||'').split(',').map(Number);
