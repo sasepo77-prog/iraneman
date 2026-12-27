@@ -43,7 +43,7 @@ async function showWiki(title){
   const r=await fetch('https://fa.wikipedia.org/w/api.php?'+q);if(!r.ok)throw Error('پاسخ ویکی‌پدیا دریافت نشد.');
   const d=await r.json();if(!overlay)return;const p=Object.values(d.query?.pages||{})[0];if(!p||p.missing!==undefined)throw Error('این عنوان در ویکی‌پدیای فارسی پیدا نشد.');
   ui.body.replaceChildren();if(p.thumbnail?.source){const img=el('img');img.src=p.thumbnail.source;img.alt=p.title;img.loading='lazy';ui.body.appendChild(img);}
-  const article=el('div','eitaa-wiki-article'),lines=String(p.extract||'').split(/\\n+/);lines.forEach(line=>{line=line.trim();if(!line)return;const heading=line.match(/^=+\\s*(.*?)\\s*=+$/);article.appendChild(el(heading?'h3':'p','',heading?heading[1]:line));});
+  const article=el('div','eitaa-wiki-article'),lines=String(p.extract||'').split(String.fromCharCode(10));lines.forEach(line=>{line=line.trim();if(!line)return;const heading=line.startsWith('==')&&line.endsWith('==');article.appendChild(el(heading?'h3':'p','',heading?line.replaceAll('=','').trim():line));});
   if(!article.textContent.trim())throw Error('متن مقاله خالی است یا دریافت نشد.');
   ui.body.appendChild(article);ui.status.textContent='متن مقاله: '+p.title+' · منبع: ویکی‌پدیای فارسی';if(p.fullurl)ui.actions.appendChild(action('کپی پیوند مقاله',()=>copyText(p.fullurl)));
  }catch(e){if(!overlay)return;ui.body.replaceChildren(el('p','','دریافت مقاله ممکن نشد: '+(e.message||'خطای ناشناخته')));ui.status.textContent='عنوان مقاله یا اتصال اینترنت را بررسی کن.';}
