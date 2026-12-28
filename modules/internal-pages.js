@@ -79,6 +79,18 @@ document.addEventListener('click',function(e){
  if(!(window.Eitaa&&window.Eitaa.WebApp))return;
  const map=e.target.closest&&e.target.closest('[data-internal-map]');
  if(map){e.preventDefault();e.stopImmediatePropagation();showCoordinates(map.dataset.internalMap,map.dataset.mapMode,map.dataset.mapMode==='route'?'مسیریابی از موقعیت من':'مکان نزدیک شما');return;}
+ const newsLink=e.target.closest&&e.target.closest('a.news-open-source[href]');
+ if(newsLink){
+  const href=newsLink.getAttribute('href')||'';
+  if(/^https:\/\//i.test(href)){
+   e.preventDefault();e.stopImmediatePropagation();
+   const wa=window.Eitaa&&window.Eitaa.WebApp;
+   if(wa&&typeof wa.openLink==='function'){
+    try{wa.openLink(href);}catch(_){window.open(href,'_blank','noopener,noreferrer');}
+   }else{window.open(href,'_blank','noopener,noreferrer');}
+  }
+  return;
+ }
  const link=e.target.closest&&e.target.closest('a[href]');if(!link)return;
  const href=link.getAttribute('href')||'';
  if(link.matches('[data-wiki-open],#imageQuizSource,[target="_blank"],[target="_new"]')||/^https?:\/\//i.test(href)){
