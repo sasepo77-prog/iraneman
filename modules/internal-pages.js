@@ -76,9 +76,11 @@ function openExternal(url,label){
  showSource(url);
 }
 document.addEventListener('click',function(e){
- if(!(window.Eitaa&&window.Eitaa.WebApp))return;
  const map=e.target.closest&&e.target.closest('[data-internal-map]');
- if(map){e.preventDefault();e.stopImmediatePropagation();showCoordinates(map.dataset.internalMap,map.dataset.mapMode,map.dataset.mapMode==='route'?'مسیریابی از موقعیت من':'مکان نزدیک شما');return;}
+ if(map){
+  if(window.Eitaa&&window.Eitaa.WebApp){e.preventDefault();e.stopImmediatePropagation();showCoordinates(map.dataset.internalMap,map.dataset.mapMode,map.dataset.mapMode==='route'?'مسیریابی از موقعیت من':'مکان نزدیک شما');}
+  return;
+ }
  const officialLink=e.target.closest&&e.target.closest('a.ir-official-source[href]');
  if(officialLink){
   const href=officialLink.getAttribute('href')||'';
