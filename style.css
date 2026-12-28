@@ -3718,3 +3718,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #wikiList .wiki-image-credit{display:none}
 @media(min-width:560px){#wikiList,.province-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.wiki-card-content{padding:13px}.wiki-card-content>strong{font-size:13px}.wiki-card-actions>span{min-height:37px;font-size:10px}}
 @media(max-width:350px){#wikiList,.province-gallery-grid{gap:8px}.wiki-card-content{padding:9px 8px}.wiki-card-content>strong{font-size:11px}.wiki-card-actions{gap:4px}.wiki-card-actions>span{font-size:8px;min-height:32px}}
+
+
+/* نتیجه تمام‌صفحه نبرد آنلاین دو نفره */
+#competitionGamePanel.is-result{position:fixed;inset:0;z-index:100000;margin:0;box-sizing:border-box;width:100%;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:0;background:radial-gradient(circle at 50% 12%,rgba(218,177,91,.18),transparent 42%),#081b30;display:flex;flex-direction:column;justify-content:center;color:#fff}
+#competitionGamePanel.is-result #competitionResultArea{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:min(100%,680px);margin:auto;text-align:center}
+#competitionGamePanel.is-result #competitionResultArea>h4{font-size:clamp(25px,6vw,42px);margin:8px 0 14px;color:#f3d28a}
+#competitionGamePanel.is-result #competitionResultHeadline{font-size:clamp(23px,5.5vw,36px);font-weight:950;line-height:1.8;margin:8px 0 20px}
+#competitionGamePanel.is-result #competitionResultArea.is-local-winner #competitionResultHeadline{color:#7ee6ad}
+#competitionGamePanel.is-result #competitionResultArea.is-local-loser #competitionResultHeadline{color:#ff9a9a}
+#competitionGamePanel.is-result #competitionResultArea.is-draw #competitionResultHeadline{color:#f3d28a}
+#competitionGamePanel.is-result .competition-scoreboard{width:100%;max-width:560px}
+#competitionGamePanel.is-result .competition-score-row{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.13);color:#fff;text-align:right}
+#competitionGamePanel.is-result .competition-score-row small{color:#c6d4e4}
+#competitionGamePanel.is-result .competition-score-row.is-winner{border-color:#e8c477;background:rgba(232,196,119,.14)}
+body.competition-live-lock{overflow:hidden!important}
+
+/* حدس تصویر: پرسش و کارنامه تمام‌صفحه، هم‌الگوی نبرد آنلاین */
+body.image-quiz-live-lock{overflow:hidden!important}
+#imageQuizView.is-playing,#imageQuizView.is-result{position:fixed;inset:0;z-index:99998;box-sizing:border-box;width:100%;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:calc(16px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 0,rgba(37,130,157,.2),transparent 45%),#081b30;display:flex;flex-direction:column;justify-content:center;color:#fff}
+#imageQuizView.is-playing .page-heading,#imageQuizView.is-playing .image-quiz-intro,#imageQuizView.is-playing .image-quiz-stats,#imageQuizView.is-playing .image-quiz-footer{display:none!important}
+#imageQuizView.is-playing .image-quiz-card{display:flex;flex-direction:column;justify-content:center;width:min(100%,720px);box-sizing:border-box;margin:auto;padding:14px;border:1px solid rgba(226,190,112,.3);background:linear-gradient(145deg,#142e4b,#091a30)}
+#imageQuizView.is-playing #imageQuizPhoto{height:clamp(190px,42vh,390px);max-height:42vh;object-fit:contain;background:#061426}
+#imageQuizView.is-playing .image-quiz-question span{font-size:clamp(18px,4vw,25px)}
+#imageQuizView.is-playing .image-quiz-option{min-height:54px;font-size:clamp(13px,3vw,16px)}
+#imageQuizView.is-playing .image-quiz-next{min-height:48px}
+#imageQuizView.is-result .page-heading,#imageQuizView.is-result .image-quiz-intro,#imageQuizView.is-result .image-quiz-stats,#imageQuizView.is-result .image-quiz-card,#imageQuizView.is-result .image-quiz-footer{display:none!important}
+.image-quiz-result-screen{width:min(100%,620px);box-sizing:border-box;margin:auto;padding:30px 20px;border:1px solid rgba(226,190,112,.3);border-radius:26px;background:linear-gradient(145deg,#142e4b,#091a30);box-shadow:0 20px 60px rgba(0,0,0,.32);text-align:center}
+.image-quiz-result-emblem{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 18px;border:1px solid rgba(226,190,112,.4);border-radius:50%;background:rgba(226,190,112,.12);font-size:46px}
+.image-quiz-result-screen h2{margin:12px 0;color:#f4d28d;font-size:clamp(25px,6vw,38px)}
+.image-quiz-result-screen>strong{display:block;margin:12px 0;color:#8ee5b2;font-size:clamp(22px,5vw,32px)}
+.image-quiz-result-screen p{color:#d2dfec;line-height:2;font-size:14px}
+.image-quiz-result-screen button{width:100%;min-height:48px;margin-top:10px}

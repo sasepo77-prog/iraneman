@@ -141,9 +141,16 @@ import "./competition-auth.js";
     const players=Array.isArray(result.players)?result.players:[];
     const top=Math.max(0,...players.map(p=>Number(p.score)||0));
     const winners=players.filter(p=>Number(p.score)===top);
-    $("competitionResultHeadline").textContent=winners.length>1
-      ? "مسابقه با تساوی به پایان رسید."
-      : "قهرمان این مسابقه: "+(winners[0]?.display_name || "بازیکن")+" 🎉";
+    let currentUserId=null;
+    try{const auth=window.IranemanCompetitionAuth;const userResult=await auth?.client?.auth?.getUser?.();currentUserId=userResult?.data?.user?.id||null;}catch(_){}
+    const me=players.find(p=>p.is_me===true||p.is_current_user===true||p.user_id===currentUserId||p.auth_user_id===currentUserId||p.player_id===currentUserId||p.userId===currentUserId);
+    const tied=winners.length>1;
+    const localWon=!!me&&!!(me.is_winner||winners.includes(me));
+    const localHeadline=tied?"بازی مساوی شد":(me?(localWon?"شما برنده بازی هستید 🏆":"شما بازنده بازی هستید"):"نتیجه نهایی مسابقه");
+    $("competitionResultHeadline").textContent=localHeadline;
+    $("competitionResultArea").classList.toggle("is-local-winner",!tied&&localWon);
+    $("competitionResultArea").classList.toggle("is-local-loser",!tied&&!!me&&!localWon);
+    $("competitionResultArea").classList.toggle("is-draw",tied);
     const board=$("competitionScoreboard");
     board.replaceChildren();
     players.forEach((p,index)=>{

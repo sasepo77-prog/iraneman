@@ -82,11 +82,13 @@ function stats(){
 function finish(exhausted=false){
  active=false;questionBusy=false;
  $('imageQuizCount').textContent=answeredCount+' / '+TARGET;$('imageQuizProvince').textContent='پایان';
- $('imageQuizLoading').hidden=false;
- $('imageQuizLoading').textContent=exhausted&&shownCount<TARGET?'همه مکان‌های دارای تصویر معتبر بررسی شدند. این دور با '+shownCount+' پرسش تصویری به پایان رسید.':'🏆 مسابقه تمام شد! از '+answeredCount+' پرسش، '+score+' پاسخ درست دادی.';
  $('imageQuizPhoto').hidden=true;$('imageQuizOptions').innerHTML='';
- $('imageQuizFeedback').textContent=score>=8?'عالی بود! شناختت از جاذبه‌های ایران چشمگیر است.':score>=5?'خوب بود؛ با ادامه بازی مکان‌های بیشتری را بشناس.':'یک دور دیگر بازی کن و جاذبه‌های بیشتری کشف کن.';
- $('imageQuizNext').disabled=true;$('imageQuizNext').textContent='مسابقه تمام شد';
+ $('imageQuizCard').hidden=true;
+ $('imageQuizResultScore').textContent=score+' از '+answeredCount+' پاسخ درست';
+ $('imageQuizResultMessage').textContent=exhausted&&shownCount<TARGET?'همه مکان‌های دارای تصویر معتبر بررسی شدند. این دور با '+shownCount+' پرسش تصویری به پایان رسید.':(score>=8?'عالی بود! شناختت از جاذبه‌های ایران چشمگیر است.':score>=5?'خوب بود؛ با ادامه بازی مکان‌های بیشتری را بشناس.':'یک دور دیگر بازی کن و جاذبه‌های بیشتری کشف کن.');
+ $('imageQuizResultArea').hidden=false;
+ $('imageQuizView').classList.remove('is-playing');$('imageQuizView').classList.add('is-result');
+ document.body.classList.add('image-quiz-live-lock');
 }
 function bindChoices(place,token){
  const choices=shuffle([place,...shuffle(places.filter(x=>norm(x.name)!==norm(place.name))).slice(0,3)]);
@@ -124,15 +126,19 @@ async function nextAvailable(){
 async function start(){
  if(!$('imageQuizCard'))return;
  active=true;requestToken++;score=0;answeredCount=0;shownCount=0;answered=false;questionBusy=true;current=null;
+ $('imageQuizView').classList.remove('is-result');$('imageQuizView').classList.add('is-playing');document.body.classList.add('image-quiz-live-lock');
+ $('imageQuizCard').hidden=false;$('imageQuizResultArea').hidden=true;
  $('imageQuizNext').textContent='پرسش بعدی ←';setLoading('در حال آماده‌سازی مسابقه…');
  try{const all=await loadPlaces();if(!all.length)throw Error('هنوز جاذبه‌ای برای مسابقه ثبت نشده است.');pool=shuffle(all);await nextAvailable()}
  catch(error){active=false;questionBusy=false;setLoading(error.message||'آماده‌سازی مسابقه ناموفق بود.')}
 }
-function stop(){active=false;requestToken++;questionBusy=false;pool=[]}
+function stop(){active=false;requestToken++;questionBusy=false;pool=[];$('imageQuizView')?.classList.remove('is-playing','is-result');document.body.classList.remove('image-quiz-live-lock');}
 function init(){
  if(!$('imageQuizCard'))return;
  $('imageQuizNext').addEventListener('click',()=>{if(!answered||questionBusy)return;if(shownCount>=TARGET)finish(false);else nextAvailable()});
  $('imageQuizRestart').addEventListener('click',start);
+ $('imageQuizResultRestart')?.addEventListener('click',start);
+ $('imageQuizResultHome')?.addEventListener('click',()=>{stop();window.App?.show?.('home');});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.ImageQuiz={start,stop};
