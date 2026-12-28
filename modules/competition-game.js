@@ -50,6 +50,7 @@ import "./competition-auth.js";
   }
   function showPanel(){
     setPlayingMode(false);
+    $("competitionGamePanel").classList.remove("is-result");
     $("competitionGamePanel").hidden=false;
     $("competitionGameIntro").hidden=false;
     $("competitionQuestionArea").hidden=true;
@@ -135,6 +136,10 @@ import "./competition-auth.js";
     state.lastResult=true;
     stop();
     setPlayingMode(false);
+    // نتیجه باید حالت تمام‌صفحه مستقل از حالت پرسش داشته باشد.
+    $("competitionGamePanel").classList.remove("is-playing");
+    $("competitionGamePanel").classList.add("is-result");
+    document.body.classList.add("competition-live-lock");
     $("competitionQuestionArea").hidden=true;
     $("competitionGameIntro").hidden=true;
     $("competitionResultArea").hidden=false;
