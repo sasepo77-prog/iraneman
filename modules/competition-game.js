@@ -208,7 +208,26 @@ import "./competition-auth.js";
   window.addEventListener("iraneman:match-active",event=>start(event.detail?.matchId));
   window.addEventListener("iraneman:match-restored",event=>start(event.detail?.matchId));
   // پل مستقیم برای جلوگیری از گم‌شدن رویداد فعال‌شدن اتاق بین دو ماژول.
-  window.IranemanCompetitionGame = { start };
+  function exit(){
+    const panel=$("competitionGamePanel");
+    if(!state.lastResult && !panel?.classList.contains("is-result")) return false;
+    stop();
+    if(panel){
+      panel.classList.remove("is-playing","is-result");
+      panel.hidden=true;
+    }
+    document.body.classList.remove("competition-live-lock");
+    state.matchId=null;
+    state.question=null;
+    state.position=0;
+    state.localAnswered=false;
+    state.busy=false;
+    state.lastResult=false;
+    state.resultLoading=false;
+    try{localStorage.removeItem("iraneman_active_match_id");}catch(_){}
+    return true;
+  }
+  window.IranemanCompetitionGame = { start, exit };
   const recoverActiveRoom = () => {
     const existing = window.IranemanCompetitionMatch?.getMatchId?.();
     if (existing) start(existing);
