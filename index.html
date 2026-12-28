@@ -28,7 +28,7 @@
 <section class="home-block home-quick-block"><div class="home-block-heading"><div><span class="eyebrow">دسترسی یک‌لمسی</span><h2>از کجا شروع کنیم؟</h2></div><span class="home-block-mark">۰۲</span></div><div class="home-quick-grid">
 <button class="home-quick-card quick-discover" type="button" data-go="map"><span class="home-quick-icon">🗺️</span><strong>کشف ایران</strong><small>استان‌ها و دیدنی‌ها</small><b>←</b></button>
 <button class="home-quick-card quick-battle" type="button" data-go="battle"><span class="home-quick-icon">⚔️</span><strong>نبرد دانایی</strong><small>بازی و رقابت</small><b>←</b></button>
-<button class="home-quick-card quick-economy" type="button" data-go="market"><span class="home-quick-icon">📈</span><strong>نبض اقتصاد</strong><small>بازارهای ایران</small><b>←</b></button>
+<button class="home-quick-card quick-news" type="button" data-go="news"><span class="home-quick-icon">📰</span><strong>مرکز خبری</strong><small>آخرین خبرهای داخلی</small><b>←</b></button>\n<button class="home-quick-card quick-economy" type="button" data-go="market"><span class="home-quick-icon">📈</span><strong>نبض اقتصاد</strong><small>بازارهای ایران</small><b>←</b></button>
 <button class="home-quick-card quick-travel" type="button" data-go="iranGard"><span class="home-quick-icon">🧭</span><strong>ایران‌گرد</strong><small>برنامه‌ریزی سفر</small><b>←</b></button>
 </div></section>
 
@@ -199,7 +199,7 @@
 
 
 
-<section id="marketView" data-v="market" class="hidden">
+<section id="newsView" data-v="news" class="hidden"><div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">رصد خبرگزاری‌های داخلی</span><h2>مرکز خبری ایران‌من</h2></div><button id="newsRefresh" class="news-refresh" type="button" aria-label="به‌روزرسانی اخبار">⟳</button></div><div class="news-hero"><div><span class="news-live-dot"></span><span class="eyebrow">خبرهای تازه از منابع اصلی</span><h3>نبض خبر ایران</h3><p>خبرها جداگانه و بدون ادغام، با نام خبرگزاری و پیوند مستقیم به گزارش اصلی.</p></div><div class="news-hero-mark">📰</div></div><div class="news-integrity-note">منبع هر خبر مشخص است. انتشار خبر در این بخش به‌معنای تأیید مستقل صحت ادعاهای آن نیست؛ برای جزئیات، گزارش اصلی را بخوان.</div><div class="news-toolbar"><strong id="newsCount">— خبر</strong><small id="newsUpdated">در انتظار دریافت خبرها</small></div><div id="newsCategories" class="news-categories"></div><p id="newsStatus" class="news-status" aria-live="polite">برای دریافت خبرهای تازه آماده است.</p><div id="newsList" class="news-list"><div class="news-empty"><span>📰</span><strong>خبرها هنوز دریافت نشده‌اند</strong><small>برای مشاهده تازه‌ترین خبرهای خبرگزاری‌های داخلی وارد این بخش شو.</small></div></div><div class="news-source-foot">منابع نسخه نخست: ایرنا، ایسنا، خبرگزاری مهر، تسنیم و باشگاه خبرنگاران جوان.</div></section>\n<section id="marketView" data-v="market" class="hidden">
   <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">رصد بازارهای ایران</span><h2>نبض اقتصاد ایران</h2></div></div>
   <div id="marketHub" class="market-hub">
     <div class="market-hub-hero">
@@ -330,7 +330,7 @@
 </section>
 
 <div id="miniPlayer" class="mini-player hidden"><span id="mpText"></span><button id="mpClose">✕</button></div>
-<nav class="bottom-nav" aria-label="ناوبری اصلی ایران‌من"><button class="active" data-view="home"><span>⌂</span>خانه</button><button data-view="market"><span>📈</span>اقتصاد</button><button data-view="map"><span>🗺️</span>کشف ایران</button><button data-view="wiki"><span>📚</span>دانشنامه</button><button data-view="battle"><span>⚔️</span>نبرد</button><button data-view="profile"><span>🏆</span>من</button></nav>
+<nav class="bottom-nav" aria-label="ناوبری اصلی ایران‌من"><button class="active" data-view="home"><span>⌂</span>خانه</button><button data-view="market"><span>📈</span>اقتصاد</button><button data-view="news"><span>📰</span>خبر</button><button data-view="map"><span>🗺️</span>کشف ایران</button><button data-view="wiki"><span>📚</span>دانشنامه</button><button data-view="battle"><span>⚔️</span>نبرد</button><button data-view="profile"><span>🏆</span>من</button></nav>
 </div>
 
 <div id="quizOverlay" class="overlay hidden"><div class="quiz-panel"><div class="quiz-top"><button id="closeQuiz">✕</button><span id="quizCounter">پرسش ۱</span><span id="quizScore">۰ امتیاز</span></div><div class="quiz-progress"><div id="quizProgress"></div></div><div class="quiz-progress timer hidden" id="timerWrap"><div id="timerBar"></div></div><div class="quiz-category" id="quizCategory">دانایی ایران</div><h2 id="questionText">پرسش</h2><div id="answers" class="answers"></div><div id="feedback" class="feedback"></div><div id="refBox"></div><button id="nextQuestion" class="primary-btn next-btn" disabled>پرسش بعدی ←</button></div></div>
@@ -355,7 +355,7 @@
 <script src="modules/quiz.js"></script>
 <script src="app.js?v=eitaa-internal-pages-v1"></script>
 <script src="modules/map.js"></script>
-<script src="modules/market-pulse.js?v=3"></script>
+<script src="modules/market-pulse.js?v=3"></script><script src="modules/news-center.js?v=1"></script>
 <script src="modules/market-cars.js?v=10"></script>
 <script src="modules/market-real-estate.js?v=6"></script>
 <script src="modules/nearby-places.js?v=5"></script>

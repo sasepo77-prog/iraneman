@@ -3750,3 +3750,18 @@ body.image-quiz-live-lock{overflow:hidden!important}
 .image-quiz-result-screen>strong{display:block;margin:12px 0;color:#8ee5b2;font-size:clamp(22px,5vw,32px)}
 .image-quiz-result-screen p{color:#d2dfec;line-height:2;font-size:14px}
 .image-quiz-result-screen button{width:100%;min-height:48px;margin-top:10px}
+
+/* مرکز خبری ایران‌من */
+.news-refresh{width:42px;height:42px;border:1px solid var(--line-gold);border-radius:14px;background:var(--panel);color:var(--gold);font-size:25px}
+.news-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px;margin:12px 0;border:1px solid var(--line-gold);border-radius:20px;background:radial-gradient(circle at 12% 20%,rgba(245,197,107,.18),transparent 38%),linear-gradient(130deg,#183b53,#10233a)}
+.news-hero h3{margin:6px 0;font-size:23px;color:#fff}.news-hero p{margin:0;color:#c1d0df;font-size:11px;line-height:2}.news-hero-mark{font-size:48px;filter:drop-shadow(0 8px 18px #0005)}
+.news-live-dot,.news-source i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:6px;box-shadow:0 0 0 4px #5ed6a022}
+.news-integrity-note{padding:10px 12px;border:1px solid rgba(100,217,232,.2);border-radius:12px;background:rgba(100,217,232,.06);color:#c3dce4;font-size:10px;line-height:2}
+.news-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 2px 8px}.news-toolbar strong{color:var(--gold)}.news-toolbar small,.news-status{font-size:10px;color:var(--muted)}
+.news-categories{display:flex;gap:7px;overflow-x:auto;padding:5px 1px 10px;scrollbar-width:none}.news-categories::-webkit-scrollbar{display:none}
+.news-filter{white-space:nowrap;padding:7px 13px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--muted);font-size:11px}.news-filter.active{border-color:var(--gold);background:rgba(245,197,107,.13);color:var(--gold-light)}
+.news-list{display:grid;gap:11px}.news-item{padding:14px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(27,52,78,.96),rgba(14,32,52,.98));box-shadow:var(--shadow-sm)}
+.news-item-top,.news-item-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}.news-category{font-size:10px;color:var(--gold);font-weight:800}.news-time{font-size:9px;color:var(--muted-2)}.news-item h3{font-size:14px;line-height:1.9;margin:8px 0;color:#f5f7fb}.news-item p{font-size:11px;line-height:2;color:#b8c8d8;margin:0 0 10px}
+.news-item-footer{border-top:1px solid var(--line);padding-top:10px}.news-source{font-size:10px;color:#d4dfeb;white-space:nowrap}.news-item-footer a{font-size:10px;color:var(--gold-light);text-decoration:none}.news-item-footer a b{font-size:13px}
+.news-empty{padding:28px 15px;text-align:center;border:1px dashed var(--line-gold);border-radius:16px;color:var(--muted)}.news-empty>span{display:block;font-size:32px;margin-bottom:8px}.news-empty strong,.news-empty small{display:block}.news-empty strong{color:var(--text);margin-bottom:5px}.news-empty small{font-size:10px}
+.news-status{line-height:1.9;margin:4px 2px 10px}.news-source-foot{padding:15px 3px;color:var(--muted-2);font-size:9px;line-height:2}
