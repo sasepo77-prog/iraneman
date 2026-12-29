@@ -4,12 +4,18 @@ const SOURCES = [
   { id: "irna", name: "ایرنا", url: "https://www.irna.ir/rss", site: "https://www.irna.ir" },
   { id: "isna", name: "ایسنا", url: "https://www.isna.ir/rss", site: "https://www.isna.ir" },
   { id: "mehr", name: "خبرگزاری مهر", url: "https://www.mehrnews.com/rss", site: "https://www.mehrnews.com" },
-  { id: "tasnim", name: "خبرگزاری تسنیم", url: "https://www.tasnimnews.com/fa/rss", site: "https://www.tasnimnews.com" },
+  { id: "tasnim", name: "خبرگزاری تسنیم", url: "https://www.tasnimnews.ir/fa/rss/feed/0/8/0/%D9%85%D9%87%D9%85%D8%AA%D8%B1%DB%8C%D9%86-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%AA%D8%B3%D9%86%DB%8C%D9%85", site: "https://www.tasnimnews.ir" },
   { id: "yjc", name: "باشگاه خبرنگاران جوان", url: "https://www.yjc.ir/fa/rss/allnews", site: "https://www.yjc.ir" },
   { id: "tabnak", name: "تابناک", url: "https://www.tabnak.ir/fa/rss/allnews", site: "https://www.tabnak.ir" },
   { id: "khabaronline", name: "خبرآنلاین", url: "https://www.khabaronline.ir/rss", site: "https://www.khabaronline.ir" },
   { id: "asriran", name: "عصر ایران", url: "https://www.asriran.com/fa/rss/allnews", site: "https://www.asriran.com" },
-  { id: "hamshahri", name: "همشهری آنلاین", url: "https://www.hamshahrionline.ir/rss", site: "https://www.hamshahrionline.ir" }
+  { id: "hamshahri", name: "همشهری آنلاین", url: "https://www.hamshahrionline.ir/rss", site: "https://www.hamshahrionline.ir" },
+  { id: "irib", name: "خبرگزاری صداوسیما", url: "https://www.irib-news.ir/fa/rss/allnews", site: "https://www.irib-news.ir" },
+  { id: "shana", name: "شانا", url: "https://www.shana.ir/rss", site: "https://www.shana.ir" },
+  { id: "ilna", name: "خبرگزاری ایلنا", url: "https://www.ilna.ir/feeds/", site: "https://www.ilna.ir" },
+  { id: "aftabnews", name: "آفتاب‌نیوز", url: "https://aftabnews.ir/fa/rss/allnews", site: "https://aftabnews.ir" },
+  { id: "mashregh", name: "مشرق‌نیوز", url: "https://www.mashreghnews.ir/rss", site: "https://www.mashreghnews.ir" },
+  { id: "mizan", name: "میزان آنلاین", url: "https://www.mizanonline.ir/fa/rss/allnews", site: "https://www.mizanonline.ir" }
 ] as const;
 
 const CORS = {
@@ -132,17 +138,27 @@ async function persist(items: any[], results: any[]) {
     saved = rows.length;
   }
   const now = new Date().toISOString();
-  const healthRows = results.map(result => ({
+  const successfulHealthRows = results.filter(result => result.ok).map(result => ({
     source_id: result.source, source_name: result.name, feed_url: result.feedUrl,
-    enabled: true, last_checked_at: now, ...(result.ok ? { last_success_at: now } : {}),
+    enabled: true, last_checked_at: now, last_success_at: now,
     last_item_count: result.count, response_time_ms: result.durationMs,
-    last_error: result.error || null
+    last_error: null
   }));
-  await rest("iraneman_news_source_health?on_conflict=source_id", {
+  const failedHealthRows = results.filter(result => !result.ok).map(result => ({
+    source_id: result.source, source_name: result.name, feed_url: result.feedUrl,
+    enabled: true, last_checked_at: now,
+    last_item_count: result.count, response_time_ms: result.durationMs,
+    last_error: result.error || "unknown_source_error"
+  }));
+  const healthUpsert = (rows: any[]) => rest("iraneman_news_source_health?on_conflict=source_id", {
     method: "POST",
     headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-    body: JSON.stringify(healthRows)
+    body: JSON.stringify(rows)
   });
+  // PostgREST requires identical object keys in each bulk JSON payload.
+  // Keep successful and failed rows separate so a failed feed never erases its last_success_at.
+  if (successfulHealthRows.length) await healthUpsert(successfulHealthRows);
+  if (failedHealthRows.length) await healthUpsert(failedHealthRows);
   const cutoff = new Date(Date.now() - 30 * 86400000).toISOString();
   await rest("iraneman_news_articles?published_at=lt." + encodeURIComponent(cutoff), {
     method: "DELETE", headers: { Prefer: "return=minimal" }
