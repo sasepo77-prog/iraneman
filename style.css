@@ -3777,3 +3777,12 @@ body.image-quiz-live-lock{overflow:hidden!important}
 .news-source-health-row strong{color:var(--text);font-weight:700}.news-source-health-row small{color:var(--muted);text-align:left}
 .news-source-health-row .ok{color:var(--green)}.news-source-health-row .fail{color:#ff9b91}
 @media(max-width:360px){.news-controls{grid-template-columns:1fr}.news-controls input{grid-column:auto}}
+
+
+/* News cards: source-specific featured images */
+.news-item{padding:0;overflow:hidden}
+.news-item-image{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#19344d,#0d1d30)}
+.news-item-image img{display:block;width:100%;height:100%;object-fit:cover}
+.news-item-image-fallback{display:flex;align-items:center;justify-content:center;gap:8px;min-height:88px;padding:14px;background:linear-gradient(135deg,rgba(26,53,78,.95),rgba(12,29,47,.98));color:var(--muted);font-size:11px}
+.news-item-image-fallback[hidden]{display:none}
+.news-item-content{padding:13px 14px 14px}

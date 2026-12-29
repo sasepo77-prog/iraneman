@@ -72,6 +72,40 @@ function tagValue(block: string, names: string[]): string {
   return "";
 }
 
+function imageValue(block: string, site: string): string {
+  const candidates: string[] = [];
+  const add = (value: string | undefined) => {
+    if (!value) return;
+    const cleaned = decodeXml(value).trim();
+    if (cleaned) candidates.push(cleaned);
+  };
+  const attr = (tag: string, name: string) =>
+    tag.match(new RegExp("\\b" + name + "\\s*=\\s*[\"']([^\"']+)[\"']", "i"))?.[1];
+
+  for (const match of block.matchAll(/<(?:[\w.-]+:)?(?:content|thumbnail)\b[^>]*>/gi)) {
+    const tag = match[0];
+    const type = attr(tag, "type") || "";
+    const url = attr(tag, "url") || attr(tag, "href");
+    if (!type || /image/i.test(type) || /(?:jpg|jpeg|png|webp|gif)(?:[?#]|$)/i.test(url || "")) add(url);
+  }
+  for (const match of block.matchAll(/<enclosure\b[^>]*>/gi)) {
+    const tag = match[0], type = attr(tag, "type") || "";
+    if (/image/i.test(type)) add(attr(tag, "url"));
+  }
+  for (const match of block.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = match[0];
+    add(attr(tag, "src") || attr(tag, "data-src") || attr(tag, "data-original"));
+  }
+
+  for (const candidate of candidates) {
+    try {
+      const url = new URL(candidate, site);
+      if (url.protocol === "https:" || url.protocol === "http:") return url.toString();
+    } catch { /* ignore malformed or unsafe image URLs */ }
+  }
+  return "";
+}
+
 function linkValue(block: string, site: string): string {
   const atom = block.match(/<(?:[\w.-]+:)?link\b([^>]*)\/?\s*>/i);
   const href = atom?.[1]?.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
@@ -100,12 +134,13 @@ function parseFeed(xml: string, source: typeof SOURCES[number]) {
     const title = decodeXml(tagValue(block, ["title"]));
     const url = linkValue(block, source.site);
     const summary = decodeXml(tagValue(block, ["description", "summary", "content:encoded", "content"])).slice(0, 700);
+    const imageUrl = imageValue(block, source.site);
     const rawDate = decodeXml(tagValue(block, ["pubDate", "published", "updated", "date", "dc:date"]));
     const parsedDate = rawDate ? Date.parse(rawDate) : NaN;
     if (!title || !/^https?:\/\//i.test(url)) return null;
     return {
       id: source.id + ":" + url, sourceId: source.id, source: source.name,
-      sourceSite: source.site, title, summary, url,
+      sourceSite: source.site, title, summary, url, imageUrl,
       category: category(title, summary),
       publishedAt: Number.isFinite(parsedDate) ? new Date(parsedDate).toISOString() : null
     };
@@ -127,7 +162,7 @@ async function persist(items: any[], results: any[]) {
   if (items.length) {
     const rows = items.map(item => ({
       id: item.id, source_id: item.sourceId, source_name: item.source,
-      title: item.title, summary: item.summary, url: item.url,
+      title: item.title, summary: item.summary, url: item.url, image_url: item.imageUrl || null,
       category: item.category, published_at: item.publishedAt, fetched_at: new Date().toISOString()
     }));
     await rest("iraneman_news_articles?on_conflict=id", {
@@ -170,11 +205,11 @@ async function persist(items: any[], results: any[]) {
 }
 
 async function readArchive() {
-  const response = await rest("iraneman_news_articles?select=id,source_id,source_name,title,summary,url,category,published_at&order=published_at.desc.nullslast&limit=500");
+  const response = await rest("iraneman_news_articles?select=id,source_id,source_name,title,summary,url,image_url,category,published_at&order=published_at.desc.nullslast&limit=500");
   const rows = await response.json();
   return rows.map((row: any) => ({
     id: row.id, sourceId: row.source_id, source: row.source_name,
-    title: row.title, summary: row.summary, url: row.url,
+    title: row.title, summary: row.summary, url: row.url, imageUrl: row.image_url || null,
     category: row.category, publishedAt: row.published_at
   }));
 }
