@@ -1,0 +1,31 @@
+name: Iraneman News Archive Refresh
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iraneman-news-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch internal media feeds and update the archive
+        env:
+          NEWS_ENDPOINT: https://zadjawdzjuzhkfhmcpyb.supabase.co/functions/v1/iraneman-news
+        run: |
+          curl --fail --silent --show-error --max-time 100 "$NEWS_ENDPOINT?trigger=github-actions" \
+            -o /tmp/iraneman-news.json
+          jq -e '
+            (.items | type == "array") and
+            (.sources | type == "array") and
+            (.archive.enabled == true) and
+            ([.sources[] | select(.ok == true and .count > 0)] | length >= 1)
+          ' /tmp/iraneman-news.json >/dev/null
