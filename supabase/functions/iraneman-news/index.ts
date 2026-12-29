@@ -174,6 +174,38 @@ Deno.serve(async (req: Request) => {
     status: 405, headers: { ...CORS, "Content-Type": "application/json" }
   });
 
+  let allowRefresh = true;
+  try {
+    if (adminHeaders()) {
+      const claim = await rest("rpc/claim_iraneman_news_refresh", { method: "POST", body: "{}" });
+      allowRefresh = await claim.json();
+    }
+  } catch (error) {
+    console.error("[iraneman-news] refresh throttle unavailable", String(error));
+  }
+
+  if (!allowRefresh) {
+    try {
+      const [archived, health] = await Promise.all([readArchive(), readHealth()]);
+      return new Response(JSON.stringify({
+        items: archived.slice(0, 500),
+        sources: health.map((row: any) => ({
+          sourceId: row.source_id, name: row.source_name, ok: !row.last_error,
+          count: row.last_item_count, durationMs: row.response_time_ms,
+          lastCheckedAt: row.last_checked_at, lastSuccessAt: row.last_success_at,
+          error: row.last_error
+        })),
+        archive: { enabled: true, saved: 0, count: archived.length },
+        fetchedAt: new Date().toISOString(),
+        refreshThrottled: true
+      }), {
+        headers: { ...CORS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0" }
+      });
+    } catch (error) {
+      console.error("[iraneman-news] throttled archive read failed", String(error));
+    }
+  }
+
   const results = await Promise.all(SOURCES.map(async source => {
     const started = Date.now();
     try {
