@@ -147,6 +147,9 @@ async function persist(items: any[], results: any[]) {
   await rest("iraneman_news_articles?published_at=lt." + encodeURIComponent(cutoff), {
     method: "DELETE", headers: { Prefer: "return=minimal" }
   });
+  await rest("iraneman_news_articles?published_at=is.null&fetched_at=lt." + encodeURIComponent(cutoff), {
+    method: "DELETE", headers: { Prefer: "return=minimal" }
+  });
   return { enabled: true, saved };
 }
 
