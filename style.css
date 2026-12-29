@@ -3765,3 +3765,15 @@ body.image-quiz-live-lock{overflow:hidden!important}
 .news-item-footer{border-top:1px solid var(--line);padding-top:10px}.news-source{font-size:10px;color:#d4dfeb;white-space:nowrap}.news-item-footer a{font-size:10px;color:var(--gold-light);text-decoration:none}.news-item-footer a b{font-size:13px}
 .news-empty{padding:28px 15px;text-align:center;border:1px dashed var(--line-gold);border-radius:16px;color:var(--muted)}.news-empty>span{display:block;font-size:32px;margin-bottom:8px}.news-empty strong,.news-empty small{display:block}.news-empty strong{color:var(--text);margin-bottom:5px}.news-empty small{font-size:10px}
 .news-status{line-height:1.9;margin:4px 2px 10px}.news-source-foot{padding:15px 3px;color:var(--muted-2);font-size:9px;line-height:2}
+
+.news-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.news-controls input,.news-controls select{min-width:0;width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-size:11px}
+.news-controls input{grid-column:1/-1}.news-controls input::placeholder{color:var(--muted-2)}
+.news-source-health{margin:4px 0 12px;border:1px solid var(--line);border-radius:13px;background:rgba(16,34,54,.7);overflow:hidden}
+.news-source-health summary{padding:11px 13px;color:var(--gold-light);font-size:11px;font-weight:800;cursor:pointer;list-style:none}
+.news-source-health summary::-webkit-details-marker{display:none}.news-source-health summary span{float:left;color:var(--muted);font-weight:500}
+.news-source-health-list{display:grid;gap:7px;padding:0 12px 12px}
+.news-source-health-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:10px}
+.news-source-health-row strong{color:var(--text);font-weight:700}.news-source-health-row small{color:var(--muted);text-align:left}
+.news-source-health-row .ok{color:var(--green)}.news-source-health-row .fail{color:#ff9b91}
+@media(max-width:360px){.news-controls{grid-template-columns:1fr}.news-controls input{grid-column:auto}}

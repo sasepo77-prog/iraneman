@@ -199,7 +199,17 @@
 
 
 
-<section id="newsView" data-v="news" class="hidden"><div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">رصد خبرگزاری‌های داخلی</span><h2>مرکز خبری ایران‌من</h2></div><button id="newsRefresh" class="news-refresh" type="button" aria-label="به‌روزرسانی اخبار">⟳</button></div><div class="news-hero"><div><span class="news-live-dot"></span><span class="eyebrow">خبرهای تازه از منابع اصلی</span><h3>نبض خبر ایران</h3><p>خبرها جداگانه و بدون ادغام، با نام خبرگزاری و پیوند مستقیم به گزارش اصلی.</p></div><div class="news-hero-mark">📰</div></div><div class="news-integrity-note">منبع هر خبر مشخص است. انتشار خبر در این بخش به‌معنای تأیید مستقل صحت ادعاهای آن نیست؛ برای جزئیات، گزارش اصلی را بخوان.</div><div class="news-toolbar"><strong id="newsCount">— خبر</strong><small id="newsUpdated">در انتظار دریافت خبرها</small></div><div id="newsCategories" class="news-categories"></div><p id="newsStatus" class="news-status" aria-live="polite">برای دریافت خبرهای تازه آماده است.</p><div id="newsList" class="news-list"><div class="news-empty"><span>📰</span><strong>خبرها هنوز دریافت نشده‌اند</strong><small>برای مشاهده تازه‌ترین خبرهای خبرگزاری‌های داخلی وارد این بخش شو.</small></div></div><div class="news-source-foot">منابع نسخه نخست: ایرنا، ایسنا، خبرگزاری مهر، تسنیم و باشگاه خبرنگاران جوان.</div></section>\n<section id="marketView" data-v="market" class="hidden">
+<section id="newsView" data-v="news" class="hidden">
+<div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">پایش رسانه‌های داخلی</span><h2>مرکز خبری ایران‌من</h2></div><button id="newsRefresh" class="news-refresh" type="button" aria-label="به‌روزرسانی اخبار">⟳</button></div>
+<div class="news-hero"><div><span class="news-live-dot"></span><span class="eyebrow">خبرهای تازه و آرشیوشده</span><h3>نبض خبر ایران</h3><p>خبرها مستقل از یکدیگر، با نام رسانه و پیوند مستقیم به گزارش اصلی نمایش داده می‌شوند.</p></div><div class="news-hero-mark">📰</div></div>
+<div class="news-integrity-note">منبع هر خبر مشخص است. انتشار خبر به‌معنای تأیید مستقل صحت ادعاها نیست؛ برای جزئیات، گزارش اصلی را بخوان.</div>
+<div class="news-toolbar"><strong id="newsCount">— خبر</strong><small id="newsUpdated">در انتظار دریافت خبرها</small></div>
+<div class="news-controls"><input id="newsSearch" type="search" placeholder="جست‌وجو در تیتر و خلاصه خبرها…" autocomplete="off" aria-label="جست‌وجو در خبرها"><select id="newsSourceFilter" aria-label="فیلتر رسانه"><option value="all">همه رسانه‌ها</option></select><select id="newsDateFilter" aria-label="بازه زمانی"><option value="1">امروز</option><option value="7" selected>۷ روز اخیر</option><option value="30">۳۰ روز اخیر</option><option value="0">همه آرشیو</option></select></div>
+<div id="newsCategories" class="news-categories"></div><p id="newsStatus" class="news-status" aria-live="polite">برای دریافت خبرهای تازه آماده است.</p>
+<details class="news-source-health"><summary>وضعیت و سلامت رسانه‌ها <span id="newsSourceHealthCount"></span></summary><div id="newsSourceHealthList" class="news-source-health-list"><small>پس از دریافت خبرها، وضعیت منابع نمایش داده می‌شود.</small></div></details>
+<div id="newsList" class="news-list"><div class="news-empty"><span>📰</span><strong>خبرها هنوز دریافت نشده‌اند</strong><small>برای مشاهده تازه‌ترین خبرهای رسانه‌های داخلی وارد این بخش شو.</small></div></div>
+<div class="news-source-foot">آرشیو خبرها تا ۳۰ روز نگهداری می‌شود. هر رسانه فقط با نام و پیوند خودش معرفی می‌شود؛ خبرهای مشابه از رسانه‌های مختلف با هم ادغام نمی‌شوند.</div>
+</section>\n<section id="marketView" data-v="market" class="hidden">
   <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">رصد بازارهای ایران</span><h2>نبض اقتصاد ایران</h2></div></div>
   <div id="marketHub" class="market-hub">
     <div class="market-hub-hero">
@@ -355,7 +365,7 @@
 <script src="modules/quiz.js"></script>
 <script src="app.js?v=eitaa-internal-pages-v1"></script>
 <script src="modules/map.js"></script>
-<script src="modules/market-pulse.js?v=3"></script><script src="modules/news-center.js?v=news-open-20261228"></script>
+<script src="modules/market-pulse.js?v=3"></script><script src="modules/news-center.js?v=news-archive-20261229"></script>
 <script src="modules/market-cars.js?v=10"></script>
 <script src="modules/market-real-estate.js?v=6"></script>
 <script src="modules/nearby-places.js?v=5"></script>
