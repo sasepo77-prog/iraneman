@@ -3808,3 +3808,10 @@ body.image-quiz-live-lock{overflow:hidden!important}
 @media(max-width:370px){.weather-city-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.weather-province-head{align-items:flex-start;flex-direction:column;gap:3px}}
 
 .weather-open-btn{flex:0 0 auto;min-height:38px;padding:7px 10px;border:1px solid rgba(100,217,232,.32);border-radius:12px;background:rgba(56,139,170,.12);color:#bceaf3;font:inherit;font-size:10px;font-weight:850;white-space:nowrap}.weather-open-btn:active{transform:scale(.98)}@media(max-width:380px){.weather-open-btn{font-size:9px;padding:6px 7px}}
+
+.eitaa-news-title { margin:0 0 12px; color:#f5d69a; font-size:18px; line-height:1.8; }
+.eitaa-news-meta { color:#9fb0c4; font-size:12px; }
+.eitaa-news-article { color:#e2eaf3; font-size:14px; line-height:2.15; overflow-wrap:anywhere; }
+.eitaa-news-article p { margin:0 0 14px; text-align:justify; }
+.eitaa-news-unavailable { color:#f1c77c; font-weight:700; }
+.eitaa-news-summary { color:#c7d5e4; line-height:2; }
