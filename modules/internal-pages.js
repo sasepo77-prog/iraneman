@@ -35,6 +35,16 @@ function openPanel(title,kicker){
 function safeWikiTitle(url){
  try{const u=new URL(url,location.href);if(u.hostname!=='fa.wikipedia.org'||!u.pathname.startsWith('/wiki/'))return '';return decodeURIComponent(u.pathname.slice(6)).replace(/_/g,' ').trim();}catch(_){return '';}
 }
+function showNewsArticle(url,title,source){
+ let u;try{u=new URL(String(url||''),location.href);}catch(_){note('نشانی خبر معتبر نیست.');return;}
+ if(u.protocol!=='https:'){note('فقط پیوند امن HTTPS قابل نمایش است.');return;}
+ const ui=openPanel(String(title||'متن کامل خبر').trim(),'متن کامل خبر · نمایش داخل ایران‌من');
+ const frame=el('iframe','eitaa-news-reader');frame.src=u.href;frame.title=String(title||'متن کامل خبر');frame.loading='eager';frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-forms allow-scripts allow-same-origin');
+ frame.addEventListener('load',()=>{ui.status.textContent='اگر رسانه اجازه نمایش در قاب داخلی بدهد، متن خبر همین‌جا نمایش داده می‌شود.';});
+ frame.addEventListener('error',()=>{ui.status.textContent='این رسانه اجازه نمایش در قاب داخلی را نمی‌دهد؛ می‌توانید نشانی خبر را کپی کنید.';});
+ ui.body.appendChild(frame);ui.actions.appendChild(action('کپی پیوند خبر',()=>copyText(u.href)));
+ if(source)ui.status.textContent='رسانه: '+String(source)+' · در صورت محدودیت رسانه، پیوند را کپی کنید.';
+}
 async function showWiki(title){
  title=String(title||'').trim().replace(/_/g,' ');
  const ui=openPanel(title,'دانشنامه فارسی · متن کامل مقاله');ui.body.append(el('p','','در حال دریافت متن کامل مقاله…'));
@@ -98,10 +108,10 @@ document.addEventListener('click',function(e){
   const href=newsLink.getAttribute('href')||'';
   if(/^https:\/\//i.test(href)){
    e.preventDefault();e.stopImmediatePropagation();
-   const wa=window.Eitaa&&window.Eitaa.WebApp;
-   if(wa&&typeof wa.openLink==='function'){
-    try{wa.openLink(href);}catch(_){window.open(href,'_blank','noopener,noreferrer');}
-   }else{window.open(href,'_blank','noopener,noreferrer');}
+   const article=newsLink.closest('.news-item');
+   const title=article&&article.querySelector('h3')?article.querySelector('h3').textContent:'متن کامل خبر';
+   const source=article&&article.querySelector('.news-source')?article.querySelector('.news-source').textContent:'';
+   showNewsArticle(href,title,source);
   }
   return;
  }
@@ -112,5 +122,5 @@ document.addEventListener('click',function(e){
   if(/^https?:\/\//i.test(href)){e.preventDefault();e.stopImmediatePropagation();openExternal(href,link.textContent.trim()||'منبع');}
  }
 },true);
-window.IranemanInternal={openExternal,showWiki,showCoordinates,showMap,close,isOpen};
+window.IranemanInternal={openExternal,showWiki,showNewsArticle,showCoordinates,showMap,close,isOpen};
 })();
