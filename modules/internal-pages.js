@@ -125,11 +125,10 @@ document.addEventListener('click',function(e){
   const href=newsLink.getAttribute('href')||'';
   if(/^https:\/\//i.test(href)){
    e.preventDefault();e.stopImmediatePropagation();
-   const article=newsLink.closest('.news-item');
-   const title=article&&article.querySelector('h3')?article.querySelector('h3').textContent:'متن کامل خبر';
-   const source=article&&article.querySelector('.news-source')?article.querySelector('.news-source').textContent:'';
-   const summary=article&&article.querySelector('.news-item-content p')?article.querySelector('.news-item-content p').textContent:'';
-   showNewsArticle(href,title,source,summary);
+   const wa=window.Eitaa&&window.Eitaa.WebApp;
+   if(wa&&typeof wa.openLink==='function'){
+    try{wa.openLink(href);}catch(_){window.open(href,'_blank','noopener,noreferrer');}
+   }else{window.open(href,'_blank','noopener,noreferrer');}
   }
   return;
  }
