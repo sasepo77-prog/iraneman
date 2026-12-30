@@ -98,6 +98,16 @@
 <p class="muted" id="mapNote">در حال بارگذاری...</p><div id="mapBox" class="map-box"></div><p class="media-note">نقشه: فایل SVG ارائه‌شده توسط سازنده (ساخته‌شده با MapSVG)؛ پیش از انتشار عمومی مجوز آن را بررسی کنید.</p>
 </section>
 
+<section id="weatherView" data-v="weather" class="hidden">
+ <div class="page-heading"><button class="back-btn" data-go="map" type="button">→</button><div><span class="eyebrow">پایش جوی کشور</span><h2>دیده‌بان هوای ایران</h2></div><button id="weatherRefresh" class="news-refresh" type="button" aria-label="به‌روزرسانی هواشناسی">⟳</button></div>
+ <div class="weather-watch-intro"><div><span class="weather-live-mark">🌤️</span><div><strong>نبض هوای ۳۱ استان</strong><small>برای مشاهده شهرهای مهم، استان را روی نقشه انتخاب کنید.</small></div></div><p id="weatherDataStatus" role="status">در حال آماده‌سازی داده‌های هواشناسی…</p></div>
+ <div class="weather-legend" aria-label="راهنمای رنگ نقشه"><span><i class="weather-dot clear"></i>صاف</span><span><i class="weather-dot cloudy"></i>ابری</span><span><i class="weather-dot rain"></i>بارانی</span><span><i class="weather-dot snow"></i>برفی</span><span><i class="weather-dot storm"></i>رعدوبرق</span><span><i class="weather-dot unknown"></i>بدون داده</span></div>
+ <div id="weatherMapBox" class="map-box weather-map-box" aria-label="نقشه رنگی وضعیت آب‌وهوای استان‌های ایران"></div>
+ <div class="weather-map-note">رنگ هر استان بر اساس آخرین وضعیت پیش‌بینی‌شده برای مرکز همان استان تعیین می‌شود؛ این رنگ به معنی هشدار رسمی یا مشاهده ایستگاهی نیست.</div>
+ <section class="weather-province-panel"><div class="weather-province-head"><div><span class="eyebrow">گزارش شهرها</span><h3 id="weatherProvinceTitle">برای مشاهده شهرها، یک استان را انتخاب کنید</h3></div><strong id="weatherCityCount"></strong></div><div id="weatherCityList" class="weather-city-list"><div class="weather-empty">استان موردنظر را روی نقشه لمس کنید.</div></div></section>
+ <p class="weather-attribution">داده‌های پیش‌بینی از Open-Meteo دریافت می‌شوند. زمان داده در کارت هر شهر درج شده است. اطلاعات مدل هواشناسی ممکن است با شرایط واقعی ایستگاه یا محله تفاوت داشته باشد.</p>
+</section>
+
 <section id="wikiView" data-v="wiki" class="hidden">
 <div class="page-heading"><button class="back-btn" data-go="home">→</button><div><span class="eyebrow">دانشنامه ایران</span><h2>دانشنامه</h2></div></div>
 <div class="search-wrap"><input id="wikiSearch" type="search" placeholder="جست‌وجو در دانشنامه و استان‌ها..."></div>
@@ -366,6 +376,7 @@
 <script src="modules/quiz.js"></script>
 <script src="app.js?v=eitaa-internal-pages-v1"></script>
 <script src="modules/map.js"></script>
+<script src="modules/weather-watch.js?v=20261230-weather-watch"></script>
 <script src="modules/market-pulse.js?v=3"></script><script src="modules/news-center.js?v=featured-images-20261229"></script>
 <script src="modules/market-cars.js?v=10"></script>
 <script src="modules/market-real-estate.js?v=6"></script>

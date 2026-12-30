@@ -4,7 +4,7 @@ let provinces=[],wiki=[],badges=[],wikiLoaded=false,wikiPromise=null,region='ه�
 const S=()=>Store.get();
 let provinceAlbumItems=[],provinceAlbumIndex=0,provinceAlbumToken=0,provinceAlbumTouchX=null;
 let provinceAlbumSearchTerms=[],provinceAlbumQueryIndex=0,provinceAlbumContinue=null,provinceAlbumLoading=false,provinceAlbumHasMore=true,provinceAlbumSeen=new Set();
-const NAV={home:'home',market:'market',news:'news',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile',nearbyPlaces:'home',iranGard:'home',toolbox:'home',imageQuiz:'home'};
+const NAV={home:'home',market:'market',news:'news',education:'education',detail:'map',map:'map',wiki:'wiki',wikiDetail:'wiki',battle:'battle',profile:'profile',weather:'map',nearbyPlaces:'home',iranGard:'home',toolbox:'home',imageQuiz:'home'};
 const AV=['🧭','🦅','🦁','🌹','🏔️','📜','🕌','🐎'];
 const getJ=async f=>{const r=await fetch('data/'+f);if(!r.ok)throw new Error(f);return r.json()};
 const WIKI_IMAGE_CACHE_KEY='iraneman_wiki_images_v4';
@@ -386,7 +386,7 @@ function show(v,options){const opts=options||{};if(!opts.noPush&&v!==view&&!rest
  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===NAV[v]));
  if(v==='market')showMarketSection('home',{noPush:true});if(v==='news'&&window.NewsCenter)window.NewsCenter.load();
  if(v==='wiki'){ $('wikiList').innerHTML='<p class="muted">در حال بارگذاری دانشنامه…</p>';ensureWiki().then(()=>{if(view==='wiki'){buildWikiCats();renderWiki()}}).catch(()=>{$('wikiList').innerHTML='<p class="muted err">بارگذاری دانشنامه ناموفق بود؛ دوباره وارد این بخش شو.</p>'})}
- if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='imageQuiz'&&window.ImageQuiz)window.ImageQuiz.start();if(v==='nearbyPlaces'&&window.NearbyPlaces)window.NearbyPlaces.load();if(v==='iranGard'&&window.IranGard)window.IranGard.load();if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
+ if(v==='map'&&window.MapUI)MapUI.load().then(MapUI.refresh);if(v==='weather'&&window.WeatherWatch)window.WeatherWatch.load();if(v==='imageQuiz'&&window.ImageQuiz)window.ImageQuiz.start();if(v==='nearbyPlaces'&&window.NearbyPlaces)window.NearbyPlaces.load();if(v==='iranGard'&&window.IranGard)window.IranGard.load();if(v==='profile')renderProfile();if(v==='battle')renderBattle();window.scrollTo(0,0)}
 function back(){
  const album=$('provinceAlbum');
  if(album&&!album.classList.contains('hidden')){closeProvinceAlbum();return true;}
