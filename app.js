@@ -648,7 +648,7 @@ async function openProvince(id){
  <div class="detail-section"><h3>🖼️ آلبوم تصاویر استان</h3><button type="button" class="ref-btn wide" data-province-album-open>نمایش آلبوم تصاویر ←</button><p class="media-note">تصاویر دیدنی‌های تاریخی، طبیعت و چهره‌های شاخص را به‌صورت تمام‌صفحه ورق بزنید.</p></div>`;
   wireWikiImages($('provinceDetail'));
  const box=$('provinceRelated');
- if(box&&related.length)box.innerHTML=`<div class="detail-section"><h3>📚 مدخل‌های مرتبط دانشنامه</h3><p class="media-note">کارت‌های مرتبط در سه بخش بالا نمایش داده شده‌اند.</p></div>`;
+ if(box)box.innerHTML='';
 }/* دانشنامه */
 let wikiRenderToken=0;
 const wikiArticleValidationCache=new Map();
