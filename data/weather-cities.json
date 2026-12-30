@@ -950,5 +950,1269 @@
     "latitude": 31.61,
     "longitude": 55.41,
     "capital": false
+  },
+  {
+    "id": "east-azarbaijan-4",
+    "provinceId": "east-azarbaijan",
+    "name": "اسکو",
+    "latitude": 37.91504,
+    "longitude": 46.12258,
+    "capital": false
+  },
+  {
+    "id": "east-azarbaijan-5",
+    "provinceId": "east-azarbaijan",
+    "name": "بناب",
+    "latitude": 37.3404,
+    "longitude": 46.0561,
+    "capital": false
+  },
+  {
+    "id": "east-azarbaijan-6",
+    "provinceId": "east-azarbaijan",
+    "name": "شبستر",
+    "latitude": 38.1804,
+    "longitude": 45.7028,
+    "capital": false
+  },
+  {
+    "id": "east-azarbaijan-7",
+    "provinceId": "east-azarbaijan",
+    "name": "سراب",
+    "latitude": 37.9408,
+    "longitude": 47.5367,
+    "capital": false
+  },
+  {
+    "id": "east-azarbaijan-8",
+    "provinceId": "east-azarbaijan",
+    "name": "جلفا",
+    "latitude": 38.93788,
+    "longitude": 45.63329,
+    "capital": false
+  },
+  {
+    "id": "east-azarbaijan-9",
+    "provinceId": "east-azarbaijan",
+    "name": "عجب شیر",
+    "latitude": 37.4776,
+    "longitude": 45.8943,
+    "capital": false
+  },
+  {
+    "id": "east-azarbaijan-10",
+    "provinceId": "east-azarbaijan",
+    "name": "هشترود",
+    "latitude": 37.4779,
+    "longitude": 47.0508,
+    "capital": false
+  },
+  {
+    "id": "east-azarbaijan-11",
+    "provinceId": "east-azarbaijan",
+    "name": "کلیبر",
+    "latitude": 38.86509,
+    "longitude": 47.03909,
+    "capital": false
+  },
+  {
+    "id": "west-azarbaijan-4",
+    "provinceId": "west-azarbaijan",
+    "name": "بوکان",
+    "latitude": 36.521,
+    "longitude": 46.2089,
+    "capital": false
+  },
+  {
+    "id": "west-azarbaijan-5",
+    "provinceId": "west-azarbaijan",
+    "name": "سلماس",
+    "latitude": 38.1973,
+    "longitude": 44.7653,
+    "capital": false
+  },
+  {
+    "id": "west-azarbaijan-6",
+    "provinceId": "west-azarbaijan",
+    "name": "نقده",
+    "latitude": 36.9553,
+    "longitude": 45.388,
+    "capital": false
+  },
+  {
+    "id": "west-azarbaijan-7",
+    "provinceId": "west-azarbaijan",
+    "name": "پیرانشهر",
+    "latitude": 36.701,
+    "longitude": 45.1413,
+    "capital": false
+  },
+  {
+    "id": "west-azarbaijan-8",
+    "provinceId": "west-azarbaijan",
+    "name": "سردشت",
+    "latitude": 36.1552,
+    "longitude": 45.4788,
+    "capital": false
+  },
+  {
+    "id": "west-azarbaijan-9",
+    "provinceId": "west-azarbaijan",
+    "name": "تکاب",
+    "latitude": 36.4009,
+    "longitude": 47.1133,
+    "capital": false
+  },
+  {
+    "id": "west-azarbaijan-10",
+    "provinceId": "west-azarbaijan",
+    "name": "شاهین دژ",
+    "latitude": 36.6793,
+    "longitude": 46.5669,
+    "capital": false
+  },
+  {
+    "id": "ardabil-3",
+    "provinceId": "ardabil",
+    "name": "خلخال",
+    "latitude": 37.61837,
+    "longitude": 48.52928,
+    "capital": false
+  },
+  {
+    "id": "ardabil-4",
+    "provinceId": "ardabil",
+    "name": "نمین",
+    "latitude": 38.4269,
+    "longitude": 48.4839,
+    "capital": false
+  },
+  {
+    "id": "ardabil-5",
+    "provinceId": "ardabil",
+    "name": "گرمی",
+    "latitude": 39.0215,
+    "longitude": 48.0801,
+    "capital": false
+  },
+  {
+    "id": "ardabil-6",
+    "provinceId": "ardabil",
+    "name": "بیله سوار",
+    "latitude": 39.37961,
+    "longitude": 48.35463,
+    "capital": false
+  },
+  {
+    "id": "isfahan-4",
+    "provinceId": "isfahan",
+    "name": "شاهین شهر",
+    "latitude": 32.85788,
+    "longitude": 51.5529,
+    "capital": false
+  },
+  {
+    "id": "isfahan-5",
+    "provinceId": "isfahan",
+    "name": "شهرضا",
+    "latitude": 32.00877,
+    "longitude": 51.86407,
+    "capital": false
+  },
+  {
+    "id": "isfahan-6",
+    "provinceId": "isfahan",
+    "name": "مبارکه",
+    "latitude": 32.34612,
+    "longitude": 51.50205,
+    "capital": false
+  },
+  {
+    "id": "isfahan-7",
+    "provinceId": "isfahan",
+    "name": "فلاورجان",
+    "latitude": 32.5553,
+    "longitude": 51.50973,
+    "capital": false
+  },
+  {
+    "id": "isfahan-8",
+    "provinceId": "isfahan",
+    "name": "زرین شهر",
+    "latitude": 32.39057,
+    "longitude": 51.37654,
+    "capital": false
+  },
+  {
+    "id": "isfahan-9",
+    "provinceId": "isfahan",
+    "name": "نطنز",
+    "latitude": 33.51118,
+    "longitude": 51.91808,
+    "capital": false
+  },
+  {
+    "id": "isfahan-10",
+    "provinceId": "isfahan",
+    "name": "آران و بیدگل",
+    "latitude": 34.05751,
+    "longitude": 51.48291,
+    "capital": false
+  },
+  {
+    "id": "isfahan-11",
+    "provinceId": "isfahan",
+    "name": "فریدونشهر",
+    "latitude": 32.94195,
+    "longitude": 50.11991,
+    "capital": false
+  },
+  {
+    "id": "alborz-4",
+    "provinceId": "alborz",
+    "name": "طالقان",
+    "latitude": 36.17449,
+    "longitude": 50.76908,
+    "capital": false
+  },
+  {
+    "id": "alborz-5",
+    "provinceId": "alborz",
+    "name": "اشتهارد",
+    "latitude": 35.7255,
+    "longitude": 50.3662,
+    "capital": false
+  },
+  {
+    "id": "alborz-6",
+    "provinceId": "alborz",
+    "name": "محمدشهر",
+    "latitude": 35.763,
+    "longitude": 50.9171,
+    "capital": false
+  },
+  {
+    "id": "alborz-7",
+    "provinceId": "alborz",
+    "name": "کمال شهر",
+    "latitude": 35.86187,
+    "longitude": 50.87424,
+    "capital": false
+  },
+  {
+    "id": "ilam-3",
+    "provinceId": "ilam",
+    "name": "مهران",
+    "latitude": 33.1222,
+    "longitude": 46.1646,
+    "capital": false
+  },
+  {
+    "id": "ilam-4",
+    "provinceId": "ilam",
+    "name": "آبدانان",
+    "latitude": 32.9926,
+    "longitude": 47.4198,
+    "capital": false
+  },
+  {
+    "id": "ilam-5",
+    "provinceId": "ilam",
+    "name": "دره شهر",
+    "latitude": 33.14447,
+    "longitude": 47.3799,
+    "capital": false
+  },
+  {
+    "id": "ilam-6",
+    "provinceId": "ilam",
+    "name": "سرابله",
+    "latitude": 33.76772,
+    "longitude": 46.56578,
+    "capital": false
+  },
+  {
+    "id": "bushehr-4",
+    "provinceId": "bushehr",
+    "name": "عسلویه",
+    "latitude": 27.47383,
+    "longitude": 52.60782,
+    "capital": false
+  },
+  {
+    "id": "bushehr-5",
+    "provinceId": "bushehr",
+    "name": "جم",
+    "latitude": 27.82977,
+    "longitude": 52.32518,
+    "capital": false
+  },
+  {
+    "id": "bushehr-6",
+    "provinceId": "bushehr",
+    "name": "خورموج",
+    "latitude": 28.6543,
+    "longitude": 51.38,
+    "capital": false
+  },
+  {
+    "id": "bushehr-7",
+    "provinceId": "bushehr",
+    "name": "اهرم",
+    "latitude": 28.8826,
+    "longitude": 51.2746,
+    "capital": false
+  },
+  {
+    "id": "tehran-5",
+    "provinceId": "tehran",
+    "name": "دماوند",
+    "latitude": 35.71842,
+    "longitude": 52.06958,
+    "capital": false
+  },
+  {
+    "id": "tehran-6",
+    "provinceId": "tehran",
+    "name": "فیروزکوه",
+    "latitude": 35.75674,
+    "longitude": 52.77062,
+    "capital": false
+  },
+  {
+    "id": "tehran-7",
+    "provinceId": "tehran",
+    "name": "پاکدشت",
+    "latitude": 35.47854,
+    "longitude": 51.6834,
+    "capital": false
+  },
+  {
+    "id": "tehran-8",
+    "provinceId": "tehran",
+    "name": "رباط کریم",
+    "latitude": 35.4846,
+    "longitude": 51.0829,
+    "capital": false
+  },
+  {
+    "id": "tehran-9",
+    "provinceId": "tehran",
+    "name": "ملارد",
+    "latitude": 35.6659,
+    "longitude": 50.9767,
+    "capital": false
+  },
+  {
+    "id": "tehran-10",
+    "provinceId": "tehran",
+    "name": "قرچک",
+    "latitude": 35.42873,
+    "longitude": 51.57757,
+    "capital": false
+  },
+  {
+    "id": "tehran-11",
+    "provinceId": "tehran",
+    "name": "پیشوا",
+    "latitude": 35.308,
+    "longitude": 51.7267,
+    "capital": false
+  },
+  {
+    "id": "chaharmahal-3",
+    "provinceId": "chaharmahal",
+    "name": "لردگان",
+    "latitude": 31.51338,
+    "longitude": 50.82672,
+    "capital": false
+  },
+  {
+    "id": "chaharmahal-4",
+    "provinceId": "chaharmahal",
+    "name": "اردل",
+    "latitude": 31.99969,
+    "longitude": 50.66231,
+    "capital": false
+  },
+  {
+    "id": "chaharmahal-5",
+    "provinceId": "chaharmahal",
+    "name": "سامان",
+    "latitude": 32.45014,
+    "longitude": 50.91092,
+    "capital": false
+  },
+  {
+    "id": "chaharmahal-6",
+    "provinceId": "chaharmahal",
+    "name": "بن",
+    "latitude": 32.54037,
+    "longitude": 50.74515,
+    "capital": false
+  },
+  {
+    "id": "south-khorasan-3",
+    "provinceId": "south-khorasan",
+    "name": "طبس",
+    "latitude": 33.59586,
+    "longitude": 56.92437,
+    "capital": false
+  },
+  {
+    "id": "south-khorasan-4",
+    "provinceId": "south-khorasan",
+    "name": "نهبندان",
+    "latitude": 31.54185,
+    "longitude": 60.03648,
+    "capital": false
+  },
+  {
+    "id": "south-khorasan-5",
+    "provinceId": "south-khorasan",
+    "name": "بشرویه",
+    "latitude": 33.86845,
+    "longitude": 57.42885,
+    "capital": false
+  },
+  {
+    "id": "south-khorasan-6",
+    "provinceId": "south-khorasan",
+    "name": "سرایان",
+    "latitude": 33.86017,
+    "longitude": 58.52166,
+    "capital": false
+  },
+  {
+    "id": "south-khorasan-7",
+    "provinceId": "south-khorasan",
+    "name": "خوسف",
+    "latitude": 32.78108,
+    "longitude": 58.89002,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-4",
+    "provinceId": "razavi-khorasan",
+    "name": "تربت جام",
+    "latitude": 35.244,
+    "longitude": 60.6225,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-5",
+    "provinceId": "razavi-khorasan",
+    "name": "قوچان",
+    "latitude": 37.106,
+    "longitude": 58.50955,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-6",
+    "provinceId": "razavi-khorasan",
+    "name": "کاشمر",
+    "latitude": 35.23831,
+    "longitude": 58.46558,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-7",
+    "provinceId": "razavi-khorasan",
+    "name": "تایباد",
+    "latitude": 34.74,
+    "longitude": 60.7756,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-8",
+    "provinceId": "razavi-khorasan",
+    "name": "خواف",
+    "latitude": 34.57232,
+    "longitude": 60.14404,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-9",
+    "provinceId": "razavi-khorasan",
+    "name": "چناران",
+    "latitude": 36.64546,
+    "longitude": 59.12123,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-10",
+    "provinceId": "razavi-khorasan",
+    "name": "درگز",
+    "latitude": 37.44447,
+    "longitude": 59.10809,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-11",
+    "provinceId": "razavi-khorasan",
+    "name": "گناباد",
+    "latitude": 34.35287,
+    "longitude": 58.68365,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-12",
+    "provinceId": "razavi-khorasan",
+    "name": "بردسکن",
+    "latitude": 35.26218,
+    "longitude": 57.97075,
+    "capital": false
+  },
+  {
+    "id": "razavi-khorasan-13",
+    "provinceId": "razavi-khorasan",
+    "name": "فریمان",
+    "latitude": 35.70685,
+    "longitude": 59.85006,
+    "capital": false
+  },
+  {
+    "id": "north-khorasan-3",
+    "provinceId": "north-khorasan",
+    "name": "جاجرم",
+    "latitude": 36.95012,
+    "longitude": 56.38005,
+    "capital": false
+  },
+  {
+    "id": "north-khorasan-4",
+    "provinceId": "north-khorasan",
+    "name": "گرمه",
+    "latitude": 36.987,
+    "longitude": 56.28942,
+    "capital": false
+  },
+  {
+    "id": "north-khorasan-5",
+    "provinceId": "north-khorasan",
+    "name": "فاروج",
+    "latitude": 37.23121,
+    "longitude": 58.219,
+    "capital": false
+  },
+  {
+    "id": "khuzestan-5",
+    "provinceId": "khuzestan",
+    "name": "شوشتر",
+    "latitude": 32.04972,
+    "longitude": 48.84843,
+    "capital": false
+  },
+  {
+    "id": "khuzestan-6",
+    "provinceId": "khuzestan",
+    "name": "شوش",
+    "latitude": 32.1942,
+    "longitude": 48.2436,
+    "capital": false
+  },
+  {
+    "id": "khuzestan-7",
+    "provinceId": "khuzestan",
+    "name": "مسجد سلیمان",
+    "latitude": 31.9364,
+    "longitude": 49.3039,
+    "capital": false
+  },
+  {
+    "id": "khuzestan-8",
+    "provinceId": "khuzestan",
+    "name": "بهبهان",
+    "latitude": 30.5959,
+    "longitude": 50.2417,
+    "capital": false
+  },
+  {
+    "id": "khuzestan-9",
+    "provinceId": "khuzestan",
+    "name": "رامهرمز",
+    "latitude": 31.27997,
+    "longitude": 49.60351,
+    "capital": false
+  },
+  {
+    "id": "khuzestan-10",
+    "provinceId": "khuzestan",
+    "name": "ایذه",
+    "latitude": 31.83027,
+    "longitude": 49.86756,
+    "capital": false
+  },
+  {
+    "id": "khuzestan-11",
+    "provinceId": "khuzestan",
+    "name": "امیدیه",
+    "latitude": 30.76277,
+    "longitude": 49.70226,
+    "capital": false
+  },
+  {
+    "id": "khuzestan-12",
+    "provinceId": "khuzestan",
+    "name": "هفتکل",
+    "latitude": 31.44686,
+    "longitude": 49.52951,
+    "capital": false
+  },
+  {
+    "id": "zanjan-3",
+    "provinceId": "zanjan",
+    "name": "قیدار",
+    "latitude": 36.11949,
+    "longitude": 48.59089,
+    "capital": false
+  },
+  {
+    "id": "zanjan-4",
+    "provinceId": "zanjan",
+    "name": "سلطانیه",
+    "latitude": 36.43318,
+    "longitude": 48.79471,
+    "capital": false
+  },
+  {
+    "id": "zanjan-5",
+    "provinceId": "zanjan",
+    "name": "ماه نشان",
+    "latitude": 36.7444,
+    "longitude": 47.6725,
+    "capital": false
+  },
+  {
+    "id": "semnan-4",
+    "provinceId": "semnan",
+    "name": "مهدیشهر",
+    "latitude": 35.71071,
+    "longitude": 53.35394,
+    "capital": false
+  },
+  {
+    "id": "semnan-5",
+    "provinceId": "semnan",
+    "name": "سرخه",
+    "latitude": 35.4633,
+    "longitude": 53.214,
+    "capital": false
+  },
+  {
+    "id": "semnan-6",
+    "provinceId": "semnan",
+    "name": "آرادان",
+    "latitude": 35.24941,
+    "longitude": 52.49422,
+    "capital": false
+  },
+  {
+    "id": "semnan-7",
+    "provinceId": "semnan",
+    "name": "میامی",
+    "latitude": 36.41092,
+    "longitude": 55.65018,
+    "capital": false
+  },
+  {
+    "id": "sistan-baluchestan-4",
+    "provinceId": "sistan-baluchestan",
+    "name": "خاش",
+    "latitude": 28.22107,
+    "longitude": 61.21582,
+    "capital": false
+  },
+  {
+    "id": "sistan-baluchestan-5",
+    "provinceId": "sistan-baluchestan",
+    "name": "سراوان",
+    "latitude": 27.37089,
+    "longitude": 62.33096,
+    "capital": false
+  },
+  {
+    "id": "sistan-baluchestan-6",
+    "provinceId": "sistan-baluchestan",
+    "name": "کنارک",
+    "latitude": 25.3604,
+    "longitude": 60.3995,
+    "capital": false
+  },
+  {
+    "id": "sistan-baluchestan-7",
+    "provinceId": "sistan-baluchestan",
+    "name": "نیک شهر",
+    "latitude": 26.2258,
+    "longitude": 60.2143,
+    "capital": false
+  },
+  {
+    "id": "sistan-baluchestan-8",
+    "provinceId": "sistan-baluchestan",
+    "name": "راسک",
+    "latitude": 26.23682,
+    "longitude": 61.39901,
+    "capital": false
+  },
+  {
+    "id": "sistan-baluchestan-9",
+    "provinceId": "sistan-baluchestan",
+    "name": "میرجاوه",
+    "latitude": 29.0148,
+    "longitude": 61.44959,
+    "capital": false
+  },
+  {
+    "id": "fars-4",
+    "provinceId": "fars",
+    "name": "کازرون",
+    "latitude": 29.61919,
+    "longitude": 51.6535,
+    "capital": false
+  },
+  {
+    "id": "fars-5",
+    "provinceId": "fars",
+    "name": "لار",
+    "latitude": 27.68336,
+    "longitude": 54.34172,
+    "capital": false
+  },
+  {
+    "id": "fars-6",
+    "provinceId": "fars",
+    "name": "داراب",
+    "latitude": 28.75171,
+    "longitude": 54.54065,
+    "capital": false
+  },
+  {
+    "id": "fars-7",
+    "provinceId": "fars",
+    "name": "فیروزآباد",
+    "latitude": 28.84459,
+    "longitude": 52.57151,
+    "capital": false
+  },
+  {
+    "id": "fars-8",
+    "provinceId": "fars",
+    "name": "اقلید",
+    "latitude": 30.89885,
+    "longitude": 52.69701,
+    "capital": false
+  },
+  {
+    "id": "fars-9",
+    "provinceId": "fars",
+    "name": "آباده",
+    "latitude": 31.1608,
+    "longitude": 52.6506,
+    "capital": false
+  },
+  {
+    "id": "fars-10",
+    "provinceId": "fars",
+    "name": "نی ریز",
+    "latitude": 29.1988,
+    "longitude": 54.3278,
+    "capital": false
+  },
+  {
+    "id": "fars-11",
+    "provinceId": "fars",
+    "name": "استهبان",
+    "latitude": 29.1266,
+    "longitude": 54.0421,
+    "capital": false
+  },
+  {
+    "id": "qazvin-3",
+    "provinceId": "qazvin",
+    "name": "بوئین زهرا",
+    "latitude": 35.7669,
+    "longitude": 50.0578,
+    "capital": false
+  },
+  {
+    "id": "qazvin-4",
+    "provinceId": "qazvin",
+    "name": "محمدیه",
+    "latitude": 36.22374,
+    "longitude": 50.18247,
+    "capital": false
+  },
+  {
+    "id": "qazvin-5",
+    "provinceId": "qazvin",
+    "name": "الوند",
+    "latitude": 36.1893,
+    "longitude": 50.0643,
+    "capital": false
+  },
+  {
+    "id": "qom-2",
+    "provinceId": "qom",
+    "name": "جعفریه",
+    "latitude": 34.7747,
+    "longitude": 50.5169,
+    "capital": false
+  },
+  {
+    "id": "qom-3",
+    "provinceId": "qom",
+    "name": "دستجرد",
+    "latitude": 34.55135,
+    "longitude": 50.24778,
+    "capital": false
+  },
+  {
+    "id": "kurdistan-4",
+    "provinceId": "kurdistan",
+    "name": "قروه",
+    "latitude": 35.1664,
+    "longitude": 47.80564,
+    "capital": false
+  },
+  {
+    "id": "kurdistan-5",
+    "provinceId": "kurdistan",
+    "name": "بیجار",
+    "latitude": 35.8668,
+    "longitude": 47.60506,
+    "capital": false
+  },
+  {
+    "id": "kurdistan-6",
+    "provinceId": "kurdistan",
+    "name": "کامیاران",
+    "latitude": 34.79535,
+    "longitude": 46.93682,
+    "capital": false
+  },
+  {
+    "id": "kurdistan-7",
+    "provinceId": "kurdistan",
+    "name": "دیواندره",
+    "latitude": 35.9139,
+    "longitude": 47.0239,
+    "capital": false
+  },
+  {
+    "id": "kerman-5",
+    "provinceId": "kerman",
+    "name": "زرند",
+    "latitude": 30.81271,
+    "longitude": 56.56399,
+    "capital": false
+  },
+  {
+    "id": "kerman-6",
+    "provinceId": "kerman",
+    "name": "کهنوج",
+    "latitude": 27.94034,
+    "longitude": 57.69983,
+    "capital": false
+  },
+  {
+    "id": "kerman-7",
+    "provinceId": "kerman",
+    "name": "بردسیر",
+    "latitude": 29.92266,
+    "longitude": 56.57433,
+    "capital": false
+  },
+  {
+    "id": "kerman-8",
+    "provinceId": "kerman",
+    "name": "شهربابک",
+    "latitude": 30.1165,
+    "longitude": 55.1186,
+    "capital": false
+  },
+  {
+    "id": "kerman-9",
+    "provinceId": "kerman",
+    "name": "بافت",
+    "latitude": 29.2331,
+    "longitude": 56.6022,
+    "capital": false
+  },
+  {
+    "id": "kerman-10",
+    "provinceId": "kerman",
+    "name": "عنبرآباد",
+    "latitude": 28.4759,
+    "longitude": 57.848,
+    "capital": false
+  },
+  {
+    "id": "kermanshah-4",
+    "provinceId": "kermanshah",
+    "name": "پاوه",
+    "latitude": 35.0434,
+    "longitude": 46.3565,
+    "capital": false
+  },
+  {
+    "id": "kermanshah-5",
+    "provinceId": "kermanshah",
+    "name": "سنقر",
+    "latitude": 34.78187,
+    "longitude": 47.59945,
+    "capital": false
+  },
+  {
+    "id": "kermanshah-6",
+    "provinceId": "kermanshah",
+    "name": "هرسین",
+    "latitude": 34.2721,
+    "longitude": 47.5861,
+    "capital": false
+  },
+  {
+    "id": "kermanshah-7",
+    "provinceId": "kermanshah",
+    "name": "سرپل ذهاب",
+    "latitude": 34.46109,
+    "longitude": 45.86264,
+    "capital": false
+  },
+  {
+    "id": "kermanshah-8",
+    "provinceId": "kermanshah",
+    "name": "قصرشیرین",
+    "latitude": 34.5156,
+    "longitude": 45.5791,
+    "capital": false
+  },
+  {
+    "id": "kohgiluyeh-3",
+    "provinceId": "kohgiluyeh",
+    "name": "لیکک",
+    "latitude": 30.8949,
+    "longitude": 50.0931,
+    "capital": false
+  },
+  {
+    "id": "kohgiluyeh-4",
+    "provinceId": "kohgiluyeh",
+    "name": "چرام",
+    "latitude": 30.75561,
+    "longitude": 50.74522,
+    "capital": false
+  },
+  {
+    "id": "kohgiluyeh-5",
+    "provinceId": "kohgiluyeh",
+    "name": "سی سخت",
+    "latitude": 30.86393,
+    "longitude": 51.4559,
+    "capital": false
+  },
+  {
+    "id": "golestan-4",
+    "provinceId": "golestan",
+    "name": "آق قلا",
+    "latitude": 37.0139,
+    "longitude": 54.45504,
+    "capital": false
+  },
+  {
+    "id": "golestan-5",
+    "provinceId": "golestan",
+    "name": "کردکوی",
+    "latitude": 36.79307,
+    "longitude": 54.11214,
+    "capital": false
+  },
+  {
+    "id": "golestan-6",
+    "provinceId": "golestan",
+    "name": "مینودشت",
+    "latitude": 37.23015,
+    "longitude": 55.37211,
+    "capital": false
+  },
+  {
+    "id": "golestan-7",
+    "provinceId": "golestan",
+    "name": "کلاله",
+    "latitude": 37.37899,
+    "longitude": 55.493,
+    "capital": false
+  },
+  {
+    "id": "gilan-4",
+    "provinceId": "gilan",
+    "name": "رودسر",
+    "latitude": 37.13696,
+    "longitude": 50.29174,
+    "capital": false
+  },
+  {
+    "id": "gilan-5",
+    "provinceId": "gilan",
+    "name": "آستارا",
+    "latitude": 38.43084,
+    "longitude": 48.86994,
+    "capital": false
+  },
+  {
+    "id": "gilan-6",
+    "provinceId": "gilan",
+    "name": "فومن",
+    "latitude": 37.224,
+    "longitude": 49.3125,
+    "capital": false
+  },
+  {
+    "id": "gilan-7",
+    "provinceId": "gilan",
+    "name": "صومعه سرا",
+    "latitude": 37.30134,
+    "longitude": 49.31504,
+    "capital": false
+  },
+  {
+    "id": "gilan-8",
+    "provinceId": "gilan",
+    "name": "رودبار",
+    "latitude": 36.8211,
+    "longitude": 49.4264,
+    "capital": false
+  },
+  {
+    "id": "gilan-9",
+    "provinceId": "gilan",
+    "name": "ماسال",
+    "latitude": 37.3631,
+    "longitude": 49.1329,
+    "capital": false
+  },
+  {
+    "id": "lorestan-4",
+    "provinceId": "lorestan",
+    "name": "کوهدشت",
+    "latitude": 33.53335,
+    "longitude": 47.60999,
+    "capital": false
+  },
+  {
+    "id": "lorestan-5",
+    "provinceId": "lorestan",
+    "name": "ازنا",
+    "latitude": 33.45643,
+    "longitude": 49.45646,
+    "capital": false
+  },
+  {
+    "id": "lorestan-6",
+    "provinceId": "lorestan",
+    "name": "نورآباد",
+    "latitude": 34.0734,
+    "longitude": 47.9725,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-5",
+    "provinceId": "mazandaran",
+    "name": "بهشهر",
+    "latitude": 36.69235,
+    "longitude": 53.55262,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-6",
+    "provinceId": "mazandaran",
+    "name": "تنکابن",
+    "latitude": 36.81626,
+    "longitude": 50.87376,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-7",
+    "provinceId": "mazandaran",
+    "name": "چالوس",
+    "latitude": 36.655,
+    "longitude": 51.4204,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-8",
+    "provinceId": "mazandaran",
+    "name": "رامسر",
+    "latitude": 36.91796,
+    "longitude": 50.64802,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-9",
+    "provinceId": "mazandaran",
+    "name": "بابلسر",
+    "latitude": 36.69929,
+    "longitude": 52.65011,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-10",
+    "provinceId": "mazandaran",
+    "name": "محمودآباد",
+    "latitude": 36.63191,
+    "longitude": 52.26286,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-11",
+    "provinceId": "mazandaran",
+    "name": "نور",
+    "latitude": 36.57168,
+    "longitude": 52.0153,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-12",
+    "provinceId": "mazandaran",
+    "name": "نکا",
+    "latitude": 36.65079,
+    "longitude": 53.29905,
+    "capital": false
+  },
+  {
+    "id": "mazandaran-13",
+    "provinceId": "mazandaran",
+    "name": "جویبار",
+    "latitude": 36.64088,
+    "longitude": 52.91206,
+    "capital": false
+  },
+  {
+    "id": "markazi-4",
+    "provinceId": "markazi",
+    "name": "دلیجان",
+    "latitude": 33.9905,
+    "longitude": 50.6838,
+    "capital": false
+  },
+  {
+    "id": "markazi-5",
+    "provinceId": "markazi",
+    "name": "تفرش",
+    "latitude": 34.69307,
+    "longitude": 50.01601,
+    "capital": false
+  },
+  {
+    "id": "markazi-6",
+    "provinceId": "markazi",
+    "name": "آشتیان",
+    "latitude": 34.52298,
+    "longitude": 50.00608,
+    "capital": false
+  },
+  {
+    "id": "markazi-7",
+    "provinceId": "markazi",
+    "name": "نراق",
+    "latitude": 34.0111,
+    "longitude": 50.8379,
+    "capital": false
+  },
+  {
+    "id": "hormozgan-5",
+    "provinceId": "hormozgan",
+    "name": "جاسک",
+    "latitude": 25.64533,
+    "longitude": 57.77552,
+    "capital": false
+  },
+  {
+    "id": "hormozgan-6",
+    "provinceId": "hormozgan",
+    "name": "حاجی آباد",
+    "latitude": 28.3091,
+    "longitude": 55.9017,
+    "capital": false
+  },
+  {
+    "id": "hormozgan-7",
+    "provinceId": "hormozgan",
+    "name": "رودان",
+    "latitude": 27.44194,
+    "longitude": 57.19198,
+    "capital": false
+  },
+  {
+    "id": "hormozgan-8",
+    "provinceId": "hormozgan",
+    "name": "بستک",
+    "latitude": 27.19908,
+    "longitude": 54.36676,
+    "capital": false
+  },
+  {
+    "id": "hamadan-4",
+    "provinceId": "hamadan",
+    "name": "اسدآباد",
+    "latitude": 34.78241,
+    "longitude": 48.12012,
+    "capital": false
+  },
+  {
+    "id": "hamadan-5",
+    "provinceId": "hamadan",
+    "name": "کبودرآهنگ",
+    "latitude": 35.20924,
+    "longitude": 48.72341,
+    "capital": false
+  },
+  {
+    "id": "hamadan-6",
+    "provinceId": "hamadan",
+    "name": "بهار",
+    "latitude": 34.9072,
+    "longitude": 48.4414,
+    "capital": false
+  },
+  {
+    "id": "hamadan-7",
+    "provinceId": "hamadan",
+    "name": "رزن",
+    "latitude": 35.38625,
+    "longitude": 49.0334,
+    "capital": false
+  },
+  {
+    "id": "yazd-4",
+    "provinceId": "yazd",
+    "name": "مهریز",
+    "latitude": 31.58428,
+    "longitude": 54.4428,
+    "capital": false
+  },
+  {
+    "id": "yazd-5",
+    "provinceId": "yazd",
+    "name": "تفت",
+    "latitude": 31.74384,
+    "longitude": 54.20278,
+    "capital": false
+  },
+  {
+    "id": "yazd-6",
+    "provinceId": "yazd",
+    "name": "ابرکوه",
+    "latitude": 31.1289,
+    "longitude": 53.2824,
+    "capital": false
+  },
+  {
+    "id": "yazd-7",
+    "provinceId": "yazd",
+    "name": "اشکذر",
+    "latitude": 31.99679,
+    "longitude": 54.20852,
+    "capital": false
   }
 ]
