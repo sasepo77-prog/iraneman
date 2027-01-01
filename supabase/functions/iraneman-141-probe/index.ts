@@ -8,7 +8,7 @@ const CORS = {
 const BASE = "https://api.141.ir";
 const PROVINCES_URL = BASE + "/provinces";
 const RESTRICTIONS_URL = BASE + "/api/news/traffic-restriction/show";
-const PAGE_SIZE = 100;
+const PAGE_SIZE = 50;
 const MAX_PAGES = 20;
 const POSSIBLE_ACTIVE_MAX_AGE_HOURS = 72;
 
