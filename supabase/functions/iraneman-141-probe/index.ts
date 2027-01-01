@@ -163,6 +163,20 @@ async function readAllRestrictions() {
   }
   return { ok: false, rows: all, total, lastPage, pagesFetched, error: "حداکثر تعداد صفحات دریافت شد؛ کامل بودن داده قابل تأیید نیست.", elapsedMs: 0 };
 }
+function firstString(record: any, keys: string[]): string | null {
+  for (const key of keys) {
+    const value = record?.[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return null;
+}
+function alternativeRoute(record: any): string | null {
+  return firstString(record, [
+    "alternative_route_fa", "alternative_route", "alternate_route_fa", "alternate_route",
+    "detour_route_fa", "detour_route", "alternative_axis_name", "suggested_route_fa",
+    "replacement_route_fa", "route_alternative_fa", "alternative_path_fa",
+  ]);
+}
 function makeProvinceStatus(provinces: any[], records: any[], sourceOk: boolean, provincesOk: boolean, now: number) {
   const groups = new Map<string, any[]>();
   for (const row of records) {
@@ -206,6 +220,7 @@ function makeProvinceStatus(provinces: any[], records: any[], sourceOk: boolean,
         road: record?.axis_name ?? null,
         direction: record?.direction_fa ?? null,
         cause: record?.blockade_cause_fa ?? null,
+        alternativeRoute: alternativeRoute(record),
         startDateTime: record?.start_date_time ?? null,
         endDateTime: record?.end_date_time ?? null,
         status: result.status,
@@ -241,6 +256,7 @@ Deno.serve(async (req: Request) => {
       road: record?.axis_name ?? null,
       direction: record?.direction_fa ?? null,
       cause: record?.blockade_cause_fa ?? null,
+      alternativeRoute: alternativeRoute(record),
       startDateTime: record?.start_date_time ?? null,
       endDateTime: record?.end_date_time ?? null,
       status: result.status,
