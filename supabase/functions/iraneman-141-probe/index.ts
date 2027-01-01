@@ -11,6 +11,7 @@ const RESTRICTIONS_URL = BASE + "/api/news/traffic-restriction/show";
 const PAGE_SIZE = 50;
 const MAX_PAGES = 20;
 const POSSIBLE_ACTIVE_MAX_AGE_HOURS = 72;
+const FALLBACK_PROVINCES = ["آذربایجان شرقی","آذربایجان غربی","اردبیل","اصفهان","البرز","ایلام","بوشهر","تهران","چهارمحال و بختیاری","خراسان جنوبی","خراسان رضوی","خراسان شمالی","خوزستان","زنجان","سمنان","سیستان و بلوچستان","فارس","قزوین","قم","کردستان","کرمان","کرمانشاه","کهگیلویه و بویراحمد","گلستان","گیلان","لرستان","مازندران","مرکزی","هرمزگان","همدان","یزد"].map((name_fa, index) => ({ id: index + 1, name_fa }));
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body, null, 2), {
@@ -187,6 +188,7 @@ function makeProvinceStatus(provinces: any[], records: any[], sourceOk: boolean,
     return {
       provinceId: province?.id ?? null,
       province: name,
+      provinceNameSource: provincesOk ? "141_api" : "static_fallback",
       normalizedProvince: key,
       svgColor: color,
       status,
@@ -227,7 +229,8 @@ Deno.serve(async (req: Request) => {
   const provincesOk = provinceResult.ok && provinces.length === 31;
   const restrictionsOk = restrictionResult.ok;
   const dataReady = provincesOk && restrictionsOk;
-  const provinceStatus = makeProvinceStatus(provincesOk ? provinces : [], restrictionResult.rows, dataReady, now);
+  const provinceRowsForMap = provincesOk ? provinces : FALLBACK_PROVINCES;
+  const provinceStatus = makeProvinceStatus(provinceRowsForMap, restrictionResult.rows, dataReady, now);
 
   const recordDetails = restrictionResult.rows.map((record: any) => {
     const result = classify(record, now);
