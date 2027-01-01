@@ -33,11 +33,9 @@ function renderStats(summary){$('roadInfoStats').innerHTML=[['قرمز',summary?
 function recordCard(r){
  const confirmed=r.status==='confirmed_active',badge=confirmed?'confirmed':'uncertain';
  const alt=r.alternativeRoute||r.alternative_route||r.detourRoute||'اعلام نشده در داده دریافتی ۱۴۱';
- const mismatch=r.road&&r.text&&!norm(r.text).includes(norm(r.road))?'نام مسیر در فیلد ساختاریافته با متن خبر ممکن است متفاوت باشد؛ متن خام خبر را نیز بررسی کنید.':'';
  return '<article class="road-record-card"><div class="road-record-title"><strong>'+esc(r.road||'مسیر نامشخص')+'</strong><span class="road-record-badge '+badge+'">'+statusLabel(r.status)+'</span></div><div class="road-record-grid">'+
  field('جهت حرکت',r.direction)+field('علت اعلام‌شده',r.cause)+field('تاریخ شروع',fmtDate(r.startDateTime))+field('تاریخ پایان',fmtDate(r.endDateTime))+
  field('مسیر جایگزین',alt)+'</div><div class="road-record-reason"><span class="road-record-label">توضیح وضعیت</span>'+esc(r.reason)+'</div>'+
- (mismatch?'<div class="road-record-reason road-record-warning">'+esc(mismatch)+'</div>':'')+
  '<div class="road-record-text"><span class="road-record-label">متن خام خبر ۱۴۱</span>'+esc(r.text)+'</div></article>';
 }
 function field(label,value){return '<div class="road-record-field"><small>'+label+'</small><span>'+esc(value)+'</span></div>'}
