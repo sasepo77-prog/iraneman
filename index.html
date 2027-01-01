@@ -62,7 +62,7 @@
 <button class="feature-card card irangard-entry" type="button" data-go="iranGard"><div class="feature-icon">🧭</div><div><span class="eyebrow">همسفر هوشمند تو</span><h3>ایران‌گرد</h3><p>طراحی مسیر، برآورد هزینه و ذخیره برنامه سفر</p></div><b>←</b></button>
 <button class="feature-card card nearby-entry" type="button" data-go="nearbyPlaces"><div class="feature-icon">📍</div><div><span class="eyebrow">راهنمای محله و شهر</span><h3>مکان‌های اطراف</h3><p>رستوران، بانک، درمان، تفریح و خدمات نزدیک شما</p></div><b>←</b></button>
 <button class="feature-card card toolbox-entry" type="button" data-go="toolbox"><div class="feature-icon">🧰</div><div><span class="eyebrow">ابزارهای روزمره و مهندسی</span><h3>جعبه‌ابزار ایران‌من</h3><p>۲۰ ابزار کاربردی؛ سریع، فارسی و تا حد امکان آفلاین</p></div><b>←</b></button>
-<button class="feature-card card weather-home-entry" type="button" data-go="weather"><div class="feature-icon">🌤️</div><div><span class="eyebrow">پایش جوی ۳۱ استان</span><h3>دیده‌بان هواشناسی ایران‌من</h3><p>دمای شهرها و وضعیت آب‌وهوای استان‌ها</p></div><b aria-hidden="true">←</b></button>
+<button class="feature-card card weather-home-entry" type="button" data-go="weather"><div class="feature-icon">🌤️</div><div><span class="eyebrow">پایش جوی ۳۱ استان</span><h3>دیده‌بان هواشناسی ایران‌من</h3><p>دمای شهرها و وضعیت آب‌وهوای استان‌ها</p></div><b aria-hidden="true">←</b></button><button class="feature-card card road-info-home-entry" type="button" data-go="roadInfo"><div class="feature-icon">🛣️</div><div><span class="eyebrow">پایش راه‌های کشور</span><h3>اطلاعات راه‌های کشور</h3><p>انسدادها و وضعیت مسیرها بر پایه داده‌های سامانه ۱۴۱</p></div><b aria-hidden="true">←</b></button>
 <button class="feature-card card developer-contact-entry" type="button" onclick="(function(){var w=window.Eitaa&&window.Eitaa.WebApp;if(w&&typeof w.openEitaaLink==='function'){w.openEitaaLink('https://eitaa.com/Programer_7');}else{window.location.href='https://eitaa.com/Programer_7';}})()"><div class="feature-icon">💬</div><div><span class="eyebrow">پشتیبانی و پیشنهادها</span><h3>ارتباط با تیم برنامه نویسی ایران من</h3><p>ارسال پیام مستقیم به تیم توسعه در ایتا</p></div><b aria-hidden="true">←</b></button>
 </section></section>
 </main>
@@ -107,6 +107,18 @@
  <div class="weather-map-note">رنگ هر استان بر اساس آخرین وضعیت پیش‌بینی‌شده برای مرکز همان استان تعیین می‌شود؛ این رنگ به معنی هشدار رسمی یا مشاهده ایستگاهی نیست.</div>
  <section class="weather-province-panel"><div class="weather-province-head"><div><span class="eyebrow">گزارش شهرها</span><h3 id="weatherProvinceTitle">برای مشاهده شهرها، یک استان را انتخاب کنید</h3></div><strong id="weatherCityCount"></strong></div><div id="weatherCityList" class="weather-city-list"><div class="weather-empty">استان موردنظر را روی نقشه لمس کنید.</div></div></section>
  <p class="weather-attribution">داده‌های پیش‌بینی از Open-Meteo دریافت می‌شوند. زمان داده در کارت هر شهر درج شده است. اطلاعات مدل هواشناسی ممکن است با شرایط واقعی ایستگاه یا محله تفاوت داشته باشد.</p>
+</section>
+
+
+<section id="roadInfoView" data-v="roadInfo" class="hidden">
+ <div class="page-heading"><button class="back-btn" data-go="home" type="button">→</button><div><span class="eyebrow">پایش راه‌های کشور · سامانه ۱۴۱</span><h2>اطلاعات راه‌های کشور</h2></div><button id="roadInfoRefresh" class="news-refresh" type="button" aria-label="به‌روزرسانی اطلاعات راه‌ها">⟳</button></div>
+ <div class="road-info-intro"><div><span class="road-info-mark">🛣️</span><div><strong>وضعیت راه‌های ۳۱ استان</strong><small>برای مشاهده جزئیات، استان قرمز یا خاکستری را لمس کنید.</small></div></div><p id="roadInfoStatus" role="status">در حال آماده‌سازی اطلاعات سامانه ۱۴۱…</p></div>
+ <div class="road-info-legend"><span><i class="road-dot red"></i>انسداد تأییدشده</span><span><i class="road-dot gray"></i>نیازمند تأیید</span><span><i class="road-dot green"></i>بدون انسداد ثبت‌شده در داده دریافتی</span></div>
+ <div class="road-info-stats" id="roadInfoStats"></div>
+ <div id="roadInfoMap" class="map-box road-info-map" aria-label="نقشه تعاملی وضعیت راه‌های استان‌های ایران"></div>
+ <p class="road-info-map-note">سبز به معنی تضمین باز بودن همه راه‌ها نیست؛ فقط یعنی در داده کامل دریافتی ۱۴۱، انسداد فعال یا مشکوکی برای استان ثبت نشده است. خاکستری یعنی وضعیت نیازمند بررسی است.</p>
+ <section class="road-province-panel"><div class="road-province-head"><div><span class="eyebrow">جزئیات استان</span><h3 id="roadProvinceTitle">یک استان قرمز یا خاکستری را انتخاب کنید</h3></div><strong id="roadProvinceCount"></strong></div><div id="roadRecordList" class="road-record-list"><div class="weather-empty">پس از انتخاب استان، رکوردهای راه نمایش داده می‌شوند.</div></div></section>
+ <p class="road-info-attribution">منبع داده: سامانه رسمی ۱۴۱ · زمان آخرین بررسی: <span id="roadCheckedAt">—</span></p>
 </section>
 
 <section id="wikiView" data-v="wiki" class="hidden">
@@ -378,6 +390,7 @@
 <script src="app.js?v=eitaa-internal-pages-v1"></script>
 <script src="modules/map.js"></script>
 <script src="modules/weather-watch.js?v=20261230-weather-watch"></script>
+<script src="modules/road-info.js?v=141-svg-20270101"></script>
 <script src="modules/market-pulse.js?v=3"></script><script src="modules/news-center.js?v=internal-news-reader-20261230"></script>
 <script src="modules/market-cars.js?v=10"></script>
 <script src="modules/market-real-estate.js?v=6"></script>
