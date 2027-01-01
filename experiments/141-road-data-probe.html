@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<title>آزمایش دریافت داده‌های ۱۴۱ | ایران‌من</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1422;--panel:#152238;--line:#2b3b55;--text:#edf3fb;--muted:#a8b6c9;--green:#16a34a;--red:#dc2626;--amber:#d97706}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.8 system-ui,Tahoma,sans-serif;padding:18px}
+main{max-width:1000px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+button{background:#2563eb;color:white;border:0;border-radius:9px;padding:11px 18px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.status{padding:4px 10px;border-radius:20px;background:#334155;font-size:12px}.ok{background:#14532d}.bad{background:#7f1d1d}.warn{background:#78350f}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:#0e1a2b;border:1px solid var(--line);padding:12px;border-radius:10px}.stat b{font-size:23px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:right;vertical-align:top}th{color:#cbd5e1}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;background:#08111e;padding:12px;border-radius:9px;max-height:300px;overflow:auto;font-size:12px}
+.scroll{overflow:auto}.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border:0}.tag{font-size:12px;padding:2px 8px;border-radius:6px;background:#334155}
+</style>
+</head>
+<body><main>
+<section class="panel">
+ <h1>آزمایش دریافت زنده اطلاعات سامانه ۱۴۱</h1>
+ <p class="muted">این صفحه فقط یک ابزار آزمایشی مستقل است؛ به نسخه اصلی ایران‌من متصل نیست و هیچ داده‌ای را ذخیره یا تغییر نمی‌دهد. هدف، سنجش دسترسی مرورگر، CORS، ساختار پاسخ و کیفیت داده‌هاست.</p>
+ <div class="row"><button id="run">شروع دریافت آزمایشی</button><span id="overall" class="status">هنوز اجرا نشده</span></div>
+ <p class="muted">منبع: api.141.ir · درخواست‌ها فقط GET و فقط‌خواندنی هستند.</p>
+</section>
+<section class="panel">
+ <h2>خلاصه آزمون</h2>
+ <div class="stats">
+  <div class="stat"><span class="muted">استان‌های دریافت‌شده</span><b id="provinceCount">—</b></div>
+  <div class="stat"><span class="muted">رکوردهای صفحه اول انسداد</span><b id="closureCount">—</b></div>
+  <div class="stat"><span class="muted">تعداد صفحات اعلام‌شده</span><b id="pages">—</b></div>
+  <div class="stat"><span class="muted">زمان آزمون</span><b id="duration">—</b></div>
+ </div>
+ <div id="messages" class="muted" style="margin-top:12px">برای آغاز، دکمه بالا را بزنید.</div>
+</section>
+<section class="panel">
+ <h2>وضعیت استان‌ها</h2>
+ <p class="muted">در این آزمایش، وضعیت استان‌ها عمداً سبز/قرمز نمی‌شود؛ ابتدا باید فعال‌بودن زمانی هر رکورد و نگاشت نام استان‌ها اعتبارسنجی شود.</p>
+ <div class="scroll"><table><thead><tr><th>شناسه</th><th>نام استان</th><th>مرکز جغرافیایی</th></tr></thead><tbody id="provinces"><tr><td colspan="3">هنوز داده‌ای دریافت نشده است.</td></tr></tbody></table></div>
+</section>
+<section class="panel">
+ <h2>رکوردهای انسداد دریافتی</h2>
+ <div id="closures" class="muted">هنوز داده‌ای دریافت نشده است.</div>
+</section>
+<section class="panel">
+ <h2>جزئیات فنی پاسخ‌ها</h2>
+ <p class="muted">این بخش برای تشخیص خطاهای شبکه، CORS، پاسخ غیر JSON و تغییر ساختار API است.</p>
+ <h3>استان‌ها</h3><pre id="provinceRaw">—</pre>
+ <h3>انسدادها</h3><pre id="closureRaw">—</pre>
+</section>
+</main>
+<script>
+const API='https://api.141.ir';
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function getJson(url){
+ const started=performance.now();
+ let response;
+ try{
+  response=await fetch(url,{method:'GET',headers:{'Accept':'application/json'},cache:'no-store'});
+ }catch(e){
+  throw new Error('خطای شبکه یا CORS: '+(e?.message||String(e))+'؛ ممکن است API درخواست از مبدأ این صفحه را نپذیرد.');
+ }
+ const body=await response.text();
+ if(!response.ok)throw new Error('HTTP '+response.status+' '+response.statusText+' — '+body.slice(0,300));
+ let json;try{json=JSON.parse(body)}catch{throw new Error('پاسخ JSON معتبر نیست: '+body.slice(0,300))}
+ return {json,ms:Math.round(performance.now()-started),status:response.status};
+}
+function showProvinceRows(rows){
+ $('provinces').innerHTML=rows.map(p=>'<tr><td>'+esc(p.id)+'</td><td>'+esc(p.name_fa)+'</td><td>'+esc(p.center_lat)+' , '+esc(p.center_lon)+'</td></tr>').join('')||'<tr><td colspan="3">فهرست استان خالی است.</td></tr>';
+}
+function showClosures(rows){
+ if(!rows.length){$('closures').textContent='در صفحه دریافت‌شده رکوردی وجود ندارد.';return;}
+ $('closures').innerHTML=rows.map(x=>'<div class="item"><div class="row"><strong>'+esc(x.axis_name)+'</strong><span class="tag">'+esc(x.province_fa)+'</span></div><div>علت: '+esc(x.blockade_cause_fa)+'</div><div>جهت: '+esc(x.direction_fa)+'</div><div>شروع: '+esc(x.start_date_time)+' · پایان: '+esc(x.end_date_time)+'</div><div class="muted">'+esc(x.text)+'</div><div class="muted">مختصات: '+esc(x.lat)+' , '+esc(x.lon)+'</div></div>').join('');
+}
+async function run(){
+ const btn=$('run');btn.disabled=true;$('overall').className='status warn';$('overall').textContent='در حال دریافت…';
+ $('messages').textContent='در حال ارسال دو درخواست فقط‌خواندنی به سامانه ۱۴۱…';
+ const allStart=performance.now();let errors=[];
+ try{
+  const [pr,cr]=await Promise.all([
+   getJson(API+'/provinces'),
+   getJson(API+'/api/news/traffic-restriction/show?page=1&per_page=50')
+  ]);
+  const provinces=pr.json?.data?.provinces;
+  const closureBody=cr.json;
+  const closures=closureBody?.data;
+  if(!Array.isArray(provinces))errors.push('ساختار فهرست استان‌ها با الگوی مورد انتظار data.provinces مطابقت ندارد.');
+  if(!Array.isArray(closures))errors.push('ساختار انسدادها با الگوی مورد انتظار data مطابقت ندارد.');
+  $('provinceRaw').textContent=JSON.stringify(pr.json,null,2);
+  $('closureRaw').textContent=JSON.stringify(cr.json,null,2);
+  if(Array.isArray(provinces)){ $('provinceCount').textContent=provinces.length;showProvinceRows(provinces); }
+  if(Array.isArray(closures)){ $('closureCount').textContent=closures.length;showClosures(closures); }
+  $('pages').textContent=closureBody?.last_page??closureBody?.data?.last_page??'نامشخص';
+  $('duration').textContent=Math.round(performance.now()-allStart)+' ms';
+  $('messages').innerHTML='استان‌ها: HTTP '+pr.status+' در '+pr.ms+'ms · انسدادها: HTTP '+cr.status+' در '+cr.ms+'ms'+(errors.length?'<br>'+errors.map(esc).join('<br>'):'<br>ساختار اولیه هر دو پاسخ قابل خواندن است.');
+  if(errors.length){$('overall').className='status warn';$('overall').textContent='پاسخ دریافت شد؛ ساختار نیازمند بررسی';}
+  else{$('overall').className='status ok';$('overall').textContent='دریافت و تجزیه اولیه موفق';}
+ }catch(e){
+  $('duration').textContent=Math.round(performance.now()-allStart)+' ms';
+  $('messages').textContent=e.message;
+  $('overall').className='status bad';$('overall').textContent='دریافت ناموفق';
+  $('provinceRaw').textContent='—';$('closureRaw').textContent='—';
+ }
+ btn.disabled=false;
+}
+$('run').addEventListener('click',run);
+</script></body></html>
