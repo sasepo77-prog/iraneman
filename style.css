@@ -3815,3 +3815,21 @@ body.image-quiz-live-lock{overflow:hidden!important}
 .eitaa-news-article p { margin:0 0 14px; text-align:justify; }
 .eitaa-news-unavailable { color:#f1c77c; font-weight:700; }
 .eitaa-news-summary { color:#c7d5e4; line-height:2; }
+
+
+/* اطلاعات راه‌های کشور؛ نقشه و پنل مستقل از دیده‌بان هواشناسی */
+.road-info-intro{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;padding:14px;border:1px solid rgba(100,217,232,.2);border-radius:17px;background:linear-gradient(135deg,rgba(24,62,85,.8),rgba(13,31,51,.94))}
+.road-info-intro>div{display:flex;align-items:center;gap:11px}.road-info-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:rgba(100,217,232,.1);font-size:25px}
+.road-info-intro strong,.road-info-intro small{display:block}.road-info-intro strong{color:#f3d28d;font-size:14px}.road-info-intro small,.road-info-intro p{color:#c2d0df;font-size:10px;line-height:1.9}.road-info-intro small{margin-top:3px}.road-info-intro p{margin:0}
+.road-info-legend{display:flex;flex-wrap:wrap;gap:8px 13px;margin:10px 2px 12px}.road-info-legend span{display:flex;align-items:center;gap:5px;color:#c6d5e4;font-size:10px}
+.road-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.road-dot.red{background:#ef4444}.road-dot.gray{background:#94a3b8}.road-dot.green{background:#22c55e}
+.road-info-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.road-stat{padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(13,29,48,.85);text-align:center}.road-stat strong{display:block;font-size:21px}.road-stat small{display:block;color:var(--muted);font-size:10px}
+.road-info-map{padding:10px}.road-info-map .iran-svg{display:block;width:100%;height:auto}.road-info-map .prov-hit{cursor:pointer;stroke:#0b1423;stroke-width:.9;transition:fill .2s ease,opacity .2s ease}.road-info-map .prov-hit.road-red{fill:#dc4545!important}.road-info-map .prov-hit.road-gray{fill:#8290a3!important}.road-info-map .prov-hit.road-green{fill:#25885b!important}.road-info-map .prov-hit.road-selected{stroke:#fff!important;stroke-width:2.4!important;filter:brightness(1.2)}
+.road-info-map .prov-hit:focus{outline:none;stroke:#f5c56b!important;stroke-width:2.5!important}
+.road-info-map-note{margin:9px 3px 14px;color:var(--muted);font-size:10px;line-height:1.9}
+.road-province-panel{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(13,29,48,.78)}.road-province-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.road-province-head h3{font-size:14px;margin:3px 0}.road-province-head>strong{font-size:11px;color:var(--muted)}
+.road-record-card{padding:12px 0;border-top:1px solid var(--line)}.road-record-card:first-child{border-top:0}.road-record-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.road-record-title strong{font-size:13px}.road-record-badge{font-size:10px;padding:3px 8px;border-radius:20px;background:#334155;color:#e2e8f0}.road-record-badge.confirmed{background:#7f1d1d;color:#fee2e2}.road-record-badge.uncertain{background:#475569;color:#f1f5f9}
+.road-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.road-record-field{padding:8px;border-radius:9px;background:rgba(255,255,255,.035);min-width:0}.road-record-field small{display:block;color:var(--muted);font-size:9px}.road-record-field span{display:block;font-size:11px;overflow-wrap:anywhere}
+.road-record-reason,.road-record-text,.road-record-route{margin-top:8px;padding:9px;border-radius:9px;background:rgba(255,255,255,.035);font-size:11px;line-height:1.9;overflow-wrap:anywhere}.road-record-text{white-space:pre-wrap}.road-record-label{display:block;color:#f3d28d;font-size:10px;margin-bottom:3px}.road-record-warning{color:#fbbf24}.road-record-empty{padding:14px;color:var(--muted);font-size:11px;text-align:center}
+.road-info-attribution{margin:12px 2px;color:var(--muted);font-size:10px;line-height:1.9}
+@media(max-width:420px){.road-info-stats{gap:5px}.road-stat{padding:8px 4px}.road-record-grid{grid-template-columns:1fr 1fr}}
