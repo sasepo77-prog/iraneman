@@ -163,7 +163,7 @@ async function readAllRestrictions() {
   }
   return { ok: false, rows: all, total, lastPage, pagesFetched, error: "حداکثر تعداد صفحات دریافت شد؛ کامل بودن داده قابل تأیید نیست.", elapsedMs: 0 };
 }
-function makeProvinceStatus(provinces: any[], records: any[], sourceOk: boolean, now: number) {
+function makeProvinceStatus(provinces: any[], records: any[], sourceOk: boolean, provincesOk: boolean, now: number) {
   const groups = new Map<string, any[]>();
   for (const row of records) {
     const key = normalizeFa(row?.province_fa);
@@ -230,7 +230,7 @@ Deno.serve(async (req: Request) => {
   const restrictionsOk = restrictionResult.ok;
   const dataReady = provincesOk && restrictionsOk;
   const provinceRowsForMap = provincesOk ? provinces : FALLBACK_PROVINCES;
-  const provinceStatus = makeProvinceStatus(provinceRowsForMap, restrictionResult.rows, dataReady, now);
+  const provinceStatus = makeProvinceStatus(provinceRowsForMap, restrictionResult.rows, dataReady, provincesOk, now);
 
   const recordDetails = restrictionResult.rows.map((record: any) => {
     const result = classify(record, now);
